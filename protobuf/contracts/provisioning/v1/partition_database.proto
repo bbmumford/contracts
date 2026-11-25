@@ -41,3 +41,63 @@ message PartitionDatabaseExistsRequest {
 message PartitionDatabaseExistsResponse {
   bool exists = 1;
 }
+
+// ScopeDatabaseService is the scope-database half of provisioning that needs
+// the Turso organisation token: creating the read-only replica database one
+// segment of one partition is pulled into, minting a read-only token for it,
+// and invalidating its tokens. The one host holding the organisation token
+// serves it under a control-realm capability of its own, beside the partition
+// database capability, and admits only a caller that also holds a current
+// endorsement of a granting role. No request names a database: the host
+// computes each name from (partition, segment kind, segment id) and keeps the
+// group fixed to its replica group.
+service ScopeDatabaseService {
+  // Mint a read-only token for the segment's scope database.
+  rpc MintReadOnly(MintReadOnlyRequest) returns (MintReadOnlyResponse);
+
+  // Invalidate every token minted for the segment's scope database.
+  rpc Rotate(RotateRequest) returns (RotateResponse);
+
+  // Create the segment's scope database in the replica group, or return the
+  // one already created.
+  rpc CreateScopeDatabase(CreateScopeDatabaseRequest) returns (CreateScopeDatabaseResponse);
+}
+
+message MintReadOnlyRequest {
+  string partitionId = 1;
+  // base, worker or subject.
+  string segmentKind = 2;
+  // Empty for base; the worker's or the person's id otherwise.
+  string segmentId = 3;
+  // How long the token lives; the host refuses one longer than its ceiling.
+  int64 lifetimeMs = 4;
+}
+
+message MintReadOnlyResponse {
+  string databaseName = 1;
+  // The scope database's libsql:// URL.
+  string url = 2;
+  // Secret: never logged, never written to disk.
+  string token = 3;
+  int64 notAfterMs = 4;
+}
+
+message RotateRequest {
+  string partitionId = 1;
+  string segmentKind = 2;
+  string segmentId = 3;
+}
+
+message RotateResponse {}
+
+message CreateScopeDatabaseRequest {
+  string partitionId = 1;
+  string segmentKind = 2;
+  string segmentId = 3;
+}
+
+// The scope database as the Platform API reports it; it carries no credential.
+message CreateScopeDatabaseResponse {
+  string databaseName = 1;
+  string url = 2;
+}
