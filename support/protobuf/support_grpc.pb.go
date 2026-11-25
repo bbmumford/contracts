@@ -19,34 +19,35 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SupportService_CreateTicket_FullMethodName              = "/contracts.support.v1.SupportService/CreateTicket"
-	SupportService_GetTicket_FullMethodName                 = "/contracts.support.v1.SupportService/GetTicket"
-	SupportService_ListTickets_FullMethodName               = "/contracts.support.v1.SupportService/ListTickets"
-	SupportService_UpdateTicketStatus_FullMethodName        = "/contracts.support.v1.SupportService/UpdateTicketStatus"
-	SupportService_UpdateTicketPriority_FullMethodName      = "/contracts.support.v1.SupportService/UpdateTicketPriority"
-	SupportService_CloseTicket_FullMethodName               = "/contracts.support.v1.SupportService/CloseTicket"
-	SupportService_GenerateConfirmationToken_FullMethodName = "/contracts.support.v1.SupportService/GenerateConfirmationToken"
-	SupportService_ValidateConfirmationToken_FullMethodName = "/contracts.support.v1.SupportService/ValidateConfirmationToken"
-	SupportService_AddMessage_FullMethodName                = "/contracts.support.v1.SupportService/AddMessage"
-	SupportService_ListMessages_FullMethodName              = "/contracts.support.v1.SupportService/ListMessages"
-	SupportService_GetMessagesSince_FullMethodName          = "/contracts.support.v1.SupportService/GetMessagesSince"
-	SupportService_ListTicketEvents_FullMethodName          = "/contracts.support.v1.SupportService/ListTicketEvents"
-	SupportService_AddAttachmentMeta_FullMethodName         = "/contracts.support.v1.SupportService/AddAttachmentMeta"
-	SupportService_ListAttachments_FullMethodName           = "/contracts.support.v1.SupportService/ListAttachments"
-	SupportService_ListKBCategories_FullMethodName          = "/contracts.support.v1.SupportService/ListKBCategories"
-	SupportService_GetKBCategory_FullMethodName             = "/contracts.support.v1.SupportService/GetKBCategory"
-	SupportService_ListKBArticles_FullMethodName            = "/contracts.support.v1.SupportService/ListKBArticles"
-	SupportService_GetKBArticle_FullMethodName              = "/contracts.support.v1.SupportService/GetKBArticle"
-	SupportService_SearchKBArticles_FullMethodName          = "/contracts.support.v1.SupportService/SearchKBArticles"
-	SupportService_ListAllTickets_FullMethodName            = "/contracts.support.v1.SupportService/ListAllTickets"
-	SupportService_GetTicketAdmin_FullMethodName            = "/contracts.support.v1.SupportService/GetTicketAdmin"
-	SupportService_AddInternalNote_FullMethodName           = "/contracts.support.v1.SupportService/AddInternalNote"
-	SupportService_SetFirstResponse_FullMethodName          = "/contracts.support.v1.SupportService/SetFirstResponse"
-	SupportService_ListBreachedTickets_FullMethodName       = "/contracts.support.v1.SupportService/ListBreachedTickets"
-	SupportService_UpdateTicketAdmin_FullMethodName         = "/contracts.support.v1.SupportService/UpdateTicketAdmin"
-	SupportService_SetDiscordThread_FullMethodName          = "/contracts.support.v1.SupportService/SetDiscordThread"
-	SupportService_GetTicketByDiscordChannel_FullMethodName = "/contracts.support.v1.SupportService/GetTicketByDiscordChannel"
-	SupportService_CheckHealth_FullMethodName               = "/contracts.support.v1.SupportService/CheckHealth"
+	SupportService_CreateTicket_FullMethodName                = "/contracts.support.v1.SupportService/CreateTicket"
+	SupportService_GetTicket_FullMethodName                   = "/contracts.support.v1.SupportService/GetTicket"
+	SupportService_ListTickets_FullMethodName                 = "/contracts.support.v1.SupportService/ListTickets"
+	SupportService_UpdateTicketStatus_FullMethodName          = "/contracts.support.v1.SupportService/UpdateTicketStatus"
+	SupportService_UpdateTicketPriority_FullMethodName        = "/contracts.support.v1.SupportService/UpdateTicketPriority"
+	SupportService_CloseTicket_FullMethodName                 = "/contracts.support.v1.SupportService/CloseTicket"
+	SupportService_GenerateConfirmationToken_FullMethodName   = "/contracts.support.v1.SupportService/GenerateConfirmationToken"
+	SupportService_ValidateConfirmationToken_FullMethodName   = "/contracts.support.v1.SupportService/ValidateConfirmationToken"
+	SupportService_StageConfirmationAttachment_FullMethodName = "/contracts.support.v1.SupportService/StageConfirmationAttachment"
+	SupportService_AddMessage_FullMethodName                  = "/contracts.support.v1.SupportService/AddMessage"
+	SupportService_ListMessages_FullMethodName                = "/contracts.support.v1.SupportService/ListMessages"
+	SupportService_GetMessagesSince_FullMethodName            = "/contracts.support.v1.SupportService/GetMessagesSince"
+	SupportService_ListTicketEvents_FullMethodName            = "/contracts.support.v1.SupportService/ListTicketEvents"
+	SupportService_AddAttachmentMeta_FullMethodName           = "/contracts.support.v1.SupportService/AddAttachmentMeta"
+	SupportService_ListAttachments_FullMethodName             = "/contracts.support.v1.SupportService/ListAttachments"
+	SupportService_ListKBCategories_FullMethodName            = "/contracts.support.v1.SupportService/ListKBCategories"
+	SupportService_GetKBCategory_FullMethodName               = "/contracts.support.v1.SupportService/GetKBCategory"
+	SupportService_ListKBArticles_FullMethodName              = "/contracts.support.v1.SupportService/ListKBArticles"
+	SupportService_GetKBArticle_FullMethodName                = "/contracts.support.v1.SupportService/GetKBArticle"
+	SupportService_SearchKBArticles_FullMethodName            = "/contracts.support.v1.SupportService/SearchKBArticles"
+	SupportService_ListAllTickets_FullMethodName              = "/contracts.support.v1.SupportService/ListAllTickets"
+	SupportService_GetTicketAdmin_FullMethodName              = "/contracts.support.v1.SupportService/GetTicketAdmin"
+	SupportService_AddInternalNote_FullMethodName             = "/contracts.support.v1.SupportService/AddInternalNote"
+	SupportService_SetFirstResponse_FullMethodName            = "/contracts.support.v1.SupportService/SetFirstResponse"
+	SupportService_ListBreachedTickets_FullMethodName         = "/contracts.support.v1.SupportService/ListBreachedTickets"
+	SupportService_UpdateTicketAdmin_FullMethodName           = "/contracts.support.v1.SupportService/UpdateTicketAdmin"
+	SupportService_SetDiscordThread_FullMethodName            = "/contracts.support.v1.SupportService/SetDiscordThread"
+	SupportService_GetTicketByDiscordChannel_FullMethodName   = "/contracts.support.v1.SupportService/GetTicketByDiscordChannel"
+	SupportService_CheckHealth_FullMethodName                 = "/contracts.support.v1.SupportService/CheckHealth"
 )
 
 // SupportServiceClient is the client API for SupportService service.
@@ -73,6 +74,9 @@ type SupportServiceClient interface {
 	GenerateConfirmationToken(ctx context.Context, in *GenerateConfirmationTokenRequest, opts ...grpc.CallOption) (*GenerateConfirmationTokenResponse, error)
 	// Validate a confirmation token and create the ticket
 	ValidateConfirmationToken(ctx context.Context, in *ValidateConfirmationTokenRequest, opts ...grpc.CallOption) (*ValidateConfirmationTokenResponse, error)
+	// Stage one file a confirmation token will name, before the token is generated;
+	// the ticket the token's redemption creates records it as an attachment
+	StageConfirmationAttachment(ctx context.Context, in *StageConfirmationAttachmentRequest, opts ...grpc.CallOption) (*StageConfirmationAttachmentResponse, error)
 	// Add a message to a ticket
 	AddMessage(ctx context.Context, in *AddMessageRequest, opts ...grpc.CallOption) (*AddMessageResponse, error)
 	// List messages for a ticket
@@ -197,6 +201,16 @@ func (c *supportServiceClient) ValidateConfirmationToken(ctx context.Context, in
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ValidateConfirmationTokenResponse)
 	err := c.cc.Invoke(ctx, SupportService_ValidateConfirmationToken_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *supportServiceClient) StageConfirmationAttachment(ctx context.Context, in *StageConfirmationAttachmentRequest, opts ...grpc.CallOption) (*StageConfirmationAttachmentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StageConfirmationAttachmentResponse)
+	err := c.cc.Invoke(ctx, SupportService_StageConfirmationAttachment_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -427,6 +441,9 @@ type SupportServiceServer interface {
 	GenerateConfirmationToken(context.Context, *GenerateConfirmationTokenRequest) (*GenerateConfirmationTokenResponse, error)
 	// Validate a confirmation token and create the ticket
 	ValidateConfirmationToken(context.Context, *ValidateConfirmationTokenRequest) (*ValidateConfirmationTokenResponse, error)
+	// Stage one file a confirmation token will name, before the token is generated;
+	// the ticket the token's redemption creates records it as an attachment
+	StageConfirmationAttachment(context.Context, *StageConfirmationAttachmentRequest) (*StageConfirmationAttachmentResponse, error)
 	// Add a message to a ticket
 	AddMessage(context.Context, *AddMessageRequest) (*AddMessageResponse, error)
 	// List messages for a ticket
@@ -500,6 +517,9 @@ func (UnimplementedSupportServiceServer) GenerateConfirmationToken(context.Conte
 }
 func (UnimplementedSupportServiceServer) ValidateConfirmationToken(context.Context, *ValidateConfirmationTokenRequest) (*ValidateConfirmationTokenResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ValidateConfirmationToken not implemented")
+}
+func (UnimplementedSupportServiceServer) StageConfirmationAttachment(context.Context, *StageConfirmationAttachmentRequest) (*StageConfirmationAttachmentResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method StageConfirmationAttachment not implemented")
 }
 func (UnimplementedSupportServiceServer) AddMessage(context.Context, *AddMessageRequest) (*AddMessageResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddMessage not implemented")
@@ -722,6 +742,24 @@ func _SupportService_ValidateConfirmationToken_Handler(srv interface{}, ctx cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SupportServiceServer).ValidateConfirmationToken(ctx, req.(*ValidateConfirmationTokenRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SupportService_StageConfirmationAttachment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StageConfirmationAttachmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SupportServiceServer).StageConfirmationAttachment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SupportService_StageConfirmationAttachment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SupportServiceServer).StageConfirmationAttachment(ctx, req.(*StageConfirmationAttachmentRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1124,6 +1162,10 @@ var SupportService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ValidateConfirmationToken",
 			Handler:    _SupportService_ValidateConfirmationToken_Handler,
+		},
+		{
+			MethodName: "StageConfirmationAttachment",
+			Handler:    _SupportService_StageConfirmationAttachment_Handler,
 		},
 		{
 			MethodName: "AddMessage",

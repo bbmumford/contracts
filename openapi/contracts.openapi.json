@@ -4616,6 +4616,12 @@
       },
       "contracts.support.v1.GenerateConfirmationTokenRequest": {
         "properties": {
+          "attachments": {
+            "items": {
+              "$ref": "#/components/schemas/contracts.support.v1.StagedAttachment"
+            },
+            "type": "array"
+          },
           "category": {
             "type": "string"
           },
@@ -4856,6 +4862,51 @@
               "$ref": "#/components/schemas/contracts.support.v1.KBArticle"
             },
             "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.support.v1.StageConfirmationAttachmentRequest": {
+        "properties": {
+          "contentType": {
+            "type": "string"
+          },
+          "data": {
+            "contentEncoding": "base64",
+            "type": "string"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "partitionId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_PARTITION"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.support.v1.StageConfirmationAttachmentResponse": {
+        "properties": {
+          "attachment": {
+            "$ref": "#/components/schemas/contracts.support.v1.StagedAttachment"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.support.v1.StagedAttachment": {
+        "properties": {
+          "contentType": {
+            "type": "string"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "sizeBytes": {
+            "format": "int64",
+            "type": "string"
           }
         },
         "type": "object"
@@ -8776,6 +8827,36 @@
         },
         "tags": [
           "contracts.storage.v1.StorageService"
+        ]
+      }
+    },
+    "/api/support/confirm/attachments": {
+      "post": {
+        "operationId": "SupportService_StageConfirmationAttachment",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/contracts.support.v1.StageConfirmationAttachmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.support.v1.StageConfirmationAttachmentResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.support.v1.SupportService"
         ]
       }
     },

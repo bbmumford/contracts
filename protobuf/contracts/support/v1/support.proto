@@ -79,6 +79,16 @@ service SupportService {
     option (contracts.options.v1.rateLimit) = RATE_LIMIT_STRICT;
   }
 
+  // Stage one file a confirmation token will name, before the token is generated;
+  // the ticket the token's redemption creates records it as an attachment
+  rpc StageConfirmationAttachment(StageConfirmationAttachmentRequest) returns (StageConfirmationAttachmentResponse) {
+    option (google.api.http) = {
+      post: "/api/support/confirm/attachments"
+      body: "*"
+    };
+    option (contracts.options.v1.rateLimit) = RATE_LIMIT_STRICT;
+  }
+
   // ========== Messages (partition-scoped) ==========
 
   // Add a message to a ticket
@@ -383,8 +393,31 @@ message GenerateConfirmationTokenRequest {
   string userId         = 10 [(contracts.options.v1.caller) = CALLER_SUBJECT];
   string customerPartitionId = 11;
   int32  ttlSeconds     = 12;
+  // The files StageConfirmationAttachment staged under the caller's partition
+  // that the ticket attaches; each is named by its ref.
+  repeated StagedAttachment attachments = 13;
 }
 message GenerateConfirmationTokenResponse { string token = 1; }
+
+// StagedAttachment is one staged file: ref, its content hash, is what names it;
+// filename is the sanitised name, contentType the type its bytes were read as
+// (never the type the uploader claimed), sizeBytes its length.
+message StagedAttachment {
+  string ref         = 1;
+  string filename    = 2;
+  string contentType = 3;
+  int64  sizeBytes   = 4;
+}
+
+// StageConfirmationAttachmentRequest carries one file: its name and the type the
+// uploader claimed, both advisory, and its bytes.
+message StageConfirmationAttachmentRequest {
+  string partitionId = 1 [(contracts.options.v1.caller) = CALLER_PARTITION];
+  string filename    = 2;
+  string contentType = 3;
+  bytes  data        = 4;
+}
+message StageConfirmationAttachmentResponse { StagedAttachment attachment = 1; }
 
 message ValidateConfirmationTokenRequest {
   string partitionId = 1 [(contracts.options.v1.caller) = CALLER_PARTITION];
