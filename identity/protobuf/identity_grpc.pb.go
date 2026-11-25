@@ -94,6 +94,7 @@ const (
 	IdentityService_GetPartition_FullMethodName                  = "/contracts.identity.v1.IdentityService/GetPartition"
 	IdentityService_GetPartitionStatus_FullMethodName            = "/contracts.identity.v1.IdentityService/GetPartitionStatus"
 	IdentityService_RenamePartition_FullMethodName               = "/contracts.identity.v1.IdentityService/RenamePartition"
+	IdentityService_SetPartitionLabel_FullMethodName             = "/contracts.identity.v1.IdentityService/SetPartitionLabel"
 	IdentityService_ResolveMembership_FullMethodName             = "/contracts.identity.v1.IdentityService/ResolveMembership"
 )
 
@@ -282,6 +283,11 @@ type IdentityServiceClient interface {
 	// partition's record, where sign-up writes the name the partition is founded
 	// with, and the rename is recorded on the partition's audit trail.
 	RenamePartition(ctx context.Context, in *RenamePartitionRequest, opts ...grpc.CallOption) (*RenamePartitionResponse, error)
+	// Set the word the apps show for the caller's own partition, and its plural,
+	// or clear both so the apps show their default. Only the partition's admins
+	// set it, and the partition is the proved caller's, never one the request
+	// chooses. orbtr.authentication.DescribeCaller answers it.
+	SetPartitionLabel(ctx context.Context, in *SetPartitionLabelRequest, opts ...grpc.CallOption) (*SetPartitionLabelResponse, error)
 	// Answer whether one subject holds a membership in one partition, and the
 	// kind of subject that membership is for. The asker is an endpoint admitting
 	// a mesh call whose principal asserts a partition other than the transport's,
@@ -1063,6 +1069,16 @@ func (c *identityServiceClient) RenamePartition(ctx context.Context, in *RenameP
 	return out, nil
 }
 
+func (c *identityServiceClient) SetPartitionLabel(ctx context.Context, in *SetPartitionLabelRequest, opts ...grpc.CallOption) (*SetPartitionLabelResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetPartitionLabelResponse)
+	err := c.cc.Invoke(ctx, IdentityService_SetPartitionLabel_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *identityServiceClient) ResolveMembership(ctx context.Context, in *ResolveMembershipRequest, opts ...grpc.CallOption) (*ResolveMembershipResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResolveMembershipResponse)
@@ -1258,6 +1274,11 @@ type IdentityServiceServer interface {
 	// partition's record, where sign-up writes the name the partition is founded
 	// with, and the rename is recorded on the partition's audit trail.
 	RenamePartition(context.Context, *RenamePartitionRequest) (*RenamePartitionResponse, error)
+	// Set the word the apps show for the caller's own partition, and its plural,
+	// or clear both so the apps show their default. Only the partition's admins
+	// set it, and the partition is the proved caller's, never one the request
+	// chooses. orbtr.authentication.DescribeCaller answers it.
+	SetPartitionLabel(context.Context, *SetPartitionLabelRequest) (*SetPartitionLabelResponse, error)
 	// Answer whether one subject holds a membership in one partition, and the
 	// kind of subject that membership is for. The asker is an endpoint admitting
 	// a mesh call whose principal asserts a partition other than the transport's,
@@ -1513,6 +1534,9 @@ func (UnimplementedIdentityServiceServer) GetPartitionStatus(context.Context, *G
 }
 func (UnimplementedIdentityServiceServer) RenamePartition(context.Context, *RenamePartitionRequest) (*RenamePartitionResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RenamePartition not implemented")
+}
+func (UnimplementedIdentityServiceServer) SetPartitionLabel(context.Context, *SetPartitionLabelRequest) (*SetPartitionLabelResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetPartitionLabel not implemented")
 }
 func (UnimplementedIdentityServiceServer) ResolveMembership(context.Context, *ResolveMembershipRequest) (*ResolveMembershipResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResolveMembership not implemented")
@@ -2888,6 +2912,24 @@ func _IdentityService_RenamePartition_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _IdentityService_SetPartitionLabel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetPartitionLabelRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IdentityServiceServer).SetPartitionLabel(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IdentityService_SetPartitionLabel_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IdentityServiceServer).SetPartitionLabel(ctx, req.(*SetPartitionLabelRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _IdentityService_ResolveMembership_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ResolveMembershipRequest)
 	if err := dec(in); err != nil {
@@ -3212,6 +3254,10 @@ var IdentityService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RenamePartition",
 			Handler:    _IdentityService_RenamePartition_Handler,
+		},
+		{
+			MethodName: "SetPartitionLabel",
+			Handler:    _IdentityService_SetPartitionLabel_Handler,
 		},
 		{
 			MethodName: "ResolveMembership",

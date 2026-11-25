@@ -548,6 +548,13 @@ service IdentityService {
   rpc RenamePartition(RenamePartitionRequest) returns (RenamePartitionResponse) {
   }
 
+  // Set the word the apps show for the caller's own partition, and its plural,
+  // or clear both so the apps show their default. Only the partition's admins
+  // set it, and the partition is the proved caller's, never one the request
+  // chooses. orbtr.authentication.DescribeCaller answers it.
+  rpc SetPartitionLabel(SetPartitionLabelRequest) returns (SetPartitionLabelResponse) {
+  }
+
   // ========== Partition membership ==========
 
   // Answer whether one subject holds a membership in one partition, and the
@@ -804,6 +811,24 @@ message RenamePartitionRequest {
 
 message RenamePartitionResponse {
   Partition partition = 1; // the caller's partition and the name it now carries
+}
+
+
+// SetPartitionLabelRequest carries the word for the caller's partition and its
+// plural. partitionId is compare-only, as RenamePartitionRequest's is. Both are
+// trimmed; both empty clears the word, and one without the other is refused.
+message SetPartitionLabelRequest {
+  string partitionId          = 1 [(contracts.options.v1.caller) = CALLER_PARTITION];
+  string partitionLabel       = 2;
+  string partitionLabelPlural = 3;
+}
+
+
+// SetPartitionLabelResponse answers the word and plural the partition now
+// holds, both empty once cleared (DescribeCaller then answers the apps' default).
+message SetPartitionLabelResponse {
+  string partitionLabel       = 1;
+  string partitionLabelPlural = 2;
 }
 
 

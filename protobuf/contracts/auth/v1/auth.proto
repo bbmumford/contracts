@@ -1861,6 +1861,11 @@ message DescribeCallerResponse {
   // plan whose features entitlements lists; empty when the caller holds no
   // plan there.
   string plan = 10;
+  // The word the apps show for the caller's partition and its plural, as the
+  // partition's admins set them (orbtr.identity.SetPartitionLabel); Workspace
+  // and Workspaces when they set none.
+  string partitionLabel       = 11;
+  string partitionLabelPlural = 12;
 }
 
 // SpendIDRequest names the id to spend, the namespace it is spent in (the
