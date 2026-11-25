@@ -51,9 +51,15 @@ type FunctionPluginArtifact struct {
 	// Unix milliseconds.
 	AdmittedAtMs int64 `protobuf:"varint,12,opt,name=admittedAtMs,proto3" json:"admittedAtMs,omitempty"`
 	// Set only for an imported artifact.
-	Provenance    *ImportProvenance `protobuf:"bytes,13,opt,name=provenance,proto3" json:"provenance,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Provenance *ImportProvenance `protobuf:"bytes,13,opt,name=provenance,proto3" json:"provenance,omitempty"`
+	// "wasm" or "native", as the manifest names it ("wasm" when it names none).
+	Runtime string `protobuf:"bytes,14,opt,name=runtime,proto3" json:"runtime,omitempty"`
+	// A native artifact's executables, one per platform its manifest names, each
+	// with its platform, sha256 and signature; body is never set here. Empty for a
+	// wasm artifact.
+	NativeArtifacts []*NativeArtifact `protobuf:"bytes,15,rep,name=nativeArtifacts,proto3" json:"nativeArtifacts,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *FunctionPluginArtifact) Reset() {
@@ -177,6 +183,98 @@ func (x *FunctionPluginArtifact) GetProvenance() *ImportProvenance {
 	return nil
 }
 
+func (x *FunctionPluginArtifact) GetRuntime() string {
+	if x != nil {
+		return x.Runtime
+	}
+	return ""
+}
+
+func (x *FunctionPluginArtifact) GetNativeArtifacts() []*NativeArtifact {
+	if x != nil {
+		return x.NativeArtifacts
+	}
+	return nil
+}
+
+// NativeArtifact is one executable of a native plugin version: the platform it
+// runs on, its digest, the author's signature over it, and, where a call
+// carries the executable, its bytes. The catalogue holds one per platform the
+// manifest names.
+type NativeArtifact struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// GOOS/GOARCH, one of the manifest's artifact platforms.
+	Platform string `protobuf:"bytes,1,opt,name=platform,proto3" json:"platform,omitempty"`
+	// SHA-256 of the executable; equal to the manifest's artifact for platform.
+	Sha256 string `protobuf:"bytes,2,opt,name=sha256,proto3" json:"sha256,omitempty"`
+	// Ed25519 by the author key over the domain-separated bytes binding the
+	// artifact id, the platform and the digest, so the executable is checked
+	// against the author without the serving host.
+	Signature []byte `protobuf:"bytes,3,opt,name=signature,proto3" json:"signature,omitempty"`
+	// The executable. Set on admission and on Pull; empty in every view.
+	Body          []byte `protobuf:"bytes,4,opt,name=body,proto3" json:"body,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NativeArtifact) Reset() {
+	*x = NativeArtifact{}
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NativeArtifact) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NativeArtifact) ProtoMessage() {}
+
+func (x *NativeArtifact) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NativeArtifact.ProtoReflect.Descriptor instead.
+func (*NativeArtifact) Descriptor() ([]byte, []int) {
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *NativeArtifact) GetPlatform() string {
+	if x != nil {
+		return x.Platform
+	}
+	return ""
+}
+
+func (x *NativeArtifact) GetSha256() string {
+	if x != nil {
+		return x.Sha256
+	}
+	return ""
+}
+
+func (x *NativeArtifact) GetSignature() []byte {
+	if x != nil {
+		return x.Signature
+	}
+	return nil
+}
+
+func (x *NativeArtifact) GetBody() []byte {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
 // ImportProvenance is the exporter a bundle declares. It confers no trust: the
 // importing partition's own decision on the author key is the gate.
 type ImportProvenance struct {
@@ -192,7 +290,7 @@ type ImportProvenance struct {
 
 func (x *ImportProvenance) Reset() {
 	*x = ImportProvenance{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[1]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -204,7 +302,7 @@ func (x *ImportProvenance) String() string {
 func (*ImportProvenance) ProtoMessage() {}
 
 func (x *ImportProvenance) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[1]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -217,7 +315,7 @@ func (x *ImportProvenance) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportProvenance.ProtoReflect.Descriptor instead.
 func (*ImportProvenance) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{1}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *ImportProvenance) GetExporterPubkey() string {
@@ -263,7 +361,7 @@ type AuthorTrust struct {
 
 func (x *AuthorTrust) Reset() {
 	*x = AuthorTrust{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[2]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -275,7 +373,7 @@ func (x *AuthorTrust) String() string {
 func (*AuthorTrust) ProtoMessage() {}
 
 func (x *AuthorTrust) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[2]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -288,7 +386,7 @@ func (x *AuthorTrust) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthorTrust.ProtoReflect.Descriptor instead.
 func (*AuthorTrust) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{2}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *AuthorTrust) GetAuthorFingerprint() string {
@@ -359,7 +457,7 @@ type PluginGrant struct {
 
 func (x *PluginGrant) Reset() {
 	*x = PluginGrant{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[3]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -371,7 +469,7 @@ func (x *PluginGrant) String() string {
 func (*PluginGrant) ProtoMessage() {}
 
 func (x *PluginGrant) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[3]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -384,7 +482,7 @@ func (x *PluginGrant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PluginGrant.ProtoReflect.Descriptor instead.
 func (*PluginGrant) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{3}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *PluginGrant) GetHostCapabilities() []string {
@@ -427,7 +525,7 @@ type Enablement struct {
 
 func (x *Enablement) Reset() {
 	*x = Enablement{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[4]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -439,7 +537,7 @@ func (x *Enablement) String() string {
 func (*Enablement) ProtoMessage() {}
 
 func (x *Enablement) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[4]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -452,7 +550,7 @@ func (x *Enablement) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Enablement.ProtoReflect.Descriptor instead.
 func (*Enablement) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{4}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *Enablement) GetEnablementId() string {
@@ -550,7 +648,7 @@ type CatalogueEntry struct {
 
 func (x *CatalogueEntry) Reset() {
 	*x = CatalogueEntry{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[5]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -562,7 +660,7 @@ func (x *CatalogueEntry) String() string {
 func (*CatalogueEntry) ProtoMessage() {}
 
 func (x *CatalogueEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[5]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -575,7 +673,7 @@ func (x *CatalogueEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CatalogueEntry.ProtoReflect.Descriptor instead.
 func (*CatalogueEntry) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{5}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *CatalogueEntry) GetArtifact() *FunctionPluginArtifact {
@@ -619,7 +717,7 @@ type ListRequest struct {
 
 func (x *ListRequest) Reset() {
 	*x = ListRequest{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[6]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -631,7 +729,7 @@ func (x *ListRequest) String() string {
 func (*ListRequest) ProtoMessage() {}
 
 func (x *ListRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[6]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -644,7 +742,7 @@ func (x *ListRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRequest.ProtoReflect.Descriptor instead.
 func (*ListRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{6}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ListRequest) GetPluginId() string {
@@ -670,7 +768,7 @@ type ListResponse struct {
 
 func (x *ListResponse) Reset() {
 	*x = ListResponse{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[7]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -682,7 +780,7 @@ func (x *ListResponse) String() string {
 func (*ListResponse) ProtoMessage() {}
 
 func (x *ListResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[7]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -695,7 +793,7 @@ func (x *ListResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListResponse.ProtoReflect.Descriptor instead.
 func (*ListResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{7}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ListResponse) GetEntries() []*CatalogueEntry {
@@ -714,7 +812,7 @@ type GetRequest struct {
 
 func (x *GetRequest) Reset() {
 	*x = GetRequest{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[8]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -726,7 +824,7 @@ func (x *GetRequest) String() string {
 func (*GetRequest) ProtoMessage() {}
 
 func (x *GetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[8]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -739,7 +837,7 @@ func (x *GetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRequest.ProtoReflect.Descriptor instead.
 func (*GetRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{8}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *GetRequest) GetArtifactId() string {
@@ -758,7 +856,7 @@ type GetResponse struct {
 
 func (x *GetResponse) Reset() {
 	*x = GetResponse{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[9]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -770,7 +868,7 @@ func (x *GetResponse) String() string {
 func (*GetResponse) ProtoMessage() {}
 
 func (x *GetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[9]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -783,7 +881,7 @@ func (x *GetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetResponse.ProtoReflect.Descriptor instead.
 func (*GetResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{9}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *GetResponse) GetEntry() *CatalogueEntry {
@@ -804,7 +902,7 @@ type ResolveForProfileRequest struct {
 
 func (x *ResolveForProfileRequest) Reset() {
 	*x = ResolveForProfileRequest{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[10]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -816,7 +914,7 @@ func (x *ResolveForProfileRequest) String() string {
 func (*ResolveForProfileRequest) ProtoMessage() {}
 
 func (x *ResolveForProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[10]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -829,7 +927,7 @@ func (x *ResolveForProfileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolveForProfileRequest.ProtoReflect.Descriptor instead.
 func (*ResolveForProfileRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{10}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ResolveForProfileRequest) GetBillingProfileId() string {
@@ -862,7 +960,7 @@ type ResolvedPlugin struct {
 
 func (x *ResolvedPlugin) Reset() {
 	*x = ResolvedPlugin{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[11]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -874,7 +972,7 @@ func (x *ResolvedPlugin) String() string {
 func (*ResolvedPlugin) ProtoMessage() {}
 
 func (x *ResolvedPlugin) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[11]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -887,7 +985,7 @@ func (x *ResolvedPlugin) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolvedPlugin.ProtoReflect.Descriptor instead.
 func (*ResolvedPlugin) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{11}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ResolvedPlugin) GetPluginId() string {
@@ -969,7 +1067,7 @@ type ResolveForProfileResponse struct {
 
 func (x *ResolveForProfileResponse) Reset() {
 	*x = ResolveForProfileResponse{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[12]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -981,7 +1079,7 @@ func (x *ResolveForProfileResponse) String() string {
 func (*ResolveForProfileResponse) ProtoMessage() {}
 
 func (x *ResolveForProfileResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[12]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -994,7 +1092,7 @@ func (x *ResolveForProfileResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolveForProfileResponse.ProtoReflect.Descriptor instead.
 func (*ResolveForProfileResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{12}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ResolveForProfileResponse) GetPlugins() []*ResolvedPlugin {
@@ -1010,19 +1108,24 @@ type AdmitFunctionPluginRequest struct {
 	// it and builds the canonical bytes itself; these bytes are neither stored
 	// nor endorsed.
 	Manifest []byte `protobuf:"bytes,1,opt,name=manifest,proto3" json:"manifest,omitempty"`
-	// The wasm module. Its SHA-256 must equal the manifest's wasmSha256.
+	// The wasm module. Its SHA-256 must equal the manifest's wasmSha256. Empty
+	// for a native plugin.
 	Wasm []byte `protobuf:"bytes,2,opt,name=wasm,proto3" json:"wasm,omitempty"`
 	// The author's Ed25519 public key.
 	AuthorPubkey string `protobuf:"bytes,3,opt,name=authorPubkey,proto3" json:"authorPubkey,omitempty"`
 	// Ed25519 by that key over the domain-separated canonical manifest.
 	AuthorSignature []byte `protobuf:"bytes,4,opt,name=authorSignature,proto3" json:"authorSignature,omitempty"`
+	// A native plugin's executables: exactly one for each platform its manifest
+	// names, each body's SHA-256 the manifest's artifact for that platform and
+	// its signature by the author key. Empty for a wasm plugin.
+	NativeArtifacts []*NativeArtifact `protobuf:"bytes,5,rep,name=nativeArtifacts,proto3" json:"nativeArtifacts,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
 
 func (x *AdmitFunctionPluginRequest) Reset() {
 	*x = AdmitFunctionPluginRequest{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[13]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1034,7 +1137,7 @@ func (x *AdmitFunctionPluginRequest) String() string {
 func (*AdmitFunctionPluginRequest) ProtoMessage() {}
 
 func (x *AdmitFunctionPluginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[13]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1047,7 +1150,7 @@ func (x *AdmitFunctionPluginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdmitFunctionPluginRequest.ProtoReflect.Descriptor instead.
 func (*AdmitFunctionPluginRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{13}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *AdmitFunctionPluginRequest) GetManifest() []byte {
@@ -1078,6 +1181,13 @@ func (x *AdmitFunctionPluginRequest) GetAuthorSignature() []byte {
 	return nil
 }
 
+func (x *AdmitFunctionPluginRequest) GetNativeArtifacts() []*NativeArtifact {
+	if x != nil {
+		return x.NativeArtifacts
+	}
+	return nil
+}
+
 type AdmitFunctionPluginResponse struct {
 	state         protoimpl.MessageState  `protogen:"open.v1"`
 	Artifact      *FunctionPluginArtifact `protobuf:"bytes,1,opt,name=artifact,proto3" json:"artifact,omitempty"`
@@ -1087,7 +1197,7 @@ type AdmitFunctionPluginResponse struct {
 
 func (x *AdmitFunctionPluginResponse) Reset() {
 	*x = AdmitFunctionPluginResponse{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[14]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1099,7 +1209,7 @@ func (x *AdmitFunctionPluginResponse) String() string {
 func (*AdmitFunctionPluginResponse) ProtoMessage() {}
 
 func (x *AdmitFunctionPluginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[14]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1112,7 +1222,7 @@ func (x *AdmitFunctionPluginResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdmitFunctionPluginResponse.ProtoReflect.Descriptor instead.
 func (*AdmitFunctionPluginResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{14}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *AdmitFunctionPluginResponse) GetArtifact() *FunctionPluginArtifact {
@@ -1137,7 +1247,7 @@ type EnableFunctionPluginRequest struct {
 
 func (x *EnableFunctionPluginRequest) Reset() {
 	*x = EnableFunctionPluginRequest{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[15]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1149,7 +1259,7 @@ func (x *EnableFunctionPluginRequest) String() string {
 func (*EnableFunctionPluginRequest) ProtoMessage() {}
 
 func (x *EnableFunctionPluginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[15]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1162,7 +1272,7 @@ func (x *EnableFunctionPluginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnableFunctionPluginRequest.ProtoReflect.Descriptor instead.
 func (*EnableFunctionPluginRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{15}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *EnableFunctionPluginRequest) GetArtifactId() string {
@@ -1205,7 +1315,7 @@ type EnableFunctionPluginResponse struct {
 
 func (x *EnableFunctionPluginResponse) Reset() {
 	*x = EnableFunctionPluginResponse{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[16]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1217,7 +1327,7 @@ func (x *EnableFunctionPluginResponse) String() string {
 func (*EnableFunctionPluginResponse) ProtoMessage() {}
 
 func (x *EnableFunctionPluginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[16]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1230,7 +1340,7 @@ func (x *EnableFunctionPluginResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnableFunctionPluginResponse.ProtoReflect.Descriptor instead.
 func (*EnableFunctionPluginResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{16}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *EnableFunctionPluginResponse) GetEnablement() *Enablement {
@@ -1259,7 +1369,7 @@ type DisableFunctionPluginRequest struct {
 
 func (x *DisableFunctionPluginRequest) Reset() {
 	*x = DisableFunctionPluginRequest{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[17]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1271,7 +1381,7 @@ func (x *DisableFunctionPluginRequest) String() string {
 func (*DisableFunctionPluginRequest) ProtoMessage() {}
 
 func (x *DisableFunctionPluginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[17]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1284,7 +1394,7 @@ func (x *DisableFunctionPluginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisableFunctionPluginRequest.ProtoReflect.Descriptor instead.
 func (*DisableFunctionPluginRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{17}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *DisableFunctionPluginRequest) GetPluginId() string {
@@ -1317,7 +1427,7 @@ type DisableFunctionPluginResponse struct {
 
 func (x *DisableFunctionPluginResponse) Reset() {
 	*x = DisableFunctionPluginResponse{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[18]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1329,7 +1439,7 @@ func (x *DisableFunctionPluginResponse) String() string {
 func (*DisableFunctionPluginResponse) ProtoMessage() {}
 
 func (x *DisableFunctionPluginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[18]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1342,7 +1452,7 @@ func (x *DisableFunctionPluginResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisableFunctionPluginResponse.ProtoReflect.Descriptor instead.
 func (*DisableFunctionPluginResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{18}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *DisableFunctionPluginResponse) GetEnablement() *Enablement {
@@ -1362,7 +1472,7 @@ type ListAuthorsRequest struct {
 
 func (x *ListAuthorsRequest) Reset() {
 	*x = ListAuthorsRequest{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[19]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1374,7 +1484,7 @@ func (x *ListAuthorsRequest) String() string {
 func (*ListAuthorsRequest) ProtoMessage() {}
 
 func (x *ListAuthorsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[19]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1387,7 +1497,7 @@ func (x *ListAuthorsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAuthorsRequest.ProtoReflect.Descriptor instead.
 func (*ListAuthorsRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{19}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ListAuthorsRequest) GetState() string {
@@ -1406,7 +1516,7 @@ type ListAuthorsResponse struct {
 
 func (x *ListAuthorsResponse) Reset() {
 	*x = ListAuthorsResponse{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[20]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1418,7 +1528,7 @@ func (x *ListAuthorsResponse) String() string {
 func (*ListAuthorsResponse) ProtoMessage() {}
 
 func (x *ListAuthorsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[20]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1431,7 +1541,7 @@ func (x *ListAuthorsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAuthorsResponse.ProtoReflect.Descriptor instead.
 func (*ListAuthorsResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{20}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ListAuthorsResponse) GetAuthors() []*AuthorTrust {
@@ -1450,7 +1560,7 @@ type GetAuthorRequest struct {
 
 func (x *GetAuthorRequest) Reset() {
 	*x = GetAuthorRequest{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[21]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1462,7 +1572,7 @@ func (x *GetAuthorRequest) String() string {
 func (*GetAuthorRequest) ProtoMessage() {}
 
 func (x *GetAuthorRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[21]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1475,7 +1585,7 @@ func (x *GetAuthorRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAuthorRequest.ProtoReflect.Descriptor instead.
 func (*GetAuthorRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{21}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *GetAuthorRequest) GetAuthorFingerprint() string {
@@ -1494,7 +1604,7 @@ type GetAuthorResponse struct {
 
 func (x *GetAuthorResponse) Reset() {
 	*x = GetAuthorResponse{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[22]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1506,7 +1616,7 @@ func (x *GetAuthorResponse) String() string {
 func (*GetAuthorResponse) ProtoMessage() {}
 
 func (x *GetAuthorResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[22]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1519,7 +1629,7 @@ func (x *GetAuthorResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAuthorResponse.ProtoReflect.Descriptor instead.
 func (*GetAuthorResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{22}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *GetAuthorResponse) GetAuthor() *AuthorTrust {
@@ -1541,7 +1651,7 @@ type TrustAuthorRequest struct {
 
 func (x *TrustAuthorRequest) Reset() {
 	*x = TrustAuthorRequest{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[23]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1553,7 +1663,7 @@ func (x *TrustAuthorRequest) String() string {
 func (*TrustAuthorRequest) ProtoMessage() {}
 
 func (x *TrustAuthorRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[23]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1566,7 +1676,7 @@ func (x *TrustAuthorRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrustAuthorRequest.ProtoReflect.Descriptor instead.
 func (*TrustAuthorRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{23}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *TrustAuthorRequest) GetAuthorPubkey() string {
@@ -1592,7 +1702,7 @@ type TrustAuthorResponse struct {
 
 func (x *TrustAuthorResponse) Reset() {
 	*x = TrustAuthorResponse{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[24]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1604,7 +1714,7 @@ func (x *TrustAuthorResponse) String() string {
 func (*TrustAuthorResponse) ProtoMessage() {}
 
 func (x *TrustAuthorResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[24]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1617,7 +1727,7 @@ func (x *TrustAuthorResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrustAuthorResponse.ProtoReflect.Descriptor instead.
 func (*TrustAuthorResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{24}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *TrustAuthorResponse) GetAuthor() *AuthorTrust {
@@ -1636,7 +1746,7 @@ type RevokePluginAuthorRequest struct {
 
 func (x *RevokePluginAuthorRequest) Reset() {
 	*x = RevokePluginAuthorRequest{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[25]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1648,7 +1758,7 @@ func (x *RevokePluginAuthorRequest) String() string {
 func (*RevokePluginAuthorRequest) ProtoMessage() {}
 
 func (x *RevokePluginAuthorRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[25]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1661,7 +1771,7 @@ func (x *RevokePluginAuthorRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokePluginAuthorRequest.ProtoReflect.Descriptor instead.
 func (*RevokePluginAuthorRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{25}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *RevokePluginAuthorRequest) GetAuthorFingerprint() string {
@@ -1682,7 +1792,7 @@ type RevokePluginAuthorResponse struct {
 
 func (x *RevokePluginAuthorResponse) Reset() {
 	*x = RevokePluginAuthorResponse{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[26]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1694,7 +1804,7 @@ func (x *RevokePluginAuthorResponse) String() string {
 func (*RevokePluginAuthorResponse) ProtoMessage() {}
 
 func (x *RevokePluginAuthorResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[26]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1707,7 +1817,7 @@ func (x *RevokePluginAuthorResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokePluginAuthorResponse.ProtoReflect.Descriptor instead.
 func (*RevokePluginAuthorResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{26}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *RevokePluginAuthorResponse) GetAuthor() *AuthorTrust {
@@ -1733,7 +1843,7 @@ type ExportRequest struct {
 
 func (x *ExportRequest) Reset() {
 	*x = ExportRequest{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[27]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1745,7 +1855,7 @@ func (x *ExportRequest) String() string {
 func (*ExportRequest) ProtoMessage() {}
 
 func (x *ExportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[27]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1758,7 +1868,7 @@ func (x *ExportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportRequest.ProtoReflect.Descriptor instead.
 func (*ExportRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{27}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ExportRequest) GetArtifactId() string {
@@ -1780,7 +1890,7 @@ type ExportResponse struct {
 
 func (x *ExportResponse) Reset() {
 	*x = ExportResponse{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[28]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1792,7 +1902,7 @@ func (x *ExportResponse) String() string {
 func (*ExportResponse) ProtoMessage() {}
 
 func (x *ExportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[28]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1805,7 +1915,7 @@ func (x *ExportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportResponse.ProtoReflect.Descriptor instead.
 func (*ExportResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{28}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ExportResponse) GetBundle() []byte {
@@ -1850,7 +1960,7 @@ type ImportPreview struct {
 
 func (x *ImportPreview) Reset() {
 	*x = ImportPreview{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[29]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1862,7 +1972,7 @@ func (x *ImportPreview) String() string {
 func (*ImportPreview) ProtoMessage() {}
 
 func (x *ImportPreview) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[29]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1875,7 +1985,7 @@ func (x *ImportPreview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportPreview.ProtoReflect.Descriptor instead.
 func (*ImportPreview) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{29}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ImportPreview) GetExporter() *ImportProvenance {
@@ -1971,7 +2081,7 @@ type ImportRequest struct {
 
 func (x *ImportRequest) Reset() {
 	*x = ImportRequest{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[30]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1983,7 +2093,7 @@ func (x *ImportRequest) String() string {
 func (*ImportRequest) ProtoMessage() {}
 
 func (x *ImportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[30]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1996,7 +2106,7 @@ func (x *ImportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportRequest.ProtoReflect.Descriptor instead.
 func (*ImportRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{30}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ImportRequest) GetBundle() []byte {
@@ -2015,7 +2125,7 @@ type ImportResponse struct {
 
 func (x *ImportResponse) Reset() {
 	*x = ImportResponse{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[31]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2027,7 +2137,7 @@ func (x *ImportResponse) String() string {
 func (*ImportResponse) ProtoMessage() {}
 
 func (x *ImportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[31]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2040,7 +2150,7 @@ func (x *ImportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportResponse.ProtoReflect.Descriptor instead.
 func (*ImportResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{31}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ImportResponse) GetPreview() *ImportPreview {
@@ -2062,7 +2172,7 @@ type ImportConfirmRequest struct {
 
 func (x *ImportConfirmRequest) Reset() {
 	*x = ImportConfirmRequest{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[32]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2074,7 +2184,7 @@ func (x *ImportConfirmRequest) String() string {
 func (*ImportConfirmRequest) ProtoMessage() {}
 
 func (x *ImportConfirmRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[32]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2087,7 +2197,7 @@ func (x *ImportConfirmRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportConfirmRequest.ProtoReflect.Descriptor instead.
 func (*ImportConfirmRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{32}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ImportConfirmRequest) GetBundle() []byte {
@@ -2113,7 +2223,7 @@ type ImportConfirmResponse struct {
 
 func (x *ImportConfirmResponse) Reset() {
 	*x = ImportConfirmResponse{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[33]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2125,7 +2235,7 @@ func (x *ImportConfirmResponse) String() string {
 func (*ImportConfirmResponse) ProtoMessage() {}
 
 func (x *ImportConfirmResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[33]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2138,7 +2248,7 @@ func (x *ImportConfirmResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportConfirmResponse.ProtoReflect.Descriptor instead.
 func (*ImportConfirmResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{33}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *ImportConfirmResponse) GetArtifact() *FunctionPluginArtifact {
@@ -2159,7 +2269,7 @@ type PreviewImportFromURLRequest struct {
 
 func (x *PreviewImportFromURLRequest) Reset() {
 	*x = PreviewImportFromURLRequest{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[34]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2171,7 +2281,7 @@ func (x *PreviewImportFromURLRequest) String() string {
 func (*PreviewImportFromURLRequest) ProtoMessage() {}
 
 func (x *PreviewImportFromURLRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[34]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2184,7 +2294,7 @@ func (x *PreviewImportFromURLRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewImportFromURLRequest.ProtoReflect.Descriptor instead.
 func (*PreviewImportFromURLRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{34}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *PreviewImportFromURLRequest) GetUrl() string {
@@ -2203,7 +2313,7 @@ type PreviewImportFromURLResponse struct {
 
 func (x *PreviewImportFromURLResponse) Reset() {
 	*x = PreviewImportFromURLResponse{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[35]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2215,7 +2325,7 @@ func (x *PreviewImportFromURLResponse) String() string {
 func (*PreviewImportFromURLResponse) ProtoMessage() {}
 
 func (x *PreviewImportFromURLResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[35]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2228,7 +2338,7 @@ func (x *PreviewImportFromURLResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewImportFromURLResponse.ProtoReflect.Descriptor instead.
 func (*PreviewImportFromURLResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{35}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *PreviewImportFromURLResponse) GetPreview() *ImportPreview {
@@ -2252,7 +2362,7 @@ type ImportFromURLRequest struct {
 
 func (x *ImportFromURLRequest) Reset() {
 	*x = ImportFromURLRequest{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[36]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2264,7 +2374,7 @@ func (x *ImportFromURLRequest) String() string {
 func (*ImportFromURLRequest) ProtoMessage() {}
 
 func (x *ImportFromURLRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[36]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2277,7 +2387,7 @@ func (x *ImportFromURLRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportFromURLRequest.ProtoReflect.Descriptor instead.
 func (*ImportFromURLRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{36}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ImportFromURLRequest) GetUrl() string {
@@ -2303,7 +2413,7 @@ type ImportFromURLResponse struct {
 
 func (x *ImportFromURLResponse) Reset() {
 	*x = ImportFromURLResponse{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[37]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2315,7 +2425,7 @@ func (x *ImportFromURLResponse) String() string {
 func (*ImportFromURLResponse) ProtoMessage() {}
 
 func (x *ImportFromURLResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[37]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2328,7 +2438,7 @@ func (x *ImportFromURLResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportFromURLResponse.ProtoReflect.Descriptor instead.
 func (*ImportFromURLResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{37}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ImportFromURLResponse) GetArtifact() *FunctionPluginArtifact {
@@ -2344,14 +2454,17 @@ type PullPluginRequest struct {
 	// artifact its partition has live at partition scope.
 	PluginId string `protobuf:"bytes,1,opt,name=pluginId,proto3" json:"pluginId,omitempty"`
 	// The etag the device last received, or empty on a cold fetch.
-	CurrentEtag   string `protobuf:"bytes,2,opt,name=currentEtag,proto3" json:"currentEtag,omitempty"`
+	CurrentEtag string `protobuf:"bytes,2,opt,name=currentEtag,proto3" json:"currentEtag,omitempty"`
+	// The device's GOOS/GOARCH. A native plugin is delivered with its executable
+	// for this platform alone, and refused when it has none.
+	Platform      string `protobuf:"bytes,3,opt,name=platform,proto3" json:"platform,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *PullPluginRequest) Reset() {
 	*x = PullPluginRequest{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[38]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2363,7 +2476,7 @@ func (x *PullPluginRequest) String() string {
 func (*PullPluginRequest) ProtoMessage() {}
 
 func (x *PullPluginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[38]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2376,7 +2489,7 @@ func (x *PullPluginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PullPluginRequest.ProtoReflect.Descriptor instead.
 func (*PullPluginRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{38}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *PullPluginRequest) GetPluginId() string {
@@ -2389,6 +2502,13 @@ func (x *PullPluginRequest) GetPluginId() string {
 func (x *PullPluginRequest) GetCurrentEtag() string {
 	if x != nil {
 		return x.CurrentEtag
+	}
+	return ""
+}
+
+func (x *PullPluginRequest) GetPlatform() string {
+	if x != nil {
+		return x.Platform
 	}
 	return ""
 }
@@ -2408,14 +2528,17 @@ type PullPluginResponse struct {
 	Wasm []byte `protobuf:"bytes,4,opt,name=wasm,proto3" json:"wasm,omitempty"`
 	// True when the plugin may no longer run in the partition; manifest and wasm
 	// are empty, and the device evicts its cached copy and unloads the plugin.
-	Withdrawn     bool `protobuf:"varint,5,opt,name=withdrawn,proto3" json:"withdrawn,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Withdrawn bool `protobuf:"varint,5,opt,name=withdrawn,proto3" json:"withdrawn,omitempty"`
+	// A native plugin's executable for the request's platform, with its digest
+	// and the author's signature; wasm is then empty.
+	NativeArtifact *NativeArtifact `protobuf:"bytes,6,opt,name=nativeArtifact,proto3" json:"nativeArtifact,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *PullPluginResponse) Reset() {
 	*x = PullPluginResponse{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[39]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2427,7 +2550,7 @@ func (x *PullPluginResponse) String() string {
 func (*PullPluginResponse) ProtoMessage() {}
 
 func (x *PullPluginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[39]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2440,7 +2563,7 @@ func (x *PullPluginResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PullPluginResponse.ProtoReflect.Descriptor instead.
 func (*PullPluginResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{39}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *PullPluginResponse) GetNotModified() bool {
@@ -2478,6 +2601,13 @@ func (x *PullPluginResponse) GetWithdrawn() bool {
 	return false
 }
 
+func (x *PullPluginResponse) GetNativeArtifact() *NativeArtifact {
+	if x != nil {
+		return x.NativeArtifact
+	}
+	return nil
+}
+
 type GetForEnforcementRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The partition whose catalogue is read; never the control
@@ -2491,7 +2621,7 @@ type GetForEnforcementRequest struct {
 
 func (x *GetForEnforcementRequest) Reset() {
 	*x = GetForEnforcementRequest{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[40]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2503,7 +2633,7 @@ func (x *GetForEnforcementRequest) String() string {
 func (*GetForEnforcementRequest) ProtoMessage() {}
 
 func (x *GetForEnforcementRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[40]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2516,7 +2646,7 @@ func (x *GetForEnforcementRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetForEnforcementRequest.ProtoReflect.Descriptor instead.
 func (*GetForEnforcementRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{40}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *GetForEnforcementRequest) GetPartitionId() string {
@@ -2543,7 +2673,7 @@ type GetForEnforcementResponse struct {
 
 func (x *GetForEnforcementResponse) Reset() {
 	*x = GetForEnforcementResponse{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[41]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2555,7 +2685,7 @@ func (x *GetForEnforcementResponse) String() string {
 func (*GetForEnforcementResponse) ProtoMessage() {}
 
 func (x *GetForEnforcementResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[41]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2568,7 +2698,7 @@ func (x *GetForEnforcementResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetForEnforcementResponse.ProtoReflect.Descriptor instead.
 func (*GetForEnforcementResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{41}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *GetForEnforcementResponse) GetPlugin() *ResolvedPlugin {
@@ -2582,7 +2712,7 @@ var File_contracts_plugins_v1_plugins_proto protoreflect.FileDescriptor
 
 const file_contracts_plugins_v1_plugins_proto_rawDesc = "" +
 	"\n" +
-	"\"contracts/plugins/v1/plugins.proto\x12\x14contracts.plugins.v1\x1a\"contracts/options/v1/options.proto\"\xfa\x03\n" +
+	"\"contracts/plugins/v1/plugins.proto\x12\x14contracts.plugins.v1\x1a\"contracts/options/v1/options.proto\"\xe4\x04\n" +
 	"\x16FunctionPluginArtifact\x12\x1e\n" +
 	"\n" +
 	"artifactId\x18\x01 \x01(\tR\n" +
@@ -2603,7 +2733,14 @@ const file_contracts_plugins_v1_plugins_proto_rawDesc = "" +
 	"\fadmittedAtMs\x18\f \x01(\x03R\fadmittedAtMs\x12F\n" +
 	"\n" +
 	"provenance\x18\r \x01(\v2&.contracts.plugins.v1.ImportProvenanceR\n" +
-	"provenance\"\x90\x01\n" +
+	"provenance\x12\x18\n" +
+	"\aruntime\x18\x0e \x01(\tR\aruntime\x12N\n" +
+	"\x0fnativeArtifacts\x18\x0f \x03(\v2$.contracts.plugins.v1.NativeArtifactR\x0fnativeArtifacts\"v\n" +
+	"\x0eNativeArtifact\x12\x1a\n" +
+	"\bplatform\x18\x01 \x01(\tR\bplatform\x12\x16\n" +
+	"\x06sha256\x18\x02 \x01(\tR\x06sha256\x12\x1c\n" +
+	"\tsignature\x18\x03 \x01(\fR\tsignature\x12\x12\n" +
+	"\x04body\x18\x04 \x01(\fR\x04body\"\x90\x01\n" +
 	"\x10ImportProvenance\x12&\n" +
 	"\x0eexporterPubkey\x18\x01 \x01(\tR\x0eexporterPubkey\x120\n" +
 	"\x13exporterDisplayName\x18\x02 \x01(\tR\x13exporterDisplayName\x12\"\n" +
@@ -2672,12 +2809,13 @@ const file_contracts_plugins_v1_plugins_proto_rawDesc = "" +
 	"\bmanifest\x18\n" +
 	" \x01(\fR\bmanifest\"[\n" +
 	"\x19ResolveForProfileResponse\x12>\n" +
-	"\aplugins\x18\x01 \x03(\v2$.contracts.plugins.v1.ResolvedPluginR\aplugins\"\x9a\x01\n" +
+	"\aplugins\x18\x01 \x03(\v2$.contracts.plugins.v1.ResolvedPluginR\aplugins\"\xea\x01\n" +
 	"\x1aAdmitFunctionPluginRequest\x12\x1a\n" +
 	"\bmanifest\x18\x01 \x01(\fR\bmanifest\x12\x12\n" +
 	"\x04wasm\x18\x02 \x01(\fR\x04wasm\x12\"\n" +
 	"\fauthorPubkey\x18\x03 \x01(\tR\fauthorPubkey\x12(\n" +
-	"\x0fauthorSignature\x18\x04 \x01(\fR\x0fauthorSignature\"g\n" +
+	"\x0fauthorSignature\x18\x04 \x01(\fR\x0fauthorSignature\x12N\n" +
+	"\x0fnativeArtifacts\x18\x05 \x03(\v2$.contracts.plugins.v1.NativeArtifactR\x0fnativeArtifacts\"g\n" +
 	"\x1bAdmitFunctionPluginResponse\x12H\n" +
 	"\bartifact\x18\x01 \x01(\v2,.contracts.plugins.v1.FunctionPluginArtifactR\bartifact\"\xc6\x01\n" +
 	"\x1bEnableFunctionPluginRequest\x12\x1e\n" +
@@ -2760,16 +2898,18 @@ const file_contracts_plugins_v1_plugins_proto_rawDesc = "" +
 	"\x03url\x18\x01 \x01(\tR\x03url\x12.\n" +
 	"\x12expectedArtifactId\x18\x02 \x01(\tR\x12expectedArtifactId\"a\n" +
 	"\x15ImportFromURLResponse\x12H\n" +
-	"\bartifact\x18\x01 \x01(\v2,.contracts.plugins.v1.FunctionPluginArtifactR\bartifact\"Q\n" +
+	"\bartifact\x18\x01 \x01(\v2,.contracts.plugins.v1.FunctionPluginArtifactR\bartifact\"m\n" +
 	"\x11PullPluginRequest\x12\x1a\n" +
 	"\bpluginId\x18\x01 \x01(\tR\bpluginId\x12 \n" +
-	"\vcurrentEtag\x18\x02 \x01(\tR\vcurrentEtag\"\x98\x01\n" +
+	"\vcurrentEtag\x18\x02 \x01(\tR\vcurrentEtag\x12\x1a\n" +
+	"\bplatform\x18\x03 \x01(\tR\bplatform\"\xe6\x01\n" +
 	"\x12PullPluginResponse\x12 \n" +
 	"\vnotModified\x18\x01 \x01(\bR\vnotModified\x12\x12\n" +
 	"\x04etag\x18\x02 \x01(\tR\x04etag\x12\x1a\n" +
 	"\bmanifest\x18\x03 \x01(\fR\bmanifest\x12\x12\n" +
 	"\x04wasm\x18\x04 \x01(\fR\x04wasm\x12\x1c\n" +
-	"\twithdrawn\x18\x05 \x01(\bR\twithdrawn\"^\n" +
+	"\twithdrawn\x18\x05 \x01(\bR\twithdrawn\x12L\n" +
+	"\x0enativeArtifact\x18\x06 \x01(\v2$.contracts.plugins.v1.NativeArtifactR\x0enativeArtifact\"^\n" +
 	"\x18GetForEnforcementRequest\x12&\n" +
 	"\vpartitionId\x18\x01 \x01(\tB\x04ػ\x18\x01R\vpartitionId\x12\x1a\n" +
 	"\bpluginId\x18\x02 \x01(\tR\bpluginId\"Y\n" +
@@ -2806,116 +2946,120 @@ func file_contracts_plugins_v1_plugins_proto_rawDescGZIP() []byte {
 	return file_contracts_plugins_v1_plugins_proto_rawDescData
 }
 
-var file_contracts_plugins_v1_plugins_proto_msgTypes = make([]protoimpl.MessageInfo, 42)
+var file_contracts_plugins_v1_plugins_proto_msgTypes = make([]protoimpl.MessageInfo, 43)
 var file_contracts_plugins_v1_plugins_proto_goTypes = []any{
 	(*FunctionPluginArtifact)(nil),        // 0: contracts.plugins.v1.FunctionPluginArtifact
-	(*ImportProvenance)(nil),              // 1: contracts.plugins.v1.ImportProvenance
-	(*AuthorTrust)(nil),                   // 2: contracts.plugins.v1.AuthorTrust
-	(*PluginGrant)(nil),                   // 3: contracts.plugins.v1.PluginGrant
-	(*Enablement)(nil),                    // 4: contracts.plugins.v1.Enablement
-	(*CatalogueEntry)(nil),                // 5: contracts.plugins.v1.CatalogueEntry
-	(*ListRequest)(nil),                   // 6: contracts.plugins.v1.ListRequest
-	(*ListResponse)(nil),                  // 7: contracts.plugins.v1.ListResponse
-	(*GetRequest)(nil),                    // 8: contracts.plugins.v1.GetRequest
-	(*GetResponse)(nil),                   // 9: contracts.plugins.v1.GetResponse
-	(*ResolveForProfileRequest)(nil),      // 10: contracts.plugins.v1.ResolveForProfileRequest
-	(*ResolvedPlugin)(nil),                // 11: contracts.plugins.v1.ResolvedPlugin
-	(*ResolveForProfileResponse)(nil),     // 12: contracts.plugins.v1.ResolveForProfileResponse
-	(*AdmitFunctionPluginRequest)(nil),    // 13: contracts.plugins.v1.AdmitFunctionPluginRequest
-	(*AdmitFunctionPluginResponse)(nil),   // 14: contracts.plugins.v1.AdmitFunctionPluginResponse
-	(*EnableFunctionPluginRequest)(nil),   // 15: contracts.plugins.v1.EnableFunctionPluginRequest
-	(*EnableFunctionPluginResponse)(nil),  // 16: contracts.plugins.v1.EnableFunctionPluginResponse
-	(*DisableFunctionPluginRequest)(nil),  // 17: contracts.plugins.v1.DisableFunctionPluginRequest
-	(*DisableFunctionPluginResponse)(nil), // 18: contracts.plugins.v1.DisableFunctionPluginResponse
-	(*ListAuthorsRequest)(nil),            // 19: contracts.plugins.v1.ListAuthorsRequest
-	(*ListAuthorsResponse)(nil),           // 20: contracts.plugins.v1.ListAuthorsResponse
-	(*GetAuthorRequest)(nil),              // 21: contracts.plugins.v1.GetAuthorRequest
-	(*GetAuthorResponse)(nil),             // 22: contracts.plugins.v1.GetAuthorResponse
-	(*TrustAuthorRequest)(nil),            // 23: contracts.plugins.v1.TrustAuthorRequest
-	(*TrustAuthorResponse)(nil),           // 24: contracts.plugins.v1.TrustAuthorResponse
-	(*RevokePluginAuthorRequest)(nil),     // 25: contracts.plugins.v1.RevokePluginAuthorRequest
-	(*RevokePluginAuthorResponse)(nil),    // 26: contracts.plugins.v1.RevokePluginAuthorResponse
-	(*ExportRequest)(nil),                 // 27: contracts.plugins.v1.ExportRequest
-	(*ExportResponse)(nil),                // 28: contracts.plugins.v1.ExportResponse
-	(*ImportPreview)(nil),                 // 29: contracts.plugins.v1.ImportPreview
-	(*ImportRequest)(nil),                 // 30: contracts.plugins.v1.ImportRequest
-	(*ImportResponse)(nil),                // 31: contracts.plugins.v1.ImportResponse
-	(*ImportConfirmRequest)(nil),          // 32: contracts.plugins.v1.ImportConfirmRequest
-	(*ImportConfirmResponse)(nil),         // 33: contracts.plugins.v1.ImportConfirmResponse
-	(*PreviewImportFromURLRequest)(nil),   // 34: contracts.plugins.v1.PreviewImportFromURLRequest
-	(*PreviewImportFromURLResponse)(nil),  // 35: contracts.plugins.v1.PreviewImportFromURLResponse
-	(*ImportFromURLRequest)(nil),          // 36: contracts.plugins.v1.ImportFromURLRequest
-	(*ImportFromURLResponse)(nil),         // 37: contracts.plugins.v1.ImportFromURLResponse
-	(*PullPluginRequest)(nil),             // 38: contracts.plugins.v1.PullPluginRequest
-	(*PullPluginResponse)(nil),            // 39: contracts.plugins.v1.PullPluginResponse
-	(*GetForEnforcementRequest)(nil),      // 40: contracts.plugins.v1.GetForEnforcementRequest
-	(*GetForEnforcementResponse)(nil),     // 41: contracts.plugins.v1.GetForEnforcementResponse
+	(*NativeArtifact)(nil),                // 1: contracts.plugins.v1.NativeArtifact
+	(*ImportProvenance)(nil),              // 2: contracts.plugins.v1.ImportProvenance
+	(*AuthorTrust)(nil),                   // 3: contracts.plugins.v1.AuthorTrust
+	(*PluginGrant)(nil),                   // 4: contracts.plugins.v1.PluginGrant
+	(*Enablement)(nil),                    // 5: contracts.plugins.v1.Enablement
+	(*CatalogueEntry)(nil),                // 6: contracts.plugins.v1.CatalogueEntry
+	(*ListRequest)(nil),                   // 7: contracts.plugins.v1.ListRequest
+	(*ListResponse)(nil),                  // 8: contracts.plugins.v1.ListResponse
+	(*GetRequest)(nil),                    // 9: contracts.plugins.v1.GetRequest
+	(*GetResponse)(nil),                   // 10: contracts.plugins.v1.GetResponse
+	(*ResolveForProfileRequest)(nil),      // 11: contracts.plugins.v1.ResolveForProfileRequest
+	(*ResolvedPlugin)(nil),                // 12: contracts.plugins.v1.ResolvedPlugin
+	(*ResolveForProfileResponse)(nil),     // 13: contracts.plugins.v1.ResolveForProfileResponse
+	(*AdmitFunctionPluginRequest)(nil),    // 14: contracts.plugins.v1.AdmitFunctionPluginRequest
+	(*AdmitFunctionPluginResponse)(nil),   // 15: contracts.plugins.v1.AdmitFunctionPluginResponse
+	(*EnableFunctionPluginRequest)(nil),   // 16: contracts.plugins.v1.EnableFunctionPluginRequest
+	(*EnableFunctionPluginResponse)(nil),  // 17: contracts.plugins.v1.EnableFunctionPluginResponse
+	(*DisableFunctionPluginRequest)(nil),  // 18: contracts.plugins.v1.DisableFunctionPluginRequest
+	(*DisableFunctionPluginResponse)(nil), // 19: contracts.plugins.v1.DisableFunctionPluginResponse
+	(*ListAuthorsRequest)(nil),            // 20: contracts.plugins.v1.ListAuthorsRequest
+	(*ListAuthorsResponse)(nil),           // 21: contracts.plugins.v1.ListAuthorsResponse
+	(*GetAuthorRequest)(nil),              // 22: contracts.plugins.v1.GetAuthorRequest
+	(*GetAuthorResponse)(nil),             // 23: contracts.plugins.v1.GetAuthorResponse
+	(*TrustAuthorRequest)(nil),            // 24: contracts.plugins.v1.TrustAuthorRequest
+	(*TrustAuthorResponse)(nil),           // 25: contracts.plugins.v1.TrustAuthorResponse
+	(*RevokePluginAuthorRequest)(nil),     // 26: contracts.plugins.v1.RevokePluginAuthorRequest
+	(*RevokePluginAuthorResponse)(nil),    // 27: contracts.plugins.v1.RevokePluginAuthorResponse
+	(*ExportRequest)(nil),                 // 28: contracts.plugins.v1.ExportRequest
+	(*ExportResponse)(nil),                // 29: contracts.plugins.v1.ExportResponse
+	(*ImportPreview)(nil),                 // 30: contracts.plugins.v1.ImportPreview
+	(*ImportRequest)(nil),                 // 31: contracts.plugins.v1.ImportRequest
+	(*ImportResponse)(nil),                // 32: contracts.plugins.v1.ImportResponse
+	(*ImportConfirmRequest)(nil),          // 33: contracts.plugins.v1.ImportConfirmRequest
+	(*ImportConfirmResponse)(nil),         // 34: contracts.plugins.v1.ImportConfirmResponse
+	(*PreviewImportFromURLRequest)(nil),   // 35: contracts.plugins.v1.PreviewImportFromURLRequest
+	(*PreviewImportFromURLResponse)(nil),  // 36: contracts.plugins.v1.PreviewImportFromURLResponse
+	(*ImportFromURLRequest)(nil),          // 37: contracts.plugins.v1.ImportFromURLRequest
+	(*ImportFromURLResponse)(nil),         // 38: contracts.plugins.v1.ImportFromURLResponse
+	(*PullPluginRequest)(nil),             // 39: contracts.plugins.v1.PullPluginRequest
+	(*PullPluginResponse)(nil),            // 40: contracts.plugins.v1.PullPluginResponse
+	(*GetForEnforcementRequest)(nil),      // 41: contracts.plugins.v1.GetForEnforcementRequest
+	(*GetForEnforcementResponse)(nil),     // 42: contracts.plugins.v1.GetForEnforcementResponse
 }
 var file_contracts_plugins_v1_plugins_proto_depIdxs = []int32{
-	1,  // 0: contracts.plugins.v1.FunctionPluginArtifact.provenance:type_name -> contracts.plugins.v1.ImportProvenance
-	3,  // 1: contracts.plugins.v1.Enablement.grant:type_name -> contracts.plugins.v1.PluginGrant
-	0,  // 2: contracts.plugins.v1.CatalogueEntry.artifact:type_name -> contracts.plugins.v1.FunctionPluginArtifact
-	2,  // 3: contracts.plugins.v1.CatalogueEntry.author:type_name -> contracts.plugins.v1.AuthorTrust
-	4,  // 4: contracts.plugins.v1.CatalogueEntry.enablements:type_name -> contracts.plugins.v1.Enablement
-	5,  // 5: contracts.plugins.v1.ListResponse.entries:type_name -> contracts.plugins.v1.CatalogueEntry
-	5,  // 6: contracts.plugins.v1.GetResponse.entry:type_name -> contracts.plugins.v1.CatalogueEntry
-	3,  // 7: contracts.plugins.v1.ResolvedPlugin.grant:type_name -> contracts.plugins.v1.PluginGrant
-	11, // 8: contracts.plugins.v1.ResolveForProfileResponse.plugins:type_name -> contracts.plugins.v1.ResolvedPlugin
-	0,  // 9: contracts.plugins.v1.AdmitFunctionPluginResponse.artifact:type_name -> contracts.plugins.v1.FunctionPluginArtifact
-	3,  // 10: contracts.plugins.v1.EnableFunctionPluginRequest.grant:type_name -> contracts.plugins.v1.PluginGrant
-	4,  // 11: contracts.plugins.v1.EnableFunctionPluginResponse.enablement:type_name -> contracts.plugins.v1.Enablement
-	2,  // 12: contracts.plugins.v1.EnableFunctionPluginResponse.author:type_name -> contracts.plugins.v1.AuthorTrust
-	4,  // 13: contracts.plugins.v1.DisableFunctionPluginResponse.enablement:type_name -> contracts.plugins.v1.Enablement
-	2,  // 14: contracts.plugins.v1.ListAuthorsResponse.authors:type_name -> contracts.plugins.v1.AuthorTrust
-	2,  // 15: contracts.plugins.v1.GetAuthorResponse.author:type_name -> contracts.plugins.v1.AuthorTrust
-	2,  // 16: contracts.plugins.v1.TrustAuthorResponse.author:type_name -> contracts.plugins.v1.AuthorTrust
-	2,  // 17: contracts.plugins.v1.RevokePluginAuthorResponse.author:type_name -> contracts.plugins.v1.AuthorTrust
-	4,  // 18: contracts.plugins.v1.RevokePluginAuthorResponse.disabled:type_name -> contracts.plugins.v1.Enablement
-	1,  // 19: contracts.plugins.v1.ImportPreview.exporter:type_name -> contracts.plugins.v1.ImportProvenance
-	29, // 20: contracts.plugins.v1.ImportResponse.preview:type_name -> contracts.plugins.v1.ImportPreview
-	0,  // 21: contracts.plugins.v1.ImportConfirmResponse.artifact:type_name -> contracts.plugins.v1.FunctionPluginArtifact
-	29, // 22: contracts.plugins.v1.PreviewImportFromURLResponse.preview:type_name -> contracts.plugins.v1.ImportPreview
-	0,  // 23: contracts.plugins.v1.ImportFromURLResponse.artifact:type_name -> contracts.plugins.v1.FunctionPluginArtifact
-	11, // 24: contracts.plugins.v1.GetForEnforcementResponse.plugin:type_name -> contracts.plugins.v1.ResolvedPlugin
-	6,  // 25: contracts.plugins.v1.PluginsService.List:input_type -> contracts.plugins.v1.ListRequest
-	8,  // 26: contracts.plugins.v1.PluginsService.Get:input_type -> contracts.plugins.v1.GetRequest
-	10, // 27: contracts.plugins.v1.PluginsService.ResolveForProfile:input_type -> contracts.plugins.v1.ResolveForProfileRequest
-	13, // 28: contracts.plugins.v1.PluginsService.AdmitFunctionPlugin:input_type -> contracts.plugins.v1.AdmitFunctionPluginRequest
-	15, // 29: contracts.plugins.v1.PluginsService.EnableFunctionPlugin:input_type -> contracts.plugins.v1.EnableFunctionPluginRequest
-	17, // 30: contracts.plugins.v1.PluginsService.DisableFunctionPlugin:input_type -> contracts.plugins.v1.DisableFunctionPluginRequest
-	19, // 31: contracts.plugins.v1.PluginsService.ListAuthors:input_type -> contracts.plugins.v1.ListAuthorsRequest
-	21, // 32: contracts.plugins.v1.PluginsService.GetAuthor:input_type -> contracts.plugins.v1.GetAuthorRequest
-	23, // 33: contracts.plugins.v1.PluginsService.TrustAuthor:input_type -> contracts.plugins.v1.TrustAuthorRequest
-	25, // 34: contracts.plugins.v1.PluginsService.RevokePluginAuthor:input_type -> contracts.plugins.v1.RevokePluginAuthorRequest
-	27, // 35: contracts.plugins.v1.PluginsService.Export:input_type -> contracts.plugins.v1.ExportRequest
-	30, // 36: contracts.plugins.v1.PluginsService.Import:input_type -> contracts.plugins.v1.ImportRequest
-	32, // 37: contracts.plugins.v1.PluginsService.ImportConfirm:input_type -> contracts.plugins.v1.ImportConfirmRequest
-	34, // 38: contracts.plugins.v1.PluginsService.PreviewImportFromURL:input_type -> contracts.plugins.v1.PreviewImportFromURLRequest
-	36, // 39: contracts.plugins.v1.PluginsService.ImportFromURL:input_type -> contracts.plugins.v1.ImportFromURLRequest
-	38, // 40: contracts.plugins.v1.PluginsService.Pull:input_type -> contracts.plugins.v1.PullPluginRequest
-	40, // 41: contracts.plugins.v1.PluginsService.GetForEnforcement:input_type -> contracts.plugins.v1.GetForEnforcementRequest
-	7,  // 42: contracts.plugins.v1.PluginsService.List:output_type -> contracts.plugins.v1.ListResponse
-	9,  // 43: contracts.plugins.v1.PluginsService.Get:output_type -> contracts.plugins.v1.GetResponse
-	12, // 44: contracts.plugins.v1.PluginsService.ResolveForProfile:output_type -> contracts.plugins.v1.ResolveForProfileResponse
-	14, // 45: contracts.plugins.v1.PluginsService.AdmitFunctionPlugin:output_type -> contracts.plugins.v1.AdmitFunctionPluginResponse
-	16, // 46: contracts.plugins.v1.PluginsService.EnableFunctionPlugin:output_type -> contracts.plugins.v1.EnableFunctionPluginResponse
-	18, // 47: contracts.plugins.v1.PluginsService.DisableFunctionPlugin:output_type -> contracts.plugins.v1.DisableFunctionPluginResponse
-	20, // 48: contracts.plugins.v1.PluginsService.ListAuthors:output_type -> contracts.plugins.v1.ListAuthorsResponse
-	22, // 49: contracts.plugins.v1.PluginsService.GetAuthor:output_type -> contracts.plugins.v1.GetAuthorResponse
-	24, // 50: contracts.plugins.v1.PluginsService.TrustAuthor:output_type -> contracts.plugins.v1.TrustAuthorResponse
-	26, // 51: contracts.plugins.v1.PluginsService.RevokePluginAuthor:output_type -> contracts.plugins.v1.RevokePluginAuthorResponse
-	28, // 52: contracts.plugins.v1.PluginsService.Export:output_type -> contracts.plugins.v1.ExportResponse
-	31, // 53: contracts.plugins.v1.PluginsService.Import:output_type -> contracts.plugins.v1.ImportResponse
-	33, // 54: contracts.plugins.v1.PluginsService.ImportConfirm:output_type -> contracts.plugins.v1.ImportConfirmResponse
-	35, // 55: contracts.plugins.v1.PluginsService.PreviewImportFromURL:output_type -> contracts.plugins.v1.PreviewImportFromURLResponse
-	37, // 56: contracts.plugins.v1.PluginsService.ImportFromURL:output_type -> contracts.plugins.v1.ImportFromURLResponse
-	39, // 57: contracts.plugins.v1.PluginsService.Pull:output_type -> contracts.plugins.v1.PullPluginResponse
-	41, // 58: contracts.plugins.v1.PluginsService.GetForEnforcement:output_type -> contracts.plugins.v1.GetForEnforcementResponse
-	42, // [42:59] is the sub-list for method output_type
-	25, // [25:42] is the sub-list for method input_type
-	25, // [25:25] is the sub-list for extension type_name
-	25, // [25:25] is the sub-list for extension extendee
-	0,  // [0:25] is the sub-list for field type_name
+	2,  // 0: contracts.plugins.v1.FunctionPluginArtifact.provenance:type_name -> contracts.plugins.v1.ImportProvenance
+	1,  // 1: contracts.plugins.v1.FunctionPluginArtifact.nativeArtifacts:type_name -> contracts.plugins.v1.NativeArtifact
+	4,  // 2: contracts.plugins.v1.Enablement.grant:type_name -> contracts.plugins.v1.PluginGrant
+	0,  // 3: contracts.plugins.v1.CatalogueEntry.artifact:type_name -> contracts.plugins.v1.FunctionPluginArtifact
+	3,  // 4: contracts.plugins.v1.CatalogueEntry.author:type_name -> contracts.plugins.v1.AuthorTrust
+	5,  // 5: contracts.plugins.v1.CatalogueEntry.enablements:type_name -> contracts.plugins.v1.Enablement
+	6,  // 6: contracts.plugins.v1.ListResponse.entries:type_name -> contracts.plugins.v1.CatalogueEntry
+	6,  // 7: contracts.plugins.v1.GetResponse.entry:type_name -> contracts.plugins.v1.CatalogueEntry
+	4,  // 8: contracts.plugins.v1.ResolvedPlugin.grant:type_name -> contracts.plugins.v1.PluginGrant
+	12, // 9: contracts.plugins.v1.ResolveForProfileResponse.plugins:type_name -> contracts.plugins.v1.ResolvedPlugin
+	1,  // 10: contracts.plugins.v1.AdmitFunctionPluginRequest.nativeArtifacts:type_name -> contracts.plugins.v1.NativeArtifact
+	0,  // 11: contracts.plugins.v1.AdmitFunctionPluginResponse.artifact:type_name -> contracts.plugins.v1.FunctionPluginArtifact
+	4,  // 12: contracts.plugins.v1.EnableFunctionPluginRequest.grant:type_name -> contracts.plugins.v1.PluginGrant
+	5,  // 13: contracts.plugins.v1.EnableFunctionPluginResponse.enablement:type_name -> contracts.plugins.v1.Enablement
+	3,  // 14: contracts.plugins.v1.EnableFunctionPluginResponse.author:type_name -> contracts.plugins.v1.AuthorTrust
+	5,  // 15: contracts.plugins.v1.DisableFunctionPluginResponse.enablement:type_name -> contracts.plugins.v1.Enablement
+	3,  // 16: contracts.plugins.v1.ListAuthorsResponse.authors:type_name -> contracts.plugins.v1.AuthorTrust
+	3,  // 17: contracts.plugins.v1.GetAuthorResponse.author:type_name -> contracts.plugins.v1.AuthorTrust
+	3,  // 18: contracts.plugins.v1.TrustAuthorResponse.author:type_name -> contracts.plugins.v1.AuthorTrust
+	3,  // 19: contracts.plugins.v1.RevokePluginAuthorResponse.author:type_name -> contracts.plugins.v1.AuthorTrust
+	5,  // 20: contracts.plugins.v1.RevokePluginAuthorResponse.disabled:type_name -> contracts.plugins.v1.Enablement
+	2,  // 21: contracts.plugins.v1.ImportPreview.exporter:type_name -> contracts.plugins.v1.ImportProvenance
+	30, // 22: contracts.plugins.v1.ImportResponse.preview:type_name -> contracts.plugins.v1.ImportPreview
+	0,  // 23: contracts.plugins.v1.ImportConfirmResponse.artifact:type_name -> contracts.plugins.v1.FunctionPluginArtifact
+	30, // 24: contracts.plugins.v1.PreviewImportFromURLResponse.preview:type_name -> contracts.plugins.v1.ImportPreview
+	0,  // 25: contracts.plugins.v1.ImportFromURLResponse.artifact:type_name -> contracts.plugins.v1.FunctionPluginArtifact
+	1,  // 26: contracts.plugins.v1.PullPluginResponse.nativeArtifact:type_name -> contracts.plugins.v1.NativeArtifact
+	12, // 27: contracts.plugins.v1.GetForEnforcementResponse.plugin:type_name -> contracts.plugins.v1.ResolvedPlugin
+	7,  // 28: contracts.plugins.v1.PluginsService.List:input_type -> contracts.plugins.v1.ListRequest
+	9,  // 29: contracts.plugins.v1.PluginsService.Get:input_type -> contracts.plugins.v1.GetRequest
+	11, // 30: contracts.plugins.v1.PluginsService.ResolveForProfile:input_type -> contracts.plugins.v1.ResolveForProfileRequest
+	14, // 31: contracts.plugins.v1.PluginsService.AdmitFunctionPlugin:input_type -> contracts.plugins.v1.AdmitFunctionPluginRequest
+	16, // 32: contracts.plugins.v1.PluginsService.EnableFunctionPlugin:input_type -> contracts.plugins.v1.EnableFunctionPluginRequest
+	18, // 33: contracts.plugins.v1.PluginsService.DisableFunctionPlugin:input_type -> contracts.plugins.v1.DisableFunctionPluginRequest
+	20, // 34: contracts.plugins.v1.PluginsService.ListAuthors:input_type -> contracts.plugins.v1.ListAuthorsRequest
+	22, // 35: contracts.plugins.v1.PluginsService.GetAuthor:input_type -> contracts.plugins.v1.GetAuthorRequest
+	24, // 36: contracts.plugins.v1.PluginsService.TrustAuthor:input_type -> contracts.plugins.v1.TrustAuthorRequest
+	26, // 37: contracts.plugins.v1.PluginsService.RevokePluginAuthor:input_type -> contracts.plugins.v1.RevokePluginAuthorRequest
+	28, // 38: contracts.plugins.v1.PluginsService.Export:input_type -> contracts.plugins.v1.ExportRequest
+	31, // 39: contracts.plugins.v1.PluginsService.Import:input_type -> contracts.plugins.v1.ImportRequest
+	33, // 40: contracts.plugins.v1.PluginsService.ImportConfirm:input_type -> contracts.plugins.v1.ImportConfirmRequest
+	35, // 41: contracts.plugins.v1.PluginsService.PreviewImportFromURL:input_type -> contracts.plugins.v1.PreviewImportFromURLRequest
+	37, // 42: contracts.plugins.v1.PluginsService.ImportFromURL:input_type -> contracts.plugins.v1.ImportFromURLRequest
+	39, // 43: contracts.plugins.v1.PluginsService.Pull:input_type -> contracts.plugins.v1.PullPluginRequest
+	41, // 44: contracts.plugins.v1.PluginsService.GetForEnforcement:input_type -> contracts.plugins.v1.GetForEnforcementRequest
+	8,  // 45: contracts.plugins.v1.PluginsService.List:output_type -> contracts.plugins.v1.ListResponse
+	10, // 46: contracts.plugins.v1.PluginsService.Get:output_type -> contracts.plugins.v1.GetResponse
+	13, // 47: contracts.plugins.v1.PluginsService.ResolveForProfile:output_type -> contracts.plugins.v1.ResolveForProfileResponse
+	15, // 48: contracts.plugins.v1.PluginsService.AdmitFunctionPlugin:output_type -> contracts.plugins.v1.AdmitFunctionPluginResponse
+	17, // 49: contracts.plugins.v1.PluginsService.EnableFunctionPlugin:output_type -> contracts.plugins.v1.EnableFunctionPluginResponse
+	19, // 50: contracts.plugins.v1.PluginsService.DisableFunctionPlugin:output_type -> contracts.plugins.v1.DisableFunctionPluginResponse
+	21, // 51: contracts.plugins.v1.PluginsService.ListAuthors:output_type -> contracts.plugins.v1.ListAuthorsResponse
+	23, // 52: contracts.plugins.v1.PluginsService.GetAuthor:output_type -> contracts.plugins.v1.GetAuthorResponse
+	25, // 53: contracts.plugins.v1.PluginsService.TrustAuthor:output_type -> contracts.plugins.v1.TrustAuthorResponse
+	27, // 54: contracts.plugins.v1.PluginsService.RevokePluginAuthor:output_type -> contracts.plugins.v1.RevokePluginAuthorResponse
+	29, // 55: contracts.plugins.v1.PluginsService.Export:output_type -> contracts.plugins.v1.ExportResponse
+	32, // 56: contracts.plugins.v1.PluginsService.Import:output_type -> contracts.plugins.v1.ImportResponse
+	34, // 57: contracts.plugins.v1.PluginsService.ImportConfirm:output_type -> contracts.plugins.v1.ImportConfirmResponse
+	36, // 58: contracts.plugins.v1.PluginsService.PreviewImportFromURL:output_type -> contracts.plugins.v1.PreviewImportFromURLResponse
+	38, // 59: contracts.plugins.v1.PluginsService.ImportFromURL:output_type -> contracts.plugins.v1.ImportFromURLResponse
+	40, // 60: contracts.plugins.v1.PluginsService.Pull:output_type -> contracts.plugins.v1.PullPluginResponse
+	42, // 61: contracts.plugins.v1.PluginsService.GetForEnforcement:output_type -> contracts.plugins.v1.GetForEnforcementResponse
+	45, // [45:62] is the sub-list for method output_type
+	28, // [28:45] is the sub-list for method input_type
+	28, // [28:28] is the sub-list for extension type_name
+	28, // [28:28] is the sub-list for extension extendee
+	0,  // [0:28] is the sub-list for field type_name
 }
 
 func init() { file_contracts_plugins_v1_plugins_proto_init() }
@@ -2929,7 +3073,7 @@ func file_contracts_plugins_v1_plugins_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_contracts_plugins_v1_plugins_proto_rawDesc), len(file_contracts_plugins_v1_plugins_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   42,
+			NumMessages:   43,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

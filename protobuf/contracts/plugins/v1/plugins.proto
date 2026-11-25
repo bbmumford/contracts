@@ -166,6 +166,29 @@ message FunctionPluginArtifact {
   int64 admittedAtMs = 12;
   // Set only for an imported artifact.
   ImportProvenance provenance = 13;
+  // "wasm" or "native", as the manifest names it ("wasm" when it names none).
+  string runtime = 14;
+  // A native artifact's executables, one per platform its manifest names, each
+  // with its platform, sha256 and signature; body is never set here. Empty for a
+  // wasm artifact.
+  repeated NativeArtifact nativeArtifacts = 15;
+}
+
+// NativeArtifact is one executable of a native plugin version: the platform it
+// runs on, its digest, the author's signature over it, and, where a call
+// carries the executable, its bytes. The catalogue holds one per platform the
+// manifest names.
+message NativeArtifact {
+  // GOOS/GOARCH, one of the manifest's artifact platforms.
+  string platform = 1;
+  // SHA-256 of the executable; equal to the manifest's artifact for platform.
+  string sha256 = 2;
+  // Ed25519 by the author key over the domain-separated bytes binding the
+  // artifact id, the platform and the digest, so the executable is checked
+  // against the author without the serving host.
+  bytes signature = 3;
+  // The executable. Set on admission and on Pull; empty in every view.
+  bytes body = 4;
 }
 
 // ImportProvenance is the exporter a bundle declares. It confers no trust: the
@@ -293,12 +316,17 @@ message AdmitFunctionPluginRequest {
   // it and builds the canonical bytes itself; these bytes are neither stored
   // nor endorsed.
   bytes manifest = 1;
-  // The wasm module. Its SHA-256 must equal the manifest's wasmSha256.
+  // The wasm module. Its SHA-256 must equal the manifest's wasmSha256. Empty
+  // for a native plugin.
   bytes wasm = 2;
   // The author's Ed25519 public key.
   string authorPubkey = 3;
   // Ed25519 by that key over the domain-separated canonical manifest.
   bytes authorSignature = 4;
+  // A native plugin's executables: exactly one for each platform its manifest
+  // names, each body's SHA-256 the manifest's artifact for that platform and
+  // its signature by the author key. Empty for a wasm plugin.
+  repeated NativeArtifact nativeArtifacts = 5;
 }
 
 message AdmitFunctionPluginResponse {
@@ -451,9 +479,10 @@ message ImportFromURLResponse {
 
 // ========== Device delivery ==========
 //
-// The device agent's pull client posts pluginId and currentEtag and decodes
-// notModified, etag, manifest and wasm by these names, and the RPC bridge
-// refuses a request key it does not know, so these names are fixed.
+// The device agent's pull client posts pluginId, currentEtag and platform and
+// decodes notModified, etag, manifest, wasm and nativeArtifact by these names,
+// and the RPC bridge refuses a request key it does not know, so these names are
+// fixed.
 
 message PullPluginRequest {
   // The manifest's plugin id. There is no artifact id: the device receives the
@@ -461,6 +490,9 @@ message PullPluginRequest {
   string pluginId = 1;
   // The etag the device last received, or empty on a cold fetch.
   string currentEtag = 2;
+  // The device's GOOS/GOARCH. A native plugin is delivered with its executable
+  // for this platform alone, and refused when it has none.
+  string platform = 3;
 }
 
 message PullPluginResponse {
@@ -478,6 +510,9 @@ message PullPluginResponse {
   // True when the plugin may no longer run in the partition; manifest and wasm
   // are empty, and the device evicts its cached copy and unloads the plugin.
   bool withdrawn = 5;
+  // A native plugin's executable for the request's platform, with its digest
+  // and the author's signature; wasm is then empty.
+  NativeArtifact nativeArtifact = 6;
 }
 
 // ========== Enforcement ==========
