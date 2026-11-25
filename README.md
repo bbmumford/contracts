@@ -6,6 +6,7 @@ contracts holds the shared wire schemas: protobuf definitions and their generate
 
 - `protobuf/contracts/<domain>/v1/*.proto`: the sources, in proto package `contracts.<domain>.v1`.
 - `<domain>/protobuf/` (and `anchor/pb`, `options`): the generated Go packages, imported as `github.com/bbmumford/contracts/<domain>/protobuf`.
+- `openapi/contracts.openapi.json`: the OpenAPI 3.1 document of every method a `google.api.http` rule maps to an HTTP route, written by `cmd/openapi` through package `openapi`. A rule the document cannot state truthfully (a path variable naming no field of its request, or one the platform stamps from the proved caller) is left out and listed with its reason under `x-orbtr-unstated`; a field stamped from the proved caller carries `x-orbtr-caller`.
 
 ## Use
 
@@ -19,7 +20,7 @@ import billingpb "github.com/bbmumford/contracts/billing/protobuf"
 req := &billingpb.GetCustomerRequest{ /* ... */ }
 ```
 
-After changing a `.proto` file, regenerate the Go code at the repository root with `buf generate` (`buf.yaml` names the `protobuf` module; `buf.gen.yaml` runs protoc-gen-go and protoc-gen-go-grpc with `module=github.com/bbmumford/contracts`), and commit the sources and the generated files together.
+After changing a `.proto` file, regenerate the Go code at the repository root with `buf generate` (`buf.yaml` names the `protobuf` module; `buf.gen.yaml` runs protoc-gen-go and protoc-gen-go-grpc with `module=github.com/bbmumford/contracts`), then run `go run ./cmd/openapi` to rewrite `openapi/contracts.openapi.json`, and commit the sources and the generated files together. The `openapi` package's test fails while the committed document differs from what generation gives.
 
 ## Dependencies
 
