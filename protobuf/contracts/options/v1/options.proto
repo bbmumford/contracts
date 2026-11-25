@@ -6,8 +6,10 @@ import "google/protobuf/descriptor.proto";
 
 option go_package = "github.com/bbmumford/contracts/options;options";
 
-// RateLimitPreset defines pre-configured rate limiting settings
-// These map to core_ratelimit.CommonConfigs in the Go implementation
+// RateLimitPreset names the budget a method's rateLimit option gives each caller
+// of its operation. library endpoint's contract reader holds each preset's
+// budget, charges it at every HTTP mount of the operation, and refuses at
+// registration a method naming a preset it holds no budget for.
 enum RateLimitPreset {
   RATE_LIMIT_UNSPECIFIED = 0;
   RATE_LIMIT_LOGIN = 1;
@@ -19,25 +21,24 @@ enum RateLimitPreset {
   RATE_LIMIT_STRICT = 7;
 }
 
-// Method-level options for RPC definitions.
+// Method-level options.
 //
-// Extension number 50105 was a method-level isolation level carried as metadata
-// on every RPC. It is not reused: an extension number is allocated against
-// google.protobuf.MethodOptions globally, so a new option taking 50105 would be
-// read by anything still holding a descriptor that carries the old one.
+// Extension numbers 50105 (MethodOptions) and 50106 (ServiceOptions) are assigned
+// to no option: a number is allocated against the extended options message in
+// every descriptor that uses it, so a descriptor built with a value under either
+// would have that value read as the new option's.
 extend google.protobuf.MethodOptions {
-  // Rate limiting preset for this endpoint
+  // The budget each caller of this method's operation is given (RateLimitPreset).
   RateLimitPreset rateLimit = 50104;
 }
 
-// Service-level options
+// Service-level options.
 extend google.protobuf.ServiceOptions {
-  // If true, this service is internal-only (VL1 mesh transport)
+  // True when every operation of the service is reached over the mesh alone.
+  // library endpoint's contract reader stores each of its handlers as
+  // rpc.ExposureMeshOnly, so no HTTP mount serves it, and refuses a handler
+  // declaring ExposureMeshOnly by hand whose service does not carry this.
   bool internal = 50102;
-
-  // Namespace qualifier for this service.
-  // "platform" = HSTLES core domains, "app" = ORBTR/tenant domains.
-  string namespace = 50106;
 }
 
 // CallerIdentity names the part of the proved caller a session-tier bridge

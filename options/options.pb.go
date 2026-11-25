@@ -22,8 +22,10 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// RateLimitPreset defines pre-configured rate limiting settings
-// These map to core_ratelimit.CommonConfigs in the Go implementation
+// RateLimitPreset names the budget a method's rateLimit option gives each caller
+// of its operation. library endpoint's contract reader holds each preset's
+// budget, charges it at every HTTP mount of the operation, and refuses at
+// registration a method naming a preset it holds no budget for.
 type RateLimitPreset int32
 
 const (
@@ -174,14 +176,6 @@ var file_contracts_options_v1_options_proto_extTypes = []protoimpl.ExtensionInfo
 		Filename:      "contracts/options/v1/options.proto",
 	},
 	{
-		ExtendedType:  (*descriptorpb.ServiceOptions)(nil),
-		ExtensionType: (*string)(nil),
-		Field:         50106,
-		Name:          "contracts.options.v1.namespace",
-		Tag:           "bytes,50106,opt,name=namespace",
-		Filename:      "contracts/options/v1/options.proto",
-	},
-	{
 		ExtendedType:  (*descriptorpb.FieldOptions)(nil),
 		ExtensionType: (*CallerIdentity)(nil),
 		Field:         50107,
@@ -193,7 +187,7 @@ var file_contracts_options_v1_options_proto_extTypes = []protoimpl.ExtensionInfo
 
 // Extension fields to descriptorpb.MethodOptions.
 var (
-	// Rate limiting preset for this endpoint
+	// The budget each caller of this method's operation is given (RateLimitPreset).
 	//
 	// optional contracts.options.v1.RateLimitPreset rateLimit = 50104;
 	E_RateLimit = &file_contracts_options_v1_options_proto_extTypes[0]
@@ -201,15 +195,13 @@ var (
 
 // Extension fields to descriptorpb.ServiceOptions.
 var (
-	// If true, this service is internal-only (VL1 mesh transport)
+	// True when every operation of the service is reached over the mesh alone.
+	// library endpoint's contract reader stores each of its handlers as
+	// rpc.ExposureMeshOnly, so no HTTP mount serves it, and refuses a handler
+	// declaring ExposureMeshOnly by hand whose service does not carry this.
 	//
 	// optional bool internal = 50102;
 	E_Internal = &file_contracts_options_v1_options_proto_extTypes[1]
-	// Namespace qualifier for this service.
-	// "platform" = HSTLES core domains, "app" = ORBTR/tenant domains.
-	//
-	// optional string namespace = 50106;
-	E_Namespace = &file_contracts_options_v1_options_proto_extTypes[2]
 )
 
 // Extension fields to descriptorpb.FieldOptions.
@@ -221,7 +213,7 @@ var (
 	// option nor a reviewed entry stating why the platform leaves its value.
 	//
 	// optional contracts.options.v1.CallerIdentity caller = 50107;
-	E_Caller = &file_contracts_options_v1_options_proto_extTypes[3]
+	E_Caller = &file_contracts_options_v1_options_proto_extTypes[2]
 )
 
 var File_contracts_options_v1_options_proto protoreflect.FileDescriptor
@@ -245,8 +237,7 @@ const file_contracts_options_v1_options_proto_rawDesc = "" +
 	"\x0eCALLER_SESSION\x10\x03\x12\x12\n" +
 	"\x0eCALLER_ADDRESS\x10\x04:e\n" +
 	"\trateLimit\x12\x1e.google.protobuf.MethodOptions\x18\xb8\x87\x03 \x01(\x0e2%.contracts.options.v1.RateLimitPresetR\trateLimit:=\n" +
-	"\binternal\x12\x1f.google.protobuf.ServiceOptions\x18\xb6\x87\x03 \x01(\bR\binternal:?\n" +
-	"\tnamespace\x12\x1f.google.protobuf.ServiceOptions\x18\xba\x87\x03 \x01(\tR\tnamespace:]\n" +
+	"\binternal\x12\x1f.google.protobuf.ServiceOptions\x18\xb6\x87\x03 \x01(\bR\binternal:]\n" +
 	"\x06caller\x12\x1d.google.protobuf.FieldOptions\x18\xbb\x87\x03 \x01(\x0e2$.contracts.options.v1.CallerIdentityR\x06callerB0Z.github.com/bbmumford/contracts/options;optionsb\x06proto3"
 
 var (
@@ -272,14 +263,13 @@ var file_contracts_options_v1_options_proto_goTypes = []any{
 var file_contracts_options_v1_options_proto_depIdxs = []int32{
 	2, // 0: contracts.options.v1.rateLimit:extendee -> google.protobuf.MethodOptions
 	3, // 1: contracts.options.v1.internal:extendee -> google.protobuf.ServiceOptions
-	3, // 2: contracts.options.v1.namespace:extendee -> google.protobuf.ServiceOptions
-	4, // 3: contracts.options.v1.caller:extendee -> google.protobuf.FieldOptions
-	0, // 4: contracts.options.v1.rateLimit:type_name -> contracts.options.v1.RateLimitPreset
-	1, // 5: contracts.options.v1.caller:type_name -> contracts.options.v1.CallerIdentity
-	6, // [6:6] is the sub-list for method output_type
-	6, // [6:6] is the sub-list for method input_type
-	4, // [4:6] is the sub-list for extension type_name
-	0, // [0:4] is the sub-list for extension extendee
+	4, // 2: contracts.options.v1.caller:extendee -> google.protobuf.FieldOptions
+	0, // 3: contracts.options.v1.rateLimit:type_name -> contracts.options.v1.RateLimitPreset
+	1, // 4: contracts.options.v1.caller:type_name -> contracts.options.v1.CallerIdentity
+	5, // [5:5] is the sub-list for method output_type
+	5, // [5:5] is the sub-list for method input_type
+	3, // [3:5] is the sub-list for extension type_name
+	0, // [0:3] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
 }
 
@@ -295,7 +285,7 @@ func file_contracts_options_v1_options_proto_init() {
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_contracts_options_v1_options_proto_rawDesc), len(file_contracts_options_v1_options_proto_rawDesc)),
 			NumEnums:      2,
 			NumMessages:   0,
-			NumExtensions: 4,
+			NumExtensions: 3,
 			NumServices:   0,
 		},
 		GoTypes:           file_contracts_options_v1_options_proto_goTypes,
