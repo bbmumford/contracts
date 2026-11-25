@@ -191,7 +191,7 @@ func TestTheCommentsStateWhoDialsAndWhatThePartitionIs(t *testing.T) {
 		{"message ApplyBillingHoldRequest {", `^bool hold = 1;`, []string{
 			"enrolment instant", "earliest first", "free limit", "every later one under it",
 			"every device of the partition", "carried on no field here"}},
-		{"message ApplyBillingHoldRequest {", `^string partitionId = 2;`, []string{
+		{"message ApplyBillingHoldRequest {", `^string partitionId = 2[ ;]`, []string{
 			"partition whose devices", "empty", "refused", "control partition"}},
 		{"message ApplyBillingHoldResponse {", `^int32 held = 1;`, []string{
 			"put under the hold", "not under it before"}},
