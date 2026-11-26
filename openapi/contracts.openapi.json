@@ -4546,6 +4546,79 @@
         },
         "type": "object"
       },
+      "contracts.support.v1.AttachmentUpload": {
+        "properties": {
+          "expiresAt": {
+            "type": "string"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "partBytes": {
+            "format": "int64",
+            "type": "string"
+          },
+          "parts": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "received": {
+            "items": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "sizeBytes": {
+            "format": "int64",
+            "type": "string"
+          },
+          "uploadId": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.support.v1.BeginConfirmationAttachmentRequest": {
+        "properties": {
+          "contentType": {
+            "type": "string"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "partBytes": {
+            "format": "int64",
+            "type": "string"
+          },
+          "partSha256": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "partitionId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_PARTITION"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "sizeBytes": {
+            "format": "int64",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.support.v1.BeginConfirmationAttachmentResponse": {
+        "properties": {
+          "upload": {
+            "$ref": "#/components/schemas/contracts.support.v1.AttachmentUpload"
+          }
+        },
+        "type": "object"
+      },
       "contracts.support.v1.CloseTicketRequest": {
         "properties": {
           "partitionId": {
@@ -4562,6 +4635,26 @@
         "properties": {
           "success": {
             "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.support.v1.CompleteConfirmationAttachmentRequest": {
+        "properties": {
+          "partitionId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_PARTITION"
+          },
+          "uploadId": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.support.v1.CompleteConfirmationAttachmentResponse": {
+        "properties": {
+          "attachment": {
+            "$ref": "#/components/schemas/contracts.support.v1.StagedAttachment"
           }
         },
         "type": "object"
@@ -4668,6 +4761,14 @@
         "properties": {
           "token": {
             "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.support.v1.GetConfirmationAttachmentUploadResponse": {
+        "properties": {
+          "upload": {
+            "$ref": "#/components/schemas/contracts.support.v1.AttachmentUpload"
           }
         },
         "type": "object"
@@ -4853,6 +4954,29 @@
             "type": "array"
           }
         },
+        "type": "object"
+      },
+      "contracts.support.v1.PutConfirmationAttachmentPartRequest": {
+        "properties": {
+          "data": {
+            "contentEncoding": "base64",
+            "type": "string"
+          },
+          "index": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "partitionId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_PARTITION"
+          },
+          "uploadId": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.support.v1.PutConfirmationAttachmentPartResponse": {
         "type": "object"
       },
       "contracts.support.v1.SearchKBArticlesResponse": {
@@ -8849,6 +8973,155 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/contracts.support.v1.StageConfirmationAttachmentResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.support.v1.SupportService"
+        ]
+      }
+    },
+    "/api/support/confirm/attachments/uploads": {
+      "post": {
+        "operationId": "SupportService_BeginConfirmationAttachment",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/contracts.support.v1.BeginConfirmationAttachmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.support.v1.BeginConfirmationAttachmentResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.support.v1.SupportService"
+        ]
+      }
+    },
+    "/api/support/confirm/attachments/uploads/{uploadId}": {
+      "get": {
+        "operationId": "SupportService_GetConfirmationAttachmentUpload",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uploadId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.support.v1.GetConfirmationAttachmentUploadResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.support.v1.SupportService"
+        ]
+      }
+    },
+    "/api/support/confirm/attachments/uploads/{uploadId}/complete": {
+      "post": {
+        "operationId": "SupportService_CompleteConfirmationAttachment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uploadId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/contracts.support.v1.CompleteConfirmationAttachmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.support.v1.CompleteConfirmationAttachmentResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.support.v1.SupportService"
+        ]
+      }
+    },
+    "/api/support/confirm/attachments/uploads/{uploadId}/parts/{index}": {
+      "put": {
+        "operationId": "SupportService_PutConfirmationAttachmentPart",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uploadId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "index",
+            "required": true,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/contracts.support.v1.PutConfirmationAttachmentPartRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.support.v1.PutConfirmationAttachmentPartResponse"
                 }
               }
             },

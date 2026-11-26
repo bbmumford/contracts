@@ -89,6 +89,45 @@ service SupportService {
     option (contracts.options.v1.rateLimit) = RATE_LIMIT_STRICT;
   }
 
+  // Begin an upload of a file a confirmation token will name, sent in parts
+  // because one call carries less than a file may be: the plan names the file's
+  // length and SHA-256, the length of its parts and each part's SHA-256
+  rpc BeginConfirmationAttachment(BeginConfirmationAttachmentRequest) returns (BeginConfirmationAttachmentResponse) {
+    option (google.api.http) = {
+      post: "/api/support/confirm/attachments/uploads"
+      body: "*"
+    };
+    option (contracts.options.v1.rateLimit) = RATE_LIMIT_STRICT;
+  }
+
+  // Put one part of a begun upload; the same part put again is accepted, so a
+  // sender retries a part whose answer it never received
+  rpc PutConfirmationAttachmentPart(PutConfirmationAttachmentPartRequest) returns (PutConfirmationAttachmentPartResponse) {
+    option (google.api.http) = {
+      put: "/api/support/confirm/attachments/uploads/{uploadId}/parts/{index}"
+      body: "*"
+    };
+    option (contracts.options.v1.rateLimit) = RATE_LIMIT_GENERAL;
+  }
+
+  // Read which parts of a begun upload are held, so a sender resumes it
+  rpc GetConfirmationAttachmentUpload(GetConfirmationAttachmentUploadRequest) returns (GetConfirmationAttachmentUploadResponse) {
+    option (google.api.http) = {
+      get: "/api/support/confirm/attachments/uploads/{uploadId}"
+    };
+    option (contracts.options.v1.rateLimit) = RATE_LIMIT_GENERAL;
+  }
+
+  // Complete a begun upload: its parts are joined and checked against its plan,
+  // and the file is read and staged as StageConfirmationAttachment stages one
+  rpc CompleteConfirmationAttachment(CompleteConfirmationAttachmentRequest) returns (CompleteConfirmationAttachmentResponse) {
+    option (google.api.http) = {
+      post: "/api/support/confirm/attachments/uploads/{uploadId}/complete"
+      body: "*"
+    };
+    option (contracts.options.v1.rateLimit) = RATE_LIMIT_STRICT;
+  }
+
   // ========== Messages (partition-scoped) ==========
 
   // Add a message to a ticket
@@ -418,6 +457,57 @@ message StageConfirmationAttachmentRequest {
   bytes  data        = 4;
 }
 message StageConfirmationAttachmentResponse { StagedAttachment attachment = 1; }
+
+// AttachmentUpload is one begun upload: uploadId names it in every later call;
+// filename is the sanitised name; partBytes is the length of every part but the
+// last, parts their count and received the indexes of the parts held; expiresAt
+// is when the upload and its parts are swept unless completed first.
+message AttachmentUpload {
+  string uploadId          = 1;
+  string filename          = 2;
+  int64  sizeBytes         = 3;
+  int64  partBytes         = 4;
+  int32  parts             = 5;
+  repeated int32 received  = 6;
+  string expiresAt         = 7;
+}
+
+// BeginConfirmationAttachmentRequest is the plan of one file sent in parts: its
+// name and claimed type, both advisory; its length and SHA-256 (lower-case hex);
+// the length of every part but the last; and each part's SHA-256 in order.
+message BeginConfirmationAttachmentRequest {
+  string partitionId        = 1 [(contracts.options.v1.caller) = CALLER_PARTITION];
+  string filename           = 2;
+  string contentType        = 3;
+  int64  sizeBytes          = 4;
+  string sha256             = 5;
+  int64  partBytes          = 6;
+  repeated string partSha256 = 7;
+}
+message BeginConfirmationAttachmentResponse { AttachmentUpload upload = 1; }
+
+// PutConfirmationAttachmentPartRequest carries part index (from 0) of the upload
+// uploadId names; its bytes must be the length the plan gives the part and hash
+// to the part's SHA-256.
+message PutConfirmationAttachmentPartRequest {
+  string partitionId = 1 [(contracts.options.v1.caller) = CALLER_PARTITION];
+  string uploadId    = 2;
+  int32  index       = 3;
+  bytes  data        = 4;
+}
+message PutConfirmationAttachmentPartResponse {}
+
+message GetConfirmationAttachmentUploadRequest {
+  string partitionId = 1 [(contracts.options.v1.caller) = CALLER_PARTITION];
+  string uploadId    = 2;
+}
+message GetConfirmationAttachmentUploadResponse { AttachmentUpload upload = 1; }
+
+message CompleteConfirmationAttachmentRequest {
+  string partitionId = 1 [(contracts.options.v1.caller) = CALLER_PARTITION];
+  string uploadId    = 2;
+}
+message CompleteConfirmationAttachmentResponse { StagedAttachment attachment = 1; }
 
 message ValidateConfirmationTokenRequest {
   string partitionId = 1 [(contracts.options.v1.caller) = CALLER_PARTITION];

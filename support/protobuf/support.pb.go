@@ -1946,6 +1946,540 @@ func (x *StageConfirmationAttachmentResponse) GetAttachment() *StagedAttachment 
 	return nil
 }
 
+// AttachmentUpload is one begun upload: uploadId names it in every later call;
+// filename is the sanitised name; partBytes is the length of every part but the
+// last, parts their count and received the indexes of the parts held; expiresAt
+// is when the upload and its parts are swept unless completed first.
+type AttachmentUpload struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UploadId      string                 `protobuf:"bytes,1,opt,name=uploadId,proto3" json:"uploadId,omitempty"`
+	Filename      string                 `protobuf:"bytes,2,opt,name=filename,proto3" json:"filename,omitempty"`
+	SizeBytes     int64                  `protobuf:"varint,3,opt,name=sizeBytes,proto3" json:"sizeBytes,omitempty"`
+	PartBytes     int64                  `protobuf:"varint,4,opt,name=partBytes,proto3" json:"partBytes,omitempty"`
+	Parts         int32                  `protobuf:"varint,5,opt,name=parts,proto3" json:"parts,omitempty"`
+	Received      []int32                `protobuf:"varint,6,rep,packed,name=received,proto3" json:"received,omitempty"`
+	ExpiresAt     string                 `protobuf:"bytes,7,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AttachmentUpload) Reset() {
+	*x = AttachmentUpload{}
+	mi := &file_contracts_support_v1_support_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AttachmentUpload) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AttachmentUpload) ProtoMessage() {}
+
+func (x *AttachmentUpload) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_support_v1_support_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AttachmentUpload.ProtoReflect.Descriptor instead.
+func (*AttachmentUpload) Descriptor() ([]byte, []int) {
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *AttachmentUpload) GetUploadId() string {
+	if x != nil {
+		return x.UploadId
+	}
+	return ""
+}
+
+func (x *AttachmentUpload) GetFilename() string {
+	if x != nil {
+		return x.Filename
+	}
+	return ""
+}
+
+func (x *AttachmentUpload) GetSizeBytes() int64 {
+	if x != nil {
+		return x.SizeBytes
+	}
+	return 0
+}
+
+func (x *AttachmentUpload) GetPartBytes() int64 {
+	if x != nil {
+		return x.PartBytes
+	}
+	return 0
+}
+
+func (x *AttachmentUpload) GetParts() int32 {
+	if x != nil {
+		return x.Parts
+	}
+	return 0
+}
+
+func (x *AttachmentUpload) GetReceived() []int32 {
+	if x != nil {
+		return x.Received
+	}
+	return nil
+}
+
+func (x *AttachmentUpload) GetExpiresAt() string {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return ""
+}
+
+// BeginConfirmationAttachmentRequest is the plan of one file sent in parts: its
+// name and claimed type, both advisory; its length and SHA-256 (lower-case hex);
+// the length of every part but the last; and each part's SHA-256 in order.
+type BeginConfirmationAttachmentRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PartitionId   string                 `protobuf:"bytes,1,opt,name=partitionId,proto3" json:"partitionId,omitempty"`
+	Filename      string                 `protobuf:"bytes,2,opt,name=filename,proto3" json:"filename,omitempty"`
+	ContentType   string                 `protobuf:"bytes,3,opt,name=contentType,proto3" json:"contentType,omitempty"`
+	SizeBytes     int64                  `protobuf:"varint,4,opt,name=sizeBytes,proto3" json:"sizeBytes,omitempty"`
+	Sha256        string                 `protobuf:"bytes,5,opt,name=sha256,proto3" json:"sha256,omitempty"`
+	PartBytes     int64                  `protobuf:"varint,6,opt,name=partBytes,proto3" json:"partBytes,omitempty"`
+	PartSha256    []string               `protobuf:"bytes,7,rep,name=partSha256,proto3" json:"partSha256,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BeginConfirmationAttachmentRequest) Reset() {
+	*x = BeginConfirmationAttachmentRequest{}
+	mi := &file_contracts_support_v1_support_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BeginConfirmationAttachmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BeginConfirmationAttachmentRequest) ProtoMessage() {}
+
+func (x *BeginConfirmationAttachmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_support_v1_support_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BeginConfirmationAttachmentRequest.ProtoReflect.Descriptor instead.
+func (*BeginConfirmationAttachmentRequest) Descriptor() ([]byte, []int) {
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *BeginConfirmationAttachmentRequest) GetPartitionId() string {
+	if x != nil {
+		return x.PartitionId
+	}
+	return ""
+}
+
+func (x *BeginConfirmationAttachmentRequest) GetFilename() string {
+	if x != nil {
+		return x.Filename
+	}
+	return ""
+}
+
+func (x *BeginConfirmationAttachmentRequest) GetContentType() string {
+	if x != nil {
+		return x.ContentType
+	}
+	return ""
+}
+
+func (x *BeginConfirmationAttachmentRequest) GetSizeBytes() int64 {
+	if x != nil {
+		return x.SizeBytes
+	}
+	return 0
+}
+
+func (x *BeginConfirmationAttachmentRequest) GetSha256() string {
+	if x != nil {
+		return x.Sha256
+	}
+	return ""
+}
+
+func (x *BeginConfirmationAttachmentRequest) GetPartBytes() int64 {
+	if x != nil {
+		return x.PartBytes
+	}
+	return 0
+}
+
+func (x *BeginConfirmationAttachmentRequest) GetPartSha256() []string {
+	if x != nil {
+		return x.PartSha256
+	}
+	return nil
+}
+
+type BeginConfirmationAttachmentResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Upload        *AttachmentUpload      `protobuf:"bytes,1,opt,name=upload,proto3" json:"upload,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BeginConfirmationAttachmentResponse) Reset() {
+	*x = BeginConfirmationAttachmentResponse{}
+	mi := &file_contracts_support_v1_support_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BeginConfirmationAttachmentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BeginConfirmationAttachmentResponse) ProtoMessage() {}
+
+func (x *BeginConfirmationAttachmentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_support_v1_support_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BeginConfirmationAttachmentResponse.ProtoReflect.Descriptor instead.
+func (*BeginConfirmationAttachmentResponse) Descriptor() ([]byte, []int) {
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *BeginConfirmationAttachmentResponse) GetUpload() *AttachmentUpload {
+	if x != nil {
+		return x.Upload
+	}
+	return nil
+}
+
+// PutConfirmationAttachmentPartRequest carries part index (from 0) of the upload
+// uploadId names; its bytes must be the length the plan gives the part and hash
+// to the part's SHA-256.
+type PutConfirmationAttachmentPartRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PartitionId   string                 `protobuf:"bytes,1,opt,name=partitionId,proto3" json:"partitionId,omitempty"`
+	UploadId      string                 `protobuf:"bytes,2,opt,name=uploadId,proto3" json:"uploadId,omitempty"`
+	Index         int32                  `protobuf:"varint,3,opt,name=index,proto3" json:"index,omitempty"`
+	Data          []byte                 `protobuf:"bytes,4,opt,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PutConfirmationAttachmentPartRequest) Reset() {
+	*x = PutConfirmationAttachmentPartRequest{}
+	mi := &file_contracts_support_v1_support_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PutConfirmationAttachmentPartRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PutConfirmationAttachmentPartRequest) ProtoMessage() {}
+
+func (x *PutConfirmationAttachmentPartRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_support_v1_support_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PutConfirmationAttachmentPartRequest.ProtoReflect.Descriptor instead.
+func (*PutConfirmationAttachmentPartRequest) Descriptor() ([]byte, []int) {
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *PutConfirmationAttachmentPartRequest) GetPartitionId() string {
+	if x != nil {
+		return x.PartitionId
+	}
+	return ""
+}
+
+func (x *PutConfirmationAttachmentPartRequest) GetUploadId() string {
+	if x != nil {
+		return x.UploadId
+	}
+	return ""
+}
+
+func (x *PutConfirmationAttachmentPartRequest) GetIndex() int32 {
+	if x != nil {
+		return x.Index
+	}
+	return 0
+}
+
+func (x *PutConfirmationAttachmentPartRequest) GetData() []byte {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type PutConfirmationAttachmentPartResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PutConfirmationAttachmentPartResponse) Reset() {
+	*x = PutConfirmationAttachmentPartResponse{}
+	mi := &file_contracts_support_v1_support_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PutConfirmationAttachmentPartResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PutConfirmationAttachmentPartResponse) ProtoMessage() {}
+
+func (x *PutConfirmationAttachmentPartResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_support_v1_support_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PutConfirmationAttachmentPartResponse.ProtoReflect.Descriptor instead.
+func (*PutConfirmationAttachmentPartResponse) Descriptor() ([]byte, []int) {
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{27}
+}
+
+type GetConfirmationAttachmentUploadRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PartitionId   string                 `protobuf:"bytes,1,opt,name=partitionId,proto3" json:"partitionId,omitempty"`
+	UploadId      string                 `protobuf:"bytes,2,opt,name=uploadId,proto3" json:"uploadId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetConfirmationAttachmentUploadRequest) Reset() {
+	*x = GetConfirmationAttachmentUploadRequest{}
+	mi := &file_contracts_support_v1_support_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetConfirmationAttachmentUploadRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetConfirmationAttachmentUploadRequest) ProtoMessage() {}
+
+func (x *GetConfirmationAttachmentUploadRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_support_v1_support_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetConfirmationAttachmentUploadRequest.ProtoReflect.Descriptor instead.
+func (*GetConfirmationAttachmentUploadRequest) Descriptor() ([]byte, []int) {
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *GetConfirmationAttachmentUploadRequest) GetPartitionId() string {
+	if x != nil {
+		return x.PartitionId
+	}
+	return ""
+}
+
+func (x *GetConfirmationAttachmentUploadRequest) GetUploadId() string {
+	if x != nil {
+		return x.UploadId
+	}
+	return ""
+}
+
+type GetConfirmationAttachmentUploadResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Upload        *AttachmentUpload      `protobuf:"bytes,1,opt,name=upload,proto3" json:"upload,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetConfirmationAttachmentUploadResponse) Reset() {
+	*x = GetConfirmationAttachmentUploadResponse{}
+	mi := &file_contracts_support_v1_support_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetConfirmationAttachmentUploadResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetConfirmationAttachmentUploadResponse) ProtoMessage() {}
+
+func (x *GetConfirmationAttachmentUploadResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_support_v1_support_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetConfirmationAttachmentUploadResponse.ProtoReflect.Descriptor instead.
+func (*GetConfirmationAttachmentUploadResponse) Descriptor() ([]byte, []int) {
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *GetConfirmationAttachmentUploadResponse) GetUpload() *AttachmentUpload {
+	if x != nil {
+		return x.Upload
+	}
+	return nil
+}
+
+type CompleteConfirmationAttachmentRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PartitionId   string                 `protobuf:"bytes,1,opt,name=partitionId,proto3" json:"partitionId,omitempty"`
+	UploadId      string                 `protobuf:"bytes,2,opt,name=uploadId,proto3" json:"uploadId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompleteConfirmationAttachmentRequest) Reset() {
+	*x = CompleteConfirmationAttachmentRequest{}
+	mi := &file_contracts_support_v1_support_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompleteConfirmationAttachmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompleteConfirmationAttachmentRequest) ProtoMessage() {}
+
+func (x *CompleteConfirmationAttachmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_support_v1_support_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompleteConfirmationAttachmentRequest.ProtoReflect.Descriptor instead.
+func (*CompleteConfirmationAttachmentRequest) Descriptor() ([]byte, []int) {
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *CompleteConfirmationAttachmentRequest) GetPartitionId() string {
+	if x != nil {
+		return x.PartitionId
+	}
+	return ""
+}
+
+func (x *CompleteConfirmationAttachmentRequest) GetUploadId() string {
+	if x != nil {
+		return x.UploadId
+	}
+	return ""
+}
+
+type CompleteConfirmationAttachmentResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Attachment    *StagedAttachment      `protobuf:"bytes,1,opt,name=attachment,proto3" json:"attachment,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompleteConfirmationAttachmentResponse) Reset() {
+	*x = CompleteConfirmationAttachmentResponse{}
+	mi := &file_contracts_support_v1_support_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompleteConfirmationAttachmentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompleteConfirmationAttachmentResponse) ProtoMessage() {}
+
+func (x *CompleteConfirmationAttachmentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_support_v1_support_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompleteConfirmationAttachmentResponse.ProtoReflect.Descriptor instead.
+func (*CompleteConfirmationAttachmentResponse) Descriptor() ([]byte, []int) {
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *CompleteConfirmationAttachmentResponse) GetAttachment() *StagedAttachment {
+	if x != nil {
+		return x.Attachment
+	}
+	return nil
+}
+
 type ValidateConfirmationTokenRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PartitionId   string                 `protobuf:"bytes,1,opt,name=partitionId,proto3" json:"partitionId,omitempty"`
@@ -1957,7 +2491,7 @@ type ValidateConfirmationTokenRequest struct {
 
 func (x *ValidateConfirmationTokenRequest) Reset() {
 	*x = ValidateConfirmationTokenRequest{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[23]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1969,7 +2503,7 @@ func (x *ValidateConfirmationTokenRequest) String() string {
 func (*ValidateConfirmationTokenRequest) ProtoMessage() {}
 
 func (x *ValidateConfirmationTokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[23]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1982,7 +2516,7 @@ func (x *ValidateConfirmationTokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValidateConfirmationTokenRequest.ProtoReflect.Descriptor instead.
 func (*ValidateConfirmationTokenRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{23}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ValidateConfirmationTokenRequest) GetPartitionId() string {
@@ -2015,7 +2549,7 @@ type ValidateConfirmationTokenResponse struct {
 
 func (x *ValidateConfirmationTokenResponse) Reset() {
 	*x = ValidateConfirmationTokenResponse{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[24]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2027,7 +2561,7 @@ func (x *ValidateConfirmationTokenResponse) String() string {
 func (*ValidateConfirmationTokenResponse) ProtoMessage() {}
 
 func (x *ValidateConfirmationTokenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[24]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2040,7 +2574,7 @@ func (x *ValidateConfirmationTokenResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ValidateConfirmationTokenResponse.ProtoReflect.Descriptor instead.
 func (*ValidateConfirmationTokenResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{24}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ValidateConfirmationTokenResponse) GetTicket() *Ticket {
@@ -2067,7 +2601,7 @@ type AddMessageRequest struct {
 
 func (x *AddMessageRequest) Reset() {
 	*x = AddMessageRequest{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[25]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2079,7 +2613,7 @@ func (x *AddMessageRequest) String() string {
 func (*AddMessageRequest) ProtoMessage() {}
 
 func (x *AddMessageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[25]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2092,7 +2626,7 @@ func (x *AddMessageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddMessageRequest.ProtoReflect.Descriptor instead.
 func (*AddMessageRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{25}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *AddMessageRequest) GetPartitionId() string {
@@ -2167,7 +2701,7 @@ type AddMessageResponse struct {
 
 func (x *AddMessageResponse) Reset() {
 	*x = AddMessageResponse{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[26]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2179,7 +2713,7 @@ func (x *AddMessageResponse) String() string {
 func (*AddMessageResponse) ProtoMessage() {}
 
 func (x *AddMessageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[26]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2192,7 +2726,7 @@ func (x *AddMessageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddMessageResponse.ProtoReflect.Descriptor instead.
 func (*AddMessageResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{26}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *AddMessageResponse) GetMessage() *TicketMessage {
@@ -2213,7 +2747,7 @@ type ListMessagesRequest struct {
 
 func (x *ListMessagesRequest) Reset() {
 	*x = ListMessagesRequest{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[27]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2225,7 +2759,7 @@ func (x *ListMessagesRequest) String() string {
 func (*ListMessagesRequest) ProtoMessage() {}
 
 func (x *ListMessagesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[27]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2238,7 +2772,7 @@ func (x *ListMessagesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMessagesRequest.ProtoReflect.Descriptor instead.
 func (*ListMessagesRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{27}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *ListMessagesRequest) GetPartitionId() string {
@@ -2271,7 +2805,7 @@ type ListMessagesResponse struct {
 
 func (x *ListMessagesResponse) Reset() {
 	*x = ListMessagesResponse{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[28]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2283,7 +2817,7 @@ func (x *ListMessagesResponse) String() string {
 func (*ListMessagesResponse) ProtoMessage() {}
 
 func (x *ListMessagesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[28]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2296,7 +2830,7 @@ func (x *ListMessagesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMessagesResponse.ProtoReflect.Descriptor instead.
 func (*ListMessagesResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{28}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ListMessagesResponse) GetMessages() []*TicketMessage {
@@ -2318,7 +2852,7 @@ type GetMessagesSinceRequest struct {
 
 func (x *GetMessagesSinceRequest) Reset() {
 	*x = GetMessagesSinceRequest{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[29]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2330,7 +2864,7 @@ func (x *GetMessagesSinceRequest) String() string {
 func (*GetMessagesSinceRequest) ProtoMessage() {}
 
 func (x *GetMessagesSinceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[29]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2343,7 +2877,7 @@ func (x *GetMessagesSinceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMessagesSinceRequest.ProtoReflect.Descriptor instead.
 func (*GetMessagesSinceRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{29}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *GetMessagesSinceRequest) GetPartitionId() string {
@@ -2383,7 +2917,7 @@ type GetMessagesSinceResponse struct {
 
 func (x *GetMessagesSinceResponse) Reset() {
 	*x = GetMessagesSinceResponse{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[30]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2395,7 +2929,7 @@ func (x *GetMessagesSinceResponse) String() string {
 func (*GetMessagesSinceResponse) ProtoMessage() {}
 
 func (x *GetMessagesSinceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[30]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2408,7 +2942,7 @@ func (x *GetMessagesSinceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMessagesSinceResponse.ProtoReflect.Descriptor instead.
 func (*GetMessagesSinceResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{30}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *GetMessagesSinceResponse) GetMessages() []*TicketMessage {
@@ -2428,7 +2962,7 @@ type ListTicketEventsRequest struct {
 
 func (x *ListTicketEventsRequest) Reset() {
 	*x = ListTicketEventsRequest{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[31]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2440,7 +2974,7 @@ func (x *ListTicketEventsRequest) String() string {
 func (*ListTicketEventsRequest) ProtoMessage() {}
 
 func (x *ListTicketEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[31]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2453,7 +2987,7 @@ func (x *ListTicketEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTicketEventsRequest.ProtoReflect.Descriptor instead.
 func (*ListTicketEventsRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{31}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *ListTicketEventsRequest) GetPartitionId() string {
@@ -2479,7 +3013,7 @@ type ListTicketEventsResponse struct {
 
 func (x *ListTicketEventsResponse) Reset() {
 	*x = ListTicketEventsResponse{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[32]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2491,7 +3025,7 @@ func (x *ListTicketEventsResponse) String() string {
 func (*ListTicketEventsResponse) ProtoMessage() {}
 
 func (x *ListTicketEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[32]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2504,7 +3038,7 @@ func (x *ListTicketEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTicketEventsResponse.ProtoReflect.Descriptor instead.
 func (*ListTicketEventsResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{32}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *ListTicketEventsResponse) GetEvents() []*TicketEvent {
@@ -2531,7 +3065,7 @@ type AddAttachmentMetaRequest struct {
 
 func (x *AddAttachmentMetaRequest) Reset() {
 	*x = AddAttachmentMetaRequest{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[33]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2543,7 +3077,7 @@ func (x *AddAttachmentMetaRequest) String() string {
 func (*AddAttachmentMetaRequest) ProtoMessage() {}
 
 func (x *AddAttachmentMetaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[33]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2556,7 +3090,7 @@ func (x *AddAttachmentMetaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddAttachmentMetaRequest.ProtoReflect.Descriptor instead.
 func (*AddAttachmentMetaRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{33}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *AddAttachmentMetaRequest) GetPartitionId() string {
@@ -2631,7 +3165,7 @@ type AddAttachmentMetaResponse struct {
 
 func (x *AddAttachmentMetaResponse) Reset() {
 	*x = AddAttachmentMetaResponse{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[34]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2643,7 +3177,7 @@ func (x *AddAttachmentMetaResponse) String() string {
 func (*AddAttachmentMetaResponse) ProtoMessage() {}
 
 func (x *AddAttachmentMetaResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[34]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2656,7 +3190,7 @@ func (x *AddAttachmentMetaResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddAttachmentMetaResponse.ProtoReflect.Descriptor instead.
 func (*AddAttachmentMetaResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{34}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *AddAttachmentMetaResponse) GetAttachment() *Attachment {
@@ -2676,7 +3210,7 @@ type ListAttachmentsRequest struct {
 
 func (x *ListAttachmentsRequest) Reset() {
 	*x = ListAttachmentsRequest{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[35]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2688,7 +3222,7 @@ func (x *ListAttachmentsRequest) String() string {
 func (*ListAttachmentsRequest) ProtoMessage() {}
 
 func (x *ListAttachmentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[35]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2701,7 +3235,7 @@ func (x *ListAttachmentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAttachmentsRequest.ProtoReflect.Descriptor instead.
 func (*ListAttachmentsRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{35}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *ListAttachmentsRequest) GetPartitionId() string {
@@ -2727,7 +3261,7 @@ type ListAttachmentsResponse struct {
 
 func (x *ListAttachmentsResponse) Reset() {
 	*x = ListAttachmentsResponse{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[36]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2739,7 +3273,7 @@ func (x *ListAttachmentsResponse) String() string {
 func (*ListAttachmentsResponse) ProtoMessage() {}
 
 func (x *ListAttachmentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[36]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2752,7 +3286,7 @@ func (x *ListAttachmentsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAttachmentsResponse.ProtoReflect.Descriptor instead.
 func (*ListAttachmentsResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{36}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *ListAttachmentsResponse) GetAttachments() []*Attachment {
@@ -2771,7 +3305,7 @@ type ListKBCategoriesRequest struct {
 
 func (x *ListKBCategoriesRequest) Reset() {
 	*x = ListKBCategoriesRequest{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[37]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2783,7 +3317,7 @@ func (x *ListKBCategoriesRequest) String() string {
 func (*ListKBCategoriesRequest) ProtoMessage() {}
 
 func (x *ListKBCategoriesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[37]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2796,7 +3330,7 @@ func (x *ListKBCategoriesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListKBCategoriesRequest.ProtoReflect.Descriptor instead.
 func (*ListKBCategoriesRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{37}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *ListKBCategoriesRequest) GetPartitionId() string {
@@ -2815,7 +3349,7 @@ type ListKBCategoriesResponse struct {
 
 func (x *ListKBCategoriesResponse) Reset() {
 	*x = ListKBCategoriesResponse{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[38]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2827,7 +3361,7 @@ func (x *ListKBCategoriesResponse) String() string {
 func (*ListKBCategoriesResponse) ProtoMessage() {}
 
 func (x *ListKBCategoriesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[38]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2840,7 +3374,7 @@ func (x *ListKBCategoriesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListKBCategoriesResponse.ProtoReflect.Descriptor instead.
 func (*ListKBCategoriesResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{38}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *ListKBCategoriesResponse) GetCategories() []*KBCategory {
@@ -2860,7 +3394,7 @@ type GetKBCategoryRequest struct {
 
 func (x *GetKBCategoryRequest) Reset() {
 	*x = GetKBCategoryRequest{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[39]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2872,7 +3406,7 @@ func (x *GetKBCategoryRequest) String() string {
 func (*GetKBCategoryRequest) ProtoMessage() {}
 
 func (x *GetKBCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[39]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2885,7 +3419,7 @@ func (x *GetKBCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetKBCategoryRequest.ProtoReflect.Descriptor instead.
 func (*GetKBCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{39}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *GetKBCategoryRequest) GetPartitionId() string {
@@ -2911,7 +3445,7 @@ type GetKBCategoryResponse struct {
 
 func (x *GetKBCategoryResponse) Reset() {
 	*x = GetKBCategoryResponse{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[40]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2923,7 +3457,7 @@ func (x *GetKBCategoryResponse) String() string {
 func (*GetKBCategoryResponse) ProtoMessage() {}
 
 func (x *GetKBCategoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[40]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2936,7 +3470,7 @@ func (x *GetKBCategoryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetKBCategoryResponse.ProtoReflect.Descriptor instead.
 func (*GetKBCategoryResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{40}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *GetKBCategoryResponse) GetCategory() *KBCategory {
@@ -2956,7 +3490,7 @@ type ListKBArticlesRequest struct {
 
 func (x *ListKBArticlesRequest) Reset() {
 	*x = ListKBArticlesRequest{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[41]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2968,7 +3502,7 @@ func (x *ListKBArticlesRequest) String() string {
 func (*ListKBArticlesRequest) ProtoMessage() {}
 
 func (x *ListKBArticlesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[41]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2981,7 +3515,7 @@ func (x *ListKBArticlesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListKBArticlesRequest.ProtoReflect.Descriptor instead.
 func (*ListKBArticlesRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{41}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *ListKBArticlesRequest) GetPartitionId() string {
@@ -3007,7 +3541,7 @@ type ListKBArticlesResponse struct {
 
 func (x *ListKBArticlesResponse) Reset() {
 	*x = ListKBArticlesResponse{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[42]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3019,7 +3553,7 @@ func (x *ListKBArticlesResponse) String() string {
 func (*ListKBArticlesResponse) ProtoMessage() {}
 
 func (x *ListKBArticlesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[42]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3032,7 +3566,7 @@ func (x *ListKBArticlesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListKBArticlesResponse.ProtoReflect.Descriptor instead.
 func (*ListKBArticlesResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{42}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *ListKBArticlesResponse) GetArticles() []*KBArticle {
@@ -3053,7 +3587,7 @@ type GetKBArticleRequest struct {
 
 func (x *GetKBArticleRequest) Reset() {
 	*x = GetKBArticleRequest{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[43]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3065,7 +3599,7 @@ func (x *GetKBArticleRequest) String() string {
 func (*GetKBArticleRequest) ProtoMessage() {}
 
 func (x *GetKBArticleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[43]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3078,7 +3612,7 @@ func (x *GetKBArticleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetKBArticleRequest.ProtoReflect.Descriptor instead.
 func (*GetKBArticleRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{43}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *GetKBArticleRequest) GetPartitionId() string {
@@ -3111,7 +3645,7 @@ type GetKBArticleResponse struct {
 
 func (x *GetKBArticleResponse) Reset() {
 	*x = GetKBArticleResponse{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[44]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3123,7 +3657,7 @@ func (x *GetKBArticleResponse) String() string {
 func (*GetKBArticleResponse) ProtoMessage() {}
 
 func (x *GetKBArticleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[44]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3136,7 +3670,7 @@ func (x *GetKBArticleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetKBArticleResponse.ProtoReflect.Descriptor instead.
 func (*GetKBArticleResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{44}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *GetKBArticleResponse) GetArticle() *KBArticle {
@@ -3156,7 +3690,7 @@ type SearchKBArticlesRequest struct {
 
 func (x *SearchKBArticlesRequest) Reset() {
 	*x = SearchKBArticlesRequest{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[45]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3168,7 +3702,7 @@ func (x *SearchKBArticlesRequest) String() string {
 func (*SearchKBArticlesRequest) ProtoMessage() {}
 
 func (x *SearchKBArticlesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[45]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3181,7 +3715,7 @@ func (x *SearchKBArticlesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchKBArticlesRequest.ProtoReflect.Descriptor instead.
 func (*SearchKBArticlesRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{45}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *SearchKBArticlesRequest) GetPartitionId() string {
@@ -3207,7 +3741,7 @@ type SearchKBArticlesResponse struct {
 
 func (x *SearchKBArticlesResponse) Reset() {
 	*x = SearchKBArticlesResponse{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[46]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3219,7 +3753,7 @@ func (x *SearchKBArticlesResponse) String() string {
 func (*SearchKBArticlesResponse) ProtoMessage() {}
 
 func (x *SearchKBArticlesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[46]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3232,7 +3766,7 @@ func (x *SearchKBArticlesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchKBArticlesResponse.ProtoReflect.Descriptor instead.
 func (*SearchKBArticlesResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{46}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *SearchKBArticlesResponse) GetArticles() []*KBArticle {
@@ -3254,7 +3788,7 @@ type ListAllTicketsRequest struct {
 
 func (x *ListAllTicketsRequest) Reset() {
 	*x = ListAllTicketsRequest{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[47]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3266,7 +3800,7 @@ func (x *ListAllTicketsRequest) String() string {
 func (*ListAllTicketsRequest) ProtoMessage() {}
 
 func (x *ListAllTicketsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[47]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3279,7 +3813,7 @@ func (x *ListAllTicketsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAllTicketsRequest.ProtoReflect.Descriptor instead.
 func (*ListAllTicketsRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{47}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *ListAllTicketsRequest) GetStatusFilter() string {
@@ -3320,7 +3854,7 @@ type ListAllTicketsResponse struct {
 
 func (x *ListAllTicketsResponse) Reset() {
 	*x = ListAllTicketsResponse{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[48]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3332,7 +3866,7 @@ func (x *ListAllTicketsResponse) String() string {
 func (*ListAllTicketsResponse) ProtoMessage() {}
 
 func (x *ListAllTicketsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[48]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3345,7 +3879,7 @@ func (x *ListAllTicketsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAllTicketsResponse.ProtoReflect.Descriptor instead.
 func (*ListAllTicketsResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{48}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *ListAllTicketsResponse) GetTickets() []*Ticket {
@@ -3371,7 +3905,7 @@ type GetTicketAdminRequest struct {
 
 func (x *GetTicketAdminRequest) Reset() {
 	*x = GetTicketAdminRequest{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[49]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3383,7 +3917,7 @@ func (x *GetTicketAdminRequest) String() string {
 func (*GetTicketAdminRequest) ProtoMessage() {}
 
 func (x *GetTicketAdminRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[49]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3396,7 +3930,7 @@ func (x *GetTicketAdminRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTicketAdminRequest.ProtoReflect.Descriptor instead.
 func (*GetTicketAdminRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{49}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *GetTicketAdminRequest) GetTicketId() string {
@@ -3417,7 +3951,7 @@ type GetTicketAdminResponse struct {
 
 func (x *GetTicketAdminResponse) Reset() {
 	*x = GetTicketAdminResponse{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[50]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3429,7 +3963,7 @@ func (x *GetTicketAdminResponse) String() string {
 func (*GetTicketAdminResponse) ProtoMessage() {}
 
 func (x *GetTicketAdminResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[50]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3442,7 +3976,7 @@ func (x *GetTicketAdminResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTicketAdminResponse.ProtoReflect.Descriptor instead.
 func (*GetTicketAdminResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{50}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *GetTicketAdminResponse) GetTicket() *Ticket {
@@ -3478,7 +4012,7 @@ type AddInternalNoteRequest struct {
 
 func (x *AddInternalNoteRequest) Reset() {
 	*x = AddInternalNoteRequest{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[51]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3490,7 +4024,7 @@ func (x *AddInternalNoteRequest) String() string {
 func (*AddInternalNoteRequest) ProtoMessage() {}
 
 func (x *AddInternalNoteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[51]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3503,7 +4037,7 @@ func (x *AddInternalNoteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddInternalNoteRequest.ProtoReflect.Descriptor instead.
 func (*AddInternalNoteRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{51}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *AddInternalNoteRequest) GetTicketId() string {
@@ -3543,7 +4077,7 @@ type AddInternalNoteResponse struct {
 
 func (x *AddInternalNoteResponse) Reset() {
 	*x = AddInternalNoteResponse{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[52]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3555,7 +4089,7 @@ func (x *AddInternalNoteResponse) String() string {
 func (*AddInternalNoteResponse) ProtoMessage() {}
 
 func (x *AddInternalNoteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[52]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3568,7 +4102,7 @@ func (x *AddInternalNoteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddInternalNoteResponse.ProtoReflect.Descriptor instead.
 func (*AddInternalNoteResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{52}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *AddInternalNoteResponse) GetMessage() *TicketMessage {
@@ -3587,7 +4121,7 @@ type SetFirstResponseRequest struct {
 
 func (x *SetFirstResponseRequest) Reset() {
 	*x = SetFirstResponseRequest{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[53]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3599,7 +4133,7 @@ func (x *SetFirstResponseRequest) String() string {
 func (*SetFirstResponseRequest) ProtoMessage() {}
 
 func (x *SetFirstResponseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[53]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3612,7 +4146,7 @@ func (x *SetFirstResponseRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetFirstResponseRequest.ProtoReflect.Descriptor instead.
 func (*SetFirstResponseRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{53}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *SetFirstResponseRequest) GetTicketId() string {
@@ -3631,7 +4165,7 @@ type SetFirstResponseResponse struct {
 
 func (x *SetFirstResponseResponse) Reset() {
 	*x = SetFirstResponseResponse{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[54]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3643,7 +4177,7 @@ func (x *SetFirstResponseResponse) String() string {
 func (*SetFirstResponseResponse) ProtoMessage() {}
 
 func (x *SetFirstResponseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[54]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3656,7 +4190,7 @@ func (x *SetFirstResponseResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetFirstResponseResponse.ProtoReflect.Descriptor instead.
 func (*SetFirstResponseResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{54}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *SetFirstResponseResponse) GetSuccess() bool {
@@ -3676,7 +4210,7 @@ type ListBreachedTicketsRequest struct {
 
 func (x *ListBreachedTicketsRequest) Reset() {
 	*x = ListBreachedTicketsRequest{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[55]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3688,7 +4222,7 @@ func (x *ListBreachedTicketsRequest) String() string {
 func (*ListBreachedTicketsRequest) ProtoMessage() {}
 
 func (x *ListBreachedTicketsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[55]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3701,7 +4235,7 @@ func (x *ListBreachedTicketsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBreachedTicketsRequest.ProtoReflect.Descriptor instead.
 func (*ListBreachedTicketsRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{55}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *ListBreachedTicketsRequest) GetFirstResponseThresholdMinutes() int32 {
@@ -3727,7 +4261,7 @@ type ListBreachedTicketsResponse struct {
 
 func (x *ListBreachedTicketsResponse) Reset() {
 	*x = ListBreachedTicketsResponse{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[56]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3739,7 +4273,7 @@ func (x *ListBreachedTicketsResponse) String() string {
 func (*ListBreachedTicketsResponse) ProtoMessage() {}
 
 func (x *ListBreachedTicketsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[56]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3752,7 +4286,7 @@ func (x *ListBreachedTicketsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBreachedTicketsResponse.ProtoReflect.Descriptor instead.
 func (*ListBreachedTicketsResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{56}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *ListBreachedTicketsResponse) GetTickets() []*Ticket {
@@ -3774,7 +4308,7 @@ type UpdateTicketAdminRequest struct {
 
 func (x *UpdateTicketAdminRequest) Reset() {
 	*x = UpdateTicketAdminRequest{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[57]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3786,7 +4320,7 @@ func (x *UpdateTicketAdminRequest) String() string {
 func (*UpdateTicketAdminRequest) ProtoMessage() {}
 
 func (x *UpdateTicketAdminRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[57]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3799,7 +4333,7 @@ func (x *UpdateTicketAdminRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTicketAdminRequest.ProtoReflect.Descriptor instead.
 func (*UpdateTicketAdminRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{57}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *UpdateTicketAdminRequest) GetTicketId() string {
@@ -3839,7 +4373,7 @@ type UpdateTicketAdminResponse struct {
 
 func (x *UpdateTicketAdminResponse) Reset() {
 	*x = UpdateTicketAdminResponse{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[58]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3851,7 +4385,7 @@ func (x *UpdateTicketAdminResponse) String() string {
 func (*UpdateTicketAdminResponse) ProtoMessage() {}
 
 func (x *UpdateTicketAdminResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[58]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3864,7 +4398,7 @@ func (x *UpdateTicketAdminResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTicketAdminResponse.ProtoReflect.Descriptor instead.
 func (*UpdateTicketAdminResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{58}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *UpdateTicketAdminResponse) GetTicket() *Ticket {
@@ -3885,7 +4419,7 @@ type SetDiscordThreadRequest struct {
 
 func (x *SetDiscordThreadRequest) Reset() {
 	*x = SetDiscordThreadRequest{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[59]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3897,7 +4431,7 @@ func (x *SetDiscordThreadRequest) String() string {
 func (*SetDiscordThreadRequest) ProtoMessage() {}
 
 func (x *SetDiscordThreadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[59]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3910,7 +4444,7 @@ func (x *SetDiscordThreadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetDiscordThreadRequest.ProtoReflect.Descriptor instead.
 func (*SetDiscordThreadRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{59}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *SetDiscordThreadRequest) GetTicketId() string {
@@ -3943,7 +4477,7 @@ type SetDiscordThreadResponse struct {
 
 func (x *SetDiscordThreadResponse) Reset() {
 	*x = SetDiscordThreadResponse{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[60]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3955,7 +4489,7 @@ func (x *SetDiscordThreadResponse) String() string {
 func (*SetDiscordThreadResponse) ProtoMessage() {}
 
 func (x *SetDiscordThreadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[60]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3968,7 +4502,7 @@ func (x *SetDiscordThreadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetDiscordThreadResponse.ProtoReflect.Descriptor instead.
 func (*SetDiscordThreadResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{60}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *SetDiscordThreadResponse) GetSuccess() bool {
@@ -3987,7 +4521,7 @@ type GetTicketByDiscordChannelRequest struct {
 
 func (x *GetTicketByDiscordChannelRequest) Reset() {
 	*x = GetTicketByDiscordChannelRequest{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[61]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3999,7 +4533,7 @@ func (x *GetTicketByDiscordChannelRequest) String() string {
 func (*GetTicketByDiscordChannelRequest) ProtoMessage() {}
 
 func (x *GetTicketByDiscordChannelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[61]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4012,7 +4546,7 @@ func (x *GetTicketByDiscordChannelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTicketByDiscordChannelRequest.ProtoReflect.Descriptor instead.
 func (*GetTicketByDiscordChannelRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{61}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *GetTicketByDiscordChannelRequest) GetChannelId() string {
@@ -4031,7 +4565,7 @@ type GetTicketByDiscordChannelResponse struct {
 
 func (x *GetTicketByDiscordChannelResponse) Reset() {
 	*x = GetTicketByDiscordChannelResponse{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[62]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4043,7 +4577,7 @@ func (x *GetTicketByDiscordChannelResponse) String() string {
 func (*GetTicketByDiscordChannelResponse) ProtoMessage() {}
 
 func (x *GetTicketByDiscordChannelResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[62]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4056,7 +4590,7 @@ func (x *GetTicketByDiscordChannelResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use GetTicketByDiscordChannelResponse.ProtoReflect.Descriptor instead.
 func (*GetTicketByDiscordChannelResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{62}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *GetTicketByDiscordChannelResponse) GetTicket() *Ticket {
@@ -4074,7 +4608,7 @@ type CheckHealthRequest struct {
 
 func (x *CheckHealthRequest) Reset() {
 	*x = CheckHealthRequest{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[63]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4086,7 +4620,7 @@ func (x *CheckHealthRequest) String() string {
 func (*CheckHealthRequest) ProtoMessage() {}
 
 func (x *CheckHealthRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[63]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4099,7 +4633,7 @@ func (x *CheckHealthRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckHealthRequest.ProtoReflect.Descriptor instead.
 func (*CheckHealthRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{63}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{72}
 }
 
 type CheckHealthResponse struct {
@@ -4112,7 +4646,7 @@ type CheckHealthResponse struct {
 
 func (x *CheckHealthResponse) Reset() {
 	*x = CheckHealthResponse{}
-	mi := &file_contracts_support_v1_support_proto_msgTypes[64]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4124,7 +4658,7 @@ func (x *CheckHealthResponse) String() string {
 func (*CheckHealthResponse) ProtoMessage() {}
 
 func (x *CheckHealthResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_support_v1_support_proto_msgTypes[64]
+	mi := &file_contracts_support_v1_support_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4137,7 +4671,7 @@ func (x *CheckHealthResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckHealthResponse.ProtoReflect.Descriptor instead.
 func (*CheckHealthResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{64}
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *CheckHealthResponse) GetHealthy() bool {
@@ -4348,6 +4882,44 @@ const file_contracts_support_v1_support_proto_rawDesc = "" +
 	"#StageConfirmationAttachmentResponse\x12F\n" +
 	"\n" +
 	"attachment\x18\x01 \x01(\v2&.contracts.support.v1.StagedAttachmentR\n" +
+	"attachment\"\xd6\x01\n" +
+	"\x10AttachmentUpload\x12\x1a\n" +
+	"\buploadId\x18\x01 \x01(\tR\buploadId\x12\x1a\n" +
+	"\bfilename\x18\x02 \x01(\tR\bfilename\x12\x1c\n" +
+	"\tsizeBytes\x18\x03 \x01(\x03R\tsizeBytes\x12\x1c\n" +
+	"\tpartBytes\x18\x04 \x01(\x03R\tpartBytes\x12\x14\n" +
+	"\x05parts\x18\x05 \x01(\x05R\x05parts\x12\x1a\n" +
+	"\breceived\x18\x06 \x03(\x05R\breceived\x12\x1c\n" +
+	"\texpiresAt\x18\a \x01(\tR\texpiresAt\"\xfe\x01\n" +
+	"\"BeginConfirmationAttachmentRequest\x12&\n" +
+	"\vpartitionId\x18\x01 \x01(\tB\x04ػ\x18\x01R\vpartitionId\x12\x1a\n" +
+	"\bfilename\x18\x02 \x01(\tR\bfilename\x12 \n" +
+	"\vcontentType\x18\x03 \x01(\tR\vcontentType\x12\x1c\n" +
+	"\tsizeBytes\x18\x04 \x01(\x03R\tsizeBytes\x12\x16\n" +
+	"\x06sha256\x18\x05 \x01(\tR\x06sha256\x12\x1c\n" +
+	"\tpartBytes\x18\x06 \x01(\x03R\tpartBytes\x12\x1e\n" +
+	"\n" +
+	"partSha256\x18\a \x03(\tR\n" +
+	"partSha256\"e\n" +
+	"#BeginConfirmationAttachmentResponse\x12>\n" +
+	"\x06upload\x18\x01 \x01(\v2&.contracts.support.v1.AttachmentUploadR\x06upload\"\x94\x01\n" +
+	"$PutConfirmationAttachmentPartRequest\x12&\n" +
+	"\vpartitionId\x18\x01 \x01(\tB\x04ػ\x18\x01R\vpartitionId\x12\x1a\n" +
+	"\buploadId\x18\x02 \x01(\tR\buploadId\x12\x14\n" +
+	"\x05index\x18\x03 \x01(\x05R\x05index\x12\x12\n" +
+	"\x04data\x18\x04 \x01(\fR\x04data\"'\n" +
+	"%PutConfirmationAttachmentPartResponse\"l\n" +
+	"&GetConfirmationAttachmentUploadRequest\x12&\n" +
+	"\vpartitionId\x18\x01 \x01(\tB\x04ػ\x18\x01R\vpartitionId\x12\x1a\n" +
+	"\buploadId\x18\x02 \x01(\tR\buploadId\"i\n" +
+	"'GetConfirmationAttachmentUploadResponse\x12>\n" +
+	"\x06upload\x18\x01 \x01(\v2&.contracts.support.v1.AttachmentUploadR\x06upload\"k\n" +
+	"%CompleteConfirmationAttachmentRequest\x12&\n" +
+	"\vpartitionId\x18\x01 \x01(\tB\x04ػ\x18\x01R\vpartitionId\x12\x1a\n" +
+	"\buploadId\x18\x02 \x01(\tR\buploadId\"p\n" +
+	"&CompleteConfirmationAttachmentResponse\x12F\n" +
+	"\n" +
+	"attachment\x18\x01 \x01(\v2&.contracts.support.v1.StagedAttachmentR\n" +
 	"attachment\"~\n" +
 	" ValidateConfirmationTokenRequest\x12&\n" +
 	"\vpartitionId\x18\x01 \x01(\tB\x04ػ\x18\x01R\vpartitionId\x12\x14\n" +
@@ -4495,7 +5067,7 @@ const file_contracts_support_v1_support_proto_rawDesc = "" +
 	"\x12CheckHealthRequest\"I\n" +
 	"\x13CheckHealthResponse\x12\x18\n" +
 	"\ahealthy\x18\x01 \x01(\bR\ahealthy\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage2\x86!\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage2\x8e(\n" +
 	"\x0eSupportService\x12\x8a\x01\n" +
 	"\fCreateTicket\x12).contracts.support.v1.CreateTicketRequest\x1a*.contracts.support.v1.CreateTicketResponse\"#\xc0\xbb\x18\x06\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/api/support/tickets\x12\x89\x01\n" +
 	"\tGetTicket\x12&.contracts.support.v1.GetTicketRequest\x1a'.contracts.support.v1.GetTicketResponse\"+\xc0\xbb\x18\x06\x82\xd3\xe4\x93\x02!\x12\x1f/api/support/tickets/{ticketId}\x12\x84\x01\n" +
@@ -4505,7 +5077,11 @@ const file_contracts_support_v1_support_proto_rawDesc = "" +
 	"\vCloseTicket\x12(.contracts.support.v1.CloseTicketRequest\x1a).contracts.support.v1.CloseTicketResponse\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/support/tickets/{ticketId}/close\x12\xba\x01\n" +
 	"\x19GenerateConfirmationToken\x126.contracts.support.v1.GenerateConfirmationTokenRequest\x1a7.contracts.support.v1.GenerateConfirmationTokenResponse\",\xc0\xbb\x18\a\x82\xd3\xe4\x93\x02\":\x01*\"\x1d/api/support/confirm/generate\x12\xba\x01\n" +
 	"\x19ValidateConfirmationToken\x126.contracts.support.v1.ValidateConfirmationTokenRequest\x1a7.contracts.support.v1.ValidateConfirmationTokenResponse\",\xc0\xbb\x18\a\x82\xd3\xe4\x93\x02\":\x01*\"\x1d/api/support/confirm/validate\x12\xc3\x01\n" +
-	"\x1bStageConfirmationAttachment\x128.contracts.support.v1.StageConfirmationAttachmentRequest\x1a9.contracts.support.v1.StageConfirmationAttachmentResponse\"/\xc0\xbb\x18\a\x82\xd3\xe4\x93\x02%:\x01*\" /api/support/confirm/attachments\x12\x94\x01\n" +
+	"\x1bStageConfirmationAttachment\x128.contracts.support.v1.StageConfirmationAttachmentRequest\x1a9.contracts.support.v1.StageConfirmationAttachmentResponse\"/\xc0\xbb\x18\a\x82\xd3\xe4\x93\x02%:\x01*\" /api/support/confirm/attachments\x12\xcb\x01\n" +
+	"\x1bBeginConfirmationAttachment\x128.contracts.support.v1.BeginConfirmationAttachmentRequest\x1a9.contracts.support.v1.BeginConfirmationAttachmentResponse\"7\xc0\xbb\x18\a\x82\xd3\xe4\x93\x02-:\x01*\"(/api/support/confirm/attachments/uploads\x12\xea\x01\n" +
+	"\x1dPutConfirmationAttachmentPart\x12:.contracts.support.v1.PutConfirmationAttachmentPartRequest\x1a;.contracts.support.v1.PutConfirmationAttachmentPartResponse\"P\xc0\xbb\x18\x06\x82\xd3\xe4\x93\x02F:\x01*\x1aA/api/support/confirm/attachments/uploads/{uploadId}/parts/{index}\x12\xdf\x01\n" +
+	"\x1fGetConfirmationAttachmentUpload\x12<.contracts.support.v1.GetConfirmationAttachmentUploadRequest\x1a=.contracts.support.v1.GetConfirmationAttachmentUploadResponse\"?\xc0\xbb\x18\x06\x82\xd3\xe4\x93\x025\x123/api/support/confirm/attachments/uploads/{uploadId}\x12\xe8\x01\n" +
+	"\x1eCompleteConfirmationAttachment\x12;.contracts.support.v1.CompleteConfirmationAttachmentRequest\x1a<.contracts.support.v1.CompleteConfirmationAttachmentResponse\"K\xc0\xbb\x18\a\x82\xd3\xe4\x93\x02A:\x01*\"</api/support/confirm/attachments/uploads/{uploadId}/complete\x12\x94\x01\n" +
 	"\n" +
 	"AddMessage\x12'.contracts.support.v1.AddMessageRequest\x1a(.contracts.support.v1.AddMessageResponse\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/support/tickets/{ticketId}/messages\x12\x9b\x01\n" +
 	"\fListMessages\x12).contracts.support.v1.ListMessagesRequest\x1a*.contracts.support.v1.ListMessagesResponse\"4\xc0\xbb\x18\x06\x82\xd3\xe4\x93\x02*\x12(/api/support/tickets/{ticketId}/messages\x12w\n" +
@@ -4540,73 +5116,82 @@ func file_contracts_support_v1_support_proto_rawDescGZIP() []byte {
 	return file_contracts_support_v1_support_proto_rawDescData
 }
 
-var file_contracts_support_v1_support_proto_msgTypes = make([]protoimpl.MessageInfo, 65)
+var file_contracts_support_v1_support_proto_msgTypes = make([]protoimpl.MessageInfo, 74)
 var file_contracts_support_v1_support_proto_goTypes = []any{
-	(*Ticket)(nil),                              // 0: contracts.support.v1.Ticket
-	(*TicketMessage)(nil),                       // 1: contracts.support.v1.TicketMessage
-	(*TicketEvent)(nil),                         // 2: contracts.support.v1.TicketEvent
-	(*Attachment)(nil),                          // 3: contracts.support.v1.Attachment
-	(*KBCategory)(nil),                          // 4: contracts.support.v1.KBCategory
-	(*KBArticle)(nil),                           // 5: contracts.support.v1.KBArticle
-	(*CreateTicketRequest)(nil),                 // 6: contracts.support.v1.CreateTicketRequest
-	(*CreateTicketResponse)(nil),                // 7: contracts.support.v1.CreateTicketResponse
-	(*GetTicketRequest)(nil),                    // 8: contracts.support.v1.GetTicketRequest
-	(*GetTicketResponse)(nil),                   // 9: contracts.support.v1.GetTicketResponse
-	(*ListTicketsRequest)(nil),                  // 10: contracts.support.v1.ListTicketsRequest
-	(*ListTicketsResponse)(nil),                 // 11: contracts.support.v1.ListTicketsResponse
-	(*UpdateTicketStatusRequest)(nil),           // 12: contracts.support.v1.UpdateTicketStatusRequest
-	(*UpdateTicketStatusResponse)(nil),          // 13: contracts.support.v1.UpdateTicketStatusResponse
-	(*UpdateTicketPriorityRequest)(nil),         // 14: contracts.support.v1.UpdateTicketPriorityRequest
-	(*UpdateTicketPriorityResponse)(nil),        // 15: contracts.support.v1.UpdateTicketPriorityResponse
-	(*CloseTicketRequest)(nil),                  // 16: contracts.support.v1.CloseTicketRequest
-	(*CloseTicketResponse)(nil),                 // 17: contracts.support.v1.CloseTicketResponse
-	(*GenerateConfirmationTokenRequest)(nil),    // 18: contracts.support.v1.GenerateConfirmationTokenRequest
-	(*GenerateConfirmationTokenResponse)(nil),   // 19: contracts.support.v1.GenerateConfirmationTokenResponse
-	(*StagedAttachment)(nil),                    // 20: contracts.support.v1.StagedAttachment
-	(*StageConfirmationAttachmentRequest)(nil),  // 21: contracts.support.v1.StageConfirmationAttachmentRequest
-	(*StageConfirmationAttachmentResponse)(nil), // 22: contracts.support.v1.StageConfirmationAttachmentResponse
-	(*ValidateConfirmationTokenRequest)(nil),    // 23: contracts.support.v1.ValidateConfirmationTokenRequest
-	(*ValidateConfirmationTokenResponse)(nil),   // 24: contracts.support.v1.ValidateConfirmationTokenResponse
-	(*AddMessageRequest)(nil),                   // 25: contracts.support.v1.AddMessageRequest
-	(*AddMessageResponse)(nil),                  // 26: contracts.support.v1.AddMessageResponse
-	(*ListMessagesRequest)(nil),                 // 27: contracts.support.v1.ListMessagesRequest
-	(*ListMessagesResponse)(nil),                // 28: contracts.support.v1.ListMessagesResponse
-	(*GetMessagesSinceRequest)(nil),             // 29: contracts.support.v1.GetMessagesSinceRequest
-	(*GetMessagesSinceResponse)(nil),            // 30: contracts.support.v1.GetMessagesSinceResponse
-	(*ListTicketEventsRequest)(nil),             // 31: contracts.support.v1.ListTicketEventsRequest
-	(*ListTicketEventsResponse)(nil),            // 32: contracts.support.v1.ListTicketEventsResponse
-	(*AddAttachmentMetaRequest)(nil),            // 33: contracts.support.v1.AddAttachmentMetaRequest
-	(*AddAttachmentMetaResponse)(nil),           // 34: contracts.support.v1.AddAttachmentMetaResponse
-	(*ListAttachmentsRequest)(nil),              // 35: contracts.support.v1.ListAttachmentsRequest
-	(*ListAttachmentsResponse)(nil),             // 36: contracts.support.v1.ListAttachmentsResponse
-	(*ListKBCategoriesRequest)(nil),             // 37: contracts.support.v1.ListKBCategoriesRequest
-	(*ListKBCategoriesResponse)(nil),            // 38: contracts.support.v1.ListKBCategoriesResponse
-	(*GetKBCategoryRequest)(nil),                // 39: contracts.support.v1.GetKBCategoryRequest
-	(*GetKBCategoryResponse)(nil),               // 40: contracts.support.v1.GetKBCategoryResponse
-	(*ListKBArticlesRequest)(nil),               // 41: contracts.support.v1.ListKBArticlesRequest
-	(*ListKBArticlesResponse)(nil),              // 42: contracts.support.v1.ListKBArticlesResponse
-	(*GetKBArticleRequest)(nil),                 // 43: contracts.support.v1.GetKBArticleRequest
-	(*GetKBArticleResponse)(nil),                // 44: contracts.support.v1.GetKBArticleResponse
-	(*SearchKBArticlesRequest)(nil),             // 45: contracts.support.v1.SearchKBArticlesRequest
-	(*SearchKBArticlesResponse)(nil),            // 46: contracts.support.v1.SearchKBArticlesResponse
-	(*ListAllTicketsRequest)(nil),               // 47: contracts.support.v1.ListAllTicketsRequest
-	(*ListAllTicketsResponse)(nil),              // 48: contracts.support.v1.ListAllTicketsResponse
-	(*GetTicketAdminRequest)(nil),               // 49: contracts.support.v1.GetTicketAdminRequest
-	(*GetTicketAdminResponse)(nil),              // 50: contracts.support.v1.GetTicketAdminResponse
-	(*AddInternalNoteRequest)(nil),              // 51: contracts.support.v1.AddInternalNoteRequest
-	(*AddInternalNoteResponse)(nil),             // 52: contracts.support.v1.AddInternalNoteResponse
-	(*SetFirstResponseRequest)(nil),             // 53: contracts.support.v1.SetFirstResponseRequest
-	(*SetFirstResponseResponse)(nil),            // 54: contracts.support.v1.SetFirstResponseResponse
-	(*ListBreachedTicketsRequest)(nil),          // 55: contracts.support.v1.ListBreachedTicketsRequest
-	(*ListBreachedTicketsResponse)(nil),         // 56: contracts.support.v1.ListBreachedTicketsResponse
-	(*UpdateTicketAdminRequest)(nil),            // 57: contracts.support.v1.UpdateTicketAdminRequest
-	(*UpdateTicketAdminResponse)(nil),           // 58: contracts.support.v1.UpdateTicketAdminResponse
-	(*SetDiscordThreadRequest)(nil),             // 59: contracts.support.v1.SetDiscordThreadRequest
-	(*SetDiscordThreadResponse)(nil),            // 60: contracts.support.v1.SetDiscordThreadResponse
-	(*GetTicketByDiscordChannelRequest)(nil),    // 61: contracts.support.v1.GetTicketByDiscordChannelRequest
-	(*GetTicketByDiscordChannelResponse)(nil),   // 62: contracts.support.v1.GetTicketByDiscordChannelResponse
-	(*CheckHealthRequest)(nil),                  // 63: contracts.support.v1.CheckHealthRequest
-	(*CheckHealthResponse)(nil),                 // 64: contracts.support.v1.CheckHealthResponse
+	(*Ticket)(nil),                                  // 0: contracts.support.v1.Ticket
+	(*TicketMessage)(nil),                           // 1: contracts.support.v1.TicketMessage
+	(*TicketEvent)(nil),                             // 2: contracts.support.v1.TicketEvent
+	(*Attachment)(nil),                              // 3: contracts.support.v1.Attachment
+	(*KBCategory)(nil),                              // 4: contracts.support.v1.KBCategory
+	(*KBArticle)(nil),                               // 5: contracts.support.v1.KBArticle
+	(*CreateTicketRequest)(nil),                     // 6: contracts.support.v1.CreateTicketRequest
+	(*CreateTicketResponse)(nil),                    // 7: contracts.support.v1.CreateTicketResponse
+	(*GetTicketRequest)(nil),                        // 8: contracts.support.v1.GetTicketRequest
+	(*GetTicketResponse)(nil),                       // 9: contracts.support.v1.GetTicketResponse
+	(*ListTicketsRequest)(nil),                      // 10: contracts.support.v1.ListTicketsRequest
+	(*ListTicketsResponse)(nil),                     // 11: contracts.support.v1.ListTicketsResponse
+	(*UpdateTicketStatusRequest)(nil),               // 12: contracts.support.v1.UpdateTicketStatusRequest
+	(*UpdateTicketStatusResponse)(nil),              // 13: contracts.support.v1.UpdateTicketStatusResponse
+	(*UpdateTicketPriorityRequest)(nil),             // 14: contracts.support.v1.UpdateTicketPriorityRequest
+	(*UpdateTicketPriorityResponse)(nil),            // 15: contracts.support.v1.UpdateTicketPriorityResponse
+	(*CloseTicketRequest)(nil),                      // 16: contracts.support.v1.CloseTicketRequest
+	(*CloseTicketResponse)(nil),                     // 17: contracts.support.v1.CloseTicketResponse
+	(*GenerateConfirmationTokenRequest)(nil),        // 18: contracts.support.v1.GenerateConfirmationTokenRequest
+	(*GenerateConfirmationTokenResponse)(nil),       // 19: contracts.support.v1.GenerateConfirmationTokenResponse
+	(*StagedAttachment)(nil),                        // 20: contracts.support.v1.StagedAttachment
+	(*StageConfirmationAttachmentRequest)(nil),      // 21: contracts.support.v1.StageConfirmationAttachmentRequest
+	(*StageConfirmationAttachmentResponse)(nil),     // 22: contracts.support.v1.StageConfirmationAttachmentResponse
+	(*AttachmentUpload)(nil),                        // 23: contracts.support.v1.AttachmentUpload
+	(*BeginConfirmationAttachmentRequest)(nil),      // 24: contracts.support.v1.BeginConfirmationAttachmentRequest
+	(*BeginConfirmationAttachmentResponse)(nil),     // 25: contracts.support.v1.BeginConfirmationAttachmentResponse
+	(*PutConfirmationAttachmentPartRequest)(nil),    // 26: contracts.support.v1.PutConfirmationAttachmentPartRequest
+	(*PutConfirmationAttachmentPartResponse)(nil),   // 27: contracts.support.v1.PutConfirmationAttachmentPartResponse
+	(*GetConfirmationAttachmentUploadRequest)(nil),  // 28: contracts.support.v1.GetConfirmationAttachmentUploadRequest
+	(*GetConfirmationAttachmentUploadResponse)(nil), // 29: contracts.support.v1.GetConfirmationAttachmentUploadResponse
+	(*CompleteConfirmationAttachmentRequest)(nil),   // 30: contracts.support.v1.CompleteConfirmationAttachmentRequest
+	(*CompleteConfirmationAttachmentResponse)(nil),  // 31: contracts.support.v1.CompleteConfirmationAttachmentResponse
+	(*ValidateConfirmationTokenRequest)(nil),        // 32: contracts.support.v1.ValidateConfirmationTokenRequest
+	(*ValidateConfirmationTokenResponse)(nil),       // 33: contracts.support.v1.ValidateConfirmationTokenResponse
+	(*AddMessageRequest)(nil),                       // 34: contracts.support.v1.AddMessageRequest
+	(*AddMessageResponse)(nil),                      // 35: contracts.support.v1.AddMessageResponse
+	(*ListMessagesRequest)(nil),                     // 36: contracts.support.v1.ListMessagesRequest
+	(*ListMessagesResponse)(nil),                    // 37: contracts.support.v1.ListMessagesResponse
+	(*GetMessagesSinceRequest)(nil),                 // 38: contracts.support.v1.GetMessagesSinceRequest
+	(*GetMessagesSinceResponse)(nil),                // 39: contracts.support.v1.GetMessagesSinceResponse
+	(*ListTicketEventsRequest)(nil),                 // 40: contracts.support.v1.ListTicketEventsRequest
+	(*ListTicketEventsResponse)(nil),                // 41: contracts.support.v1.ListTicketEventsResponse
+	(*AddAttachmentMetaRequest)(nil),                // 42: contracts.support.v1.AddAttachmentMetaRequest
+	(*AddAttachmentMetaResponse)(nil),               // 43: contracts.support.v1.AddAttachmentMetaResponse
+	(*ListAttachmentsRequest)(nil),                  // 44: contracts.support.v1.ListAttachmentsRequest
+	(*ListAttachmentsResponse)(nil),                 // 45: contracts.support.v1.ListAttachmentsResponse
+	(*ListKBCategoriesRequest)(nil),                 // 46: contracts.support.v1.ListKBCategoriesRequest
+	(*ListKBCategoriesResponse)(nil),                // 47: contracts.support.v1.ListKBCategoriesResponse
+	(*GetKBCategoryRequest)(nil),                    // 48: contracts.support.v1.GetKBCategoryRequest
+	(*GetKBCategoryResponse)(nil),                   // 49: contracts.support.v1.GetKBCategoryResponse
+	(*ListKBArticlesRequest)(nil),                   // 50: contracts.support.v1.ListKBArticlesRequest
+	(*ListKBArticlesResponse)(nil),                  // 51: contracts.support.v1.ListKBArticlesResponse
+	(*GetKBArticleRequest)(nil),                     // 52: contracts.support.v1.GetKBArticleRequest
+	(*GetKBArticleResponse)(nil),                    // 53: contracts.support.v1.GetKBArticleResponse
+	(*SearchKBArticlesRequest)(nil),                 // 54: contracts.support.v1.SearchKBArticlesRequest
+	(*SearchKBArticlesResponse)(nil),                // 55: contracts.support.v1.SearchKBArticlesResponse
+	(*ListAllTicketsRequest)(nil),                   // 56: contracts.support.v1.ListAllTicketsRequest
+	(*ListAllTicketsResponse)(nil),                  // 57: contracts.support.v1.ListAllTicketsResponse
+	(*GetTicketAdminRequest)(nil),                   // 58: contracts.support.v1.GetTicketAdminRequest
+	(*GetTicketAdminResponse)(nil),                  // 59: contracts.support.v1.GetTicketAdminResponse
+	(*AddInternalNoteRequest)(nil),                  // 60: contracts.support.v1.AddInternalNoteRequest
+	(*AddInternalNoteResponse)(nil),                 // 61: contracts.support.v1.AddInternalNoteResponse
+	(*SetFirstResponseRequest)(nil),                 // 62: contracts.support.v1.SetFirstResponseRequest
+	(*SetFirstResponseResponse)(nil),                // 63: contracts.support.v1.SetFirstResponseResponse
+	(*ListBreachedTicketsRequest)(nil),              // 64: contracts.support.v1.ListBreachedTicketsRequest
+	(*ListBreachedTicketsResponse)(nil),             // 65: contracts.support.v1.ListBreachedTicketsResponse
+	(*UpdateTicketAdminRequest)(nil),                // 66: contracts.support.v1.UpdateTicketAdminRequest
+	(*UpdateTicketAdminResponse)(nil),               // 67: contracts.support.v1.UpdateTicketAdminResponse
+	(*SetDiscordThreadRequest)(nil),                 // 68: contracts.support.v1.SetDiscordThreadRequest
+	(*SetDiscordThreadResponse)(nil),                // 69: contracts.support.v1.SetDiscordThreadResponse
+	(*GetTicketByDiscordChannelRequest)(nil),        // 70: contracts.support.v1.GetTicketByDiscordChannelRequest
+	(*GetTicketByDiscordChannelResponse)(nil),       // 71: contracts.support.v1.GetTicketByDiscordChannelResponse
+	(*CheckHealthRequest)(nil),                      // 72: contracts.support.v1.CheckHealthRequest
+	(*CheckHealthResponse)(nil),                     // 73: contracts.support.v1.CheckHealthResponse
 }
 var file_contracts_support_v1_support_proto_depIdxs = []int32{
 	0,  // 0: contracts.support.v1.CreateTicketResponse.ticket:type_name -> contracts.support.v1.Ticket
@@ -4614,89 +5199,100 @@ var file_contracts_support_v1_support_proto_depIdxs = []int32{
 	0,  // 2: contracts.support.v1.ListTicketsResponse.tickets:type_name -> contracts.support.v1.Ticket
 	20, // 3: contracts.support.v1.GenerateConfirmationTokenRequest.attachments:type_name -> contracts.support.v1.StagedAttachment
 	20, // 4: contracts.support.v1.StageConfirmationAttachmentResponse.attachment:type_name -> contracts.support.v1.StagedAttachment
-	0,  // 5: contracts.support.v1.ValidateConfirmationTokenResponse.ticket:type_name -> contracts.support.v1.Ticket
-	1,  // 6: contracts.support.v1.AddMessageResponse.message:type_name -> contracts.support.v1.TicketMessage
-	1,  // 7: contracts.support.v1.ListMessagesResponse.messages:type_name -> contracts.support.v1.TicketMessage
-	1,  // 8: contracts.support.v1.GetMessagesSinceResponse.messages:type_name -> contracts.support.v1.TicketMessage
-	2,  // 9: contracts.support.v1.ListTicketEventsResponse.events:type_name -> contracts.support.v1.TicketEvent
-	3,  // 10: contracts.support.v1.AddAttachmentMetaResponse.attachment:type_name -> contracts.support.v1.Attachment
-	3,  // 11: contracts.support.v1.ListAttachmentsResponse.attachments:type_name -> contracts.support.v1.Attachment
-	4,  // 12: contracts.support.v1.ListKBCategoriesResponse.categories:type_name -> contracts.support.v1.KBCategory
-	4,  // 13: contracts.support.v1.GetKBCategoryResponse.category:type_name -> contracts.support.v1.KBCategory
-	5,  // 14: contracts.support.v1.ListKBArticlesResponse.articles:type_name -> contracts.support.v1.KBArticle
-	5,  // 15: contracts.support.v1.GetKBArticleResponse.article:type_name -> contracts.support.v1.KBArticle
-	5,  // 16: contracts.support.v1.SearchKBArticlesResponse.articles:type_name -> contracts.support.v1.KBArticle
-	0,  // 17: contracts.support.v1.ListAllTicketsResponse.tickets:type_name -> contracts.support.v1.Ticket
-	0,  // 18: contracts.support.v1.GetTicketAdminResponse.ticket:type_name -> contracts.support.v1.Ticket
-	1,  // 19: contracts.support.v1.GetTicketAdminResponse.messages:type_name -> contracts.support.v1.TicketMessage
-	2,  // 20: contracts.support.v1.GetTicketAdminResponse.events:type_name -> contracts.support.v1.TicketEvent
-	1,  // 21: contracts.support.v1.AddInternalNoteResponse.message:type_name -> contracts.support.v1.TicketMessage
-	0,  // 22: contracts.support.v1.ListBreachedTicketsResponse.tickets:type_name -> contracts.support.v1.Ticket
-	0,  // 23: contracts.support.v1.UpdateTicketAdminResponse.ticket:type_name -> contracts.support.v1.Ticket
-	0,  // 24: contracts.support.v1.GetTicketByDiscordChannelResponse.ticket:type_name -> contracts.support.v1.Ticket
-	6,  // 25: contracts.support.v1.SupportService.CreateTicket:input_type -> contracts.support.v1.CreateTicketRequest
-	8,  // 26: contracts.support.v1.SupportService.GetTicket:input_type -> contracts.support.v1.GetTicketRequest
-	10, // 27: contracts.support.v1.SupportService.ListTickets:input_type -> contracts.support.v1.ListTicketsRequest
-	12, // 28: contracts.support.v1.SupportService.UpdateTicketStatus:input_type -> contracts.support.v1.UpdateTicketStatusRequest
-	14, // 29: contracts.support.v1.SupportService.UpdateTicketPriority:input_type -> contracts.support.v1.UpdateTicketPriorityRequest
-	16, // 30: contracts.support.v1.SupportService.CloseTicket:input_type -> contracts.support.v1.CloseTicketRequest
-	18, // 31: contracts.support.v1.SupportService.GenerateConfirmationToken:input_type -> contracts.support.v1.GenerateConfirmationTokenRequest
-	23, // 32: contracts.support.v1.SupportService.ValidateConfirmationToken:input_type -> contracts.support.v1.ValidateConfirmationTokenRequest
-	21, // 33: contracts.support.v1.SupportService.StageConfirmationAttachment:input_type -> contracts.support.v1.StageConfirmationAttachmentRequest
-	25, // 34: contracts.support.v1.SupportService.AddMessage:input_type -> contracts.support.v1.AddMessageRequest
-	27, // 35: contracts.support.v1.SupportService.ListMessages:input_type -> contracts.support.v1.ListMessagesRequest
-	29, // 36: contracts.support.v1.SupportService.GetMessagesSince:input_type -> contracts.support.v1.GetMessagesSinceRequest
-	31, // 37: contracts.support.v1.SupportService.ListTicketEvents:input_type -> contracts.support.v1.ListTicketEventsRequest
-	33, // 38: contracts.support.v1.SupportService.AddAttachmentMeta:input_type -> contracts.support.v1.AddAttachmentMetaRequest
-	35, // 39: contracts.support.v1.SupportService.ListAttachments:input_type -> contracts.support.v1.ListAttachmentsRequest
-	37, // 40: contracts.support.v1.SupportService.ListKBCategories:input_type -> contracts.support.v1.ListKBCategoriesRequest
-	39, // 41: contracts.support.v1.SupportService.GetKBCategory:input_type -> contracts.support.v1.GetKBCategoryRequest
-	41, // 42: contracts.support.v1.SupportService.ListKBArticles:input_type -> contracts.support.v1.ListKBArticlesRequest
-	43, // 43: contracts.support.v1.SupportService.GetKBArticle:input_type -> contracts.support.v1.GetKBArticleRequest
-	45, // 44: contracts.support.v1.SupportService.SearchKBArticles:input_type -> contracts.support.v1.SearchKBArticlesRequest
-	47, // 45: contracts.support.v1.SupportService.ListAllTickets:input_type -> contracts.support.v1.ListAllTicketsRequest
-	49, // 46: contracts.support.v1.SupportService.GetTicketAdmin:input_type -> contracts.support.v1.GetTicketAdminRequest
-	51, // 47: contracts.support.v1.SupportService.AddInternalNote:input_type -> contracts.support.v1.AddInternalNoteRequest
-	53, // 48: contracts.support.v1.SupportService.SetFirstResponse:input_type -> contracts.support.v1.SetFirstResponseRequest
-	55, // 49: contracts.support.v1.SupportService.ListBreachedTickets:input_type -> contracts.support.v1.ListBreachedTicketsRequest
-	57, // 50: contracts.support.v1.SupportService.UpdateTicketAdmin:input_type -> contracts.support.v1.UpdateTicketAdminRequest
-	59, // 51: contracts.support.v1.SupportService.SetDiscordThread:input_type -> contracts.support.v1.SetDiscordThreadRequest
-	61, // 52: contracts.support.v1.SupportService.GetTicketByDiscordChannel:input_type -> contracts.support.v1.GetTicketByDiscordChannelRequest
-	63, // 53: contracts.support.v1.SupportService.CheckHealth:input_type -> contracts.support.v1.CheckHealthRequest
-	7,  // 54: contracts.support.v1.SupportService.CreateTicket:output_type -> contracts.support.v1.CreateTicketResponse
-	9,  // 55: contracts.support.v1.SupportService.GetTicket:output_type -> contracts.support.v1.GetTicketResponse
-	11, // 56: contracts.support.v1.SupportService.ListTickets:output_type -> contracts.support.v1.ListTicketsResponse
-	13, // 57: contracts.support.v1.SupportService.UpdateTicketStatus:output_type -> contracts.support.v1.UpdateTicketStatusResponse
-	15, // 58: contracts.support.v1.SupportService.UpdateTicketPriority:output_type -> contracts.support.v1.UpdateTicketPriorityResponse
-	17, // 59: contracts.support.v1.SupportService.CloseTicket:output_type -> contracts.support.v1.CloseTicketResponse
-	19, // 60: contracts.support.v1.SupportService.GenerateConfirmationToken:output_type -> contracts.support.v1.GenerateConfirmationTokenResponse
-	24, // 61: contracts.support.v1.SupportService.ValidateConfirmationToken:output_type -> contracts.support.v1.ValidateConfirmationTokenResponse
-	22, // 62: contracts.support.v1.SupportService.StageConfirmationAttachment:output_type -> contracts.support.v1.StageConfirmationAttachmentResponse
-	26, // 63: contracts.support.v1.SupportService.AddMessage:output_type -> contracts.support.v1.AddMessageResponse
-	28, // 64: contracts.support.v1.SupportService.ListMessages:output_type -> contracts.support.v1.ListMessagesResponse
-	30, // 65: contracts.support.v1.SupportService.GetMessagesSince:output_type -> contracts.support.v1.GetMessagesSinceResponse
-	32, // 66: contracts.support.v1.SupportService.ListTicketEvents:output_type -> contracts.support.v1.ListTicketEventsResponse
-	34, // 67: contracts.support.v1.SupportService.AddAttachmentMeta:output_type -> contracts.support.v1.AddAttachmentMetaResponse
-	36, // 68: contracts.support.v1.SupportService.ListAttachments:output_type -> contracts.support.v1.ListAttachmentsResponse
-	38, // 69: contracts.support.v1.SupportService.ListKBCategories:output_type -> contracts.support.v1.ListKBCategoriesResponse
-	40, // 70: contracts.support.v1.SupportService.GetKBCategory:output_type -> contracts.support.v1.GetKBCategoryResponse
-	42, // 71: contracts.support.v1.SupportService.ListKBArticles:output_type -> contracts.support.v1.ListKBArticlesResponse
-	44, // 72: contracts.support.v1.SupportService.GetKBArticle:output_type -> contracts.support.v1.GetKBArticleResponse
-	46, // 73: contracts.support.v1.SupportService.SearchKBArticles:output_type -> contracts.support.v1.SearchKBArticlesResponse
-	48, // 74: contracts.support.v1.SupportService.ListAllTickets:output_type -> contracts.support.v1.ListAllTicketsResponse
-	50, // 75: contracts.support.v1.SupportService.GetTicketAdmin:output_type -> contracts.support.v1.GetTicketAdminResponse
-	52, // 76: contracts.support.v1.SupportService.AddInternalNote:output_type -> contracts.support.v1.AddInternalNoteResponse
-	54, // 77: contracts.support.v1.SupportService.SetFirstResponse:output_type -> contracts.support.v1.SetFirstResponseResponse
-	56, // 78: contracts.support.v1.SupportService.ListBreachedTickets:output_type -> contracts.support.v1.ListBreachedTicketsResponse
-	58, // 79: contracts.support.v1.SupportService.UpdateTicketAdmin:output_type -> contracts.support.v1.UpdateTicketAdminResponse
-	60, // 80: contracts.support.v1.SupportService.SetDiscordThread:output_type -> contracts.support.v1.SetDiscordThreadResponse
-	62, // 81: contracts.support.v1.SupportService.GetTicketByDiscordChannel:output_type -> contracts.support.v1.GetTicketByDiscordChannelResponse
-	64, // 82: contracts.support.v1.SupportService.CheckHealth:output_type -> contracts.support.v1.CheckHealthResponse
-	54, // [54:83] is the sub-list for method output_type
-	25, // [25:54] is the sub-list for method input_type
-	25, // [25:25] is the sub-list for extension type_name
-	25, // [25:25] is the sub-list for extension extendee
-	0,  // [0:25] is the sub-list for field type_name
+	23, // 5: contracts.support.v1.BeginConfirmationAttachmentResponse.upload:type_name -> contracts.support.v1.AttachmentUpload
+	23, // 6: contracts.support.v1.GetConfirmationAttachmentUploadResponse.upload:type_name -> contracts.support.v1.AttachmentUpload
+	20, // 7: contracts.support.v1.CompleteConfirmationAttachmentResponse.attachment:type_name -> contracts.support.v1.StagedAttachment
+	0,  // 8: contracts.support.v1.ValidateConfirmationTokenResponse.ticket:type_name -> contracts.support.v1.Ticket
+	1,  // 9: contracts.support.v1.AddMessageResponse.message:type_name -> contracts.support.v1.TicketMessage
+	1,  // 10: contracts.support.v1.ListMessagesResponse.messages:type_name -> contracts.support.v1.TicketMessage
+	1,  // 11: contracts.support.v1.GetMessagesSinceResponse.messages:type_name -> contracts.support.v1.TicketMessage
+	2,  // 12: contracts.support.v1.ListTicketEventsResponse.events:type_name -> contracts.support.v1.TicketEvent
+	3,  // 13: contracts.support.v1.AddAttachmentMetaResponse.attachment:type_name -> contracts.support.v1.Attachment
+	3,  // 14: contracts.support.v1.ListAttachmentsResponse.attachments:type_name -> contracts.support.v1.Attachment
+	4,  // 15: contracts.support.v1.ListKBCategoriesResponse.categories:type_name -> contracts.support.v1.KBCategory
+	4,  // 16: contracts.support.v1.GetKBCategoryResponse.category:type_name -> contracts.support.v1.KBCategory
+	5,  // 17: contracts.support.v1.ListKBArticlesResponse.articles:type_name -> contracts.support.v1.KBArticle
+	5,  // 18: contracts.support.v1.GetKBArticleResponse.article:type_name -> contracts.support.v1.KBArticle
+	5,  // 19: contracts.support.v1.SearchKBArticlesResponse.articles:type_name -> contracts.support.v1.KBArticle
+	0,  // 20: contracts.support.v1.ListAllTicketsResponse.tickets:type_name -> contracts.support.v1.Ticket
+	0,  // 21: contracts.support.v1.GetTicketAdminResponse.ticket:type_name -> contracts.support.v1.Ticket
+	1,  // 22: contracts.support.v1.GetTicketAdminResponse.messages:type_name -> contracts.support.v1.TicketMessage
+	2,  // 23: contracts.support.v1.GetTicketAdminResponse.events:type_name -> contracts.support.v1.TicketEvent
+	1,  // 24: contracts.support.v1.AddInternalNoteResponse.message:type_name -> contracts.support.v1.TicketMessage
+	0,  // 25: contracts.support.v1.ListBreachedTicketsResponse.tickets:type_name -> contracts.support.v1.Ticket
+	0,  // 26: contracts.support.v1.UpdateTicketAdminResponse.ticket:type_name -> contracts.support.v1.Ticket
+	0,  // 27: contracts.support.v1.GetTicketByDiscordChannelResponse.ticket:type_name -> contracts.support.v1.Ticket
+	6,  // 28: contracts.support.v1.SupportService.CreateTicket:input_type -> contracts.support.v1.CreateTicketRequest
+	8,  // 29: contracts.support.v1.SupportService.GetTicket:input_type -> contracts.support.v1.GetTicketRequest
+	10, // 30: contracts.support.v1.SupportService.ListTickets:input_type -> contracts.support.v1.ListTicketsRequest
+	12, // 31: contracts.support.v1.SupportService.UpdateTicketStatus:input_type -> contracts.support.v1.UpdateTicketStatusRequest
+	14, // 32: contracts.support.v1.SupportService.UpdateTicketPriority:input_type -> contracts.support.v1.UpdateTicketPriorityRequest
+	16, // 33: contracts.support.v1.SupportService.CloseTicket:input_type -> contracts.support.v1.CloseTicketRequest
+	18, // 34: contracts.support.v1.SupportService.GenerateConfirmationToken:input_type -> contracts.support.v1.GenerateConfirmationTokenRequest
+	32, // 35: contracts.support.v1.SupportService.ValidateConfirmationToken:input_type -> contracts.support.v1.ValidateConfirmationTokenRequest
+	21, // 36: contracts.support.v1.SupportService.StageConfirmationAttachment:input_type -> contracts.support.v1.StageConfirmationAttachmentRequest
+	24, // 37: contracts.support.v1.SupportService.BeginConfirmationAttachment:input_type -> contracts.support.v1.BeginConfirmationAttachmentRequest
+	26, // 38: contracts.support.v1.SupportService.PutConfirmationAttachmentPart:input_type -> contracts.support.v1.PutConfirmationAttachmentPartRequest
+	28, // 39: contracts.support.v1.SupportService.GetConfirmationAttachmentUpload:input_type -> contracts.support.v1.GetConfirmationAttachmentUploadRequest
+	30, // 40: contracts.support.v1.SupportService.CompleteConfirmationAttachment:input_type -> contracts.support.v1.CompleteConfirmationAttachmentRequest
+	34, // 41: contracts.support.v1.SupportService.AddMessage:input_type -> contracts.support.v1.AddMessageRequest
+	36, // 42: contracts.support.v1.SupportService.ListMessages:input_type -> contracts.support.v1.ListMessagesRequest
+	38, // 43: contracts.support.v1.SupportService.GetMessagesSince:input_type -> contracts.support.v1.GetMessagesSinceRequest
+	40, // 44: contracts.support.v1.SupportService.ListTicketEvents:input_type -> contracts.support.v1.ListTicketEventsRequest
+	42, // 45: contracts.support.v1.SupportService.AddAttachmentMeta:input_type -> contracts.support.v1.AddAttachmentMetaRequest
+	44, // 46: contracts.support.v1.SupportService.ListAttachments:input_type -> contracts.support.v1.ListAttachmentsRequest
+	46, // 47: contracts.support.v1.SupportService.ListKBCategories:input_type -> contracts.support.v1.ListKBCategoriesRequest
+	48, // 48: contracts.support.v1.SupportService.GetKBCategory:input_type -> contracts.support.v1.GetKBCategoryRequest
+	50, // 49: contracts.support.v1.SupportService.ListKBArticles:input_type -> contracts.support.v1.ListKBArticlesRequest
+	52, // 50: contracts.support.v1.SupportService.GetKBArticle:input_type -> contracts.support.v1.GetKBArticleRequest
+	54, // 51: contracts.support.v1.SupportService.SearchKBArticles:input_type -> contracts.support.v1.SearchKBArticlesRequest
+	56, // 52: contracts.support.v1.SupportService.ListAllTickets:input_type -> contracts.support.v1.ListAllTicketsRequest
+	58, // 53: contracts.support.v1.SupportService.GetTicketAdmin:input_type -> contracts.support.v1.GetTicketAdminRequest
+	60, // 54: contracts.support.v1.SupportService.AddInternalNote:input_type -> contracts.support.v1.AddInternalNoteRequest
+	62, // 55: contracts.support.v1.SupportService.SetFirstResponse:input_type -> contracts.support.v1.SetFirstResponseRequest
+	64, // 56: contracts.support.v1.SupportService.ListBreachedTickets:input_type -> contracts.support.v1.ListBreachedTicketsRequest
+	66, // 57: contracts.support.v1.SupportService.UpdateTicketAdmin:input_type -> contracts.support.v1.UpdateTicketAdminRequest
+	68, // 58: contracts.support.v1.SupportService.SetDiscordThread:input_type -> contracts.support.v1.SetDiscordThreadRequest
+	70, // 59: contracts.support.v1.SupportService.GetTicketByDiscordChannel:input_type -> contracts.support.v1.GetTicketByDiscordChannelRequest
+	72, // 60: contracts.support.v1.SupportService.CheckHealth:input_type -> contracts.support.v1.CheckHealthRequest
+	7,  // 61: contracts.support.v1.SupportService.CreateTicket:output_type -> contracts.support.v1.CreateTicketResponse
+	9,  // 62: contracts.support.v1.SupportService.GetTicket:output_type -> contracts.support.v1.GetTicketResponse
+	11, // 63: contracts.support.v1.SupportService.ListTickets:output_type -> contracts.support.v1.ListTicketsResponse
+	13, // 64: contracts.support.v1.SupportService.UpdateTicketStatus:output_type -> contracts.support.v1.UpdateTicketStatusResponse
+	15, // 65: contracts.support.v1.SupportService.UpdateTicketPriority:output_type -> contracts.support.v1.UpdateTicketPriorityResponse
+	17, // 66: contracts.support.v1.SupportService.CloseTicket:output_type -> contracts.support.v1.CloseTicketResponse
+	19, // 67: contracts.support.v1.SupportService.GenerateConfirmationToken:output_type -> contracts.support.v1.GenerateConfirmationTokenResponse
+	33, // 68: contracts.support.v1.SupportService.ValidateConfirmationToken:output_type -> contracts.support.v1.ValidateConfirmationTokenResponse
+	22, // 69: contracts.support.v1.SupportService.StageConfirmationAttachment:output_type -> contracts.support.v1.StageConfirmationAttachmentResponse
+	25, // 70: contracts.support.v1.SupportService.BeginConfirmationAttachment:output_type -> contracts.support.v1.BeginConfirmationAttachmentResponse
+	27, // 71: contracts.support.v1.SupportService.PutConfirmationAttachmentPart:output_type -> contracts.support.v1.PutConfirmationAttachmentPartResponse
+	29, // 72: contracts.support.v1.SupportService.GetConfirmationAttachmentUpload:output_type -> contracts.support.v1.GetConfirmationAttachmentUploadResponse
+	31, // 73: contracts.support.v1.SupportService.CompleteConfirmationAttachment:output_type -> contracts.support.v1.CompleteConfirmationAttachmentResponse
+	35, // 74: contracts.support.v1.SupportService.AddMessage:output_type -> contracts.support.v1.AddMessageResponse
+	37, // 75: contracts.support.v1.SupportService.ListMessages:output_type -> contracts.support.v1.ListMessagesResponse
+	39, // 76: contracts.support.v1.SupportService.GetMessagesSince:output_type -> contracts.support.v1.GetMessagesSinceResponse
+	41, // 77: contracts.support.v1.SupportService.ListTicketEvents:output_type -> contracts.support.v1.ListTicketEventsResponse
+	43, // 78: contracts.support.v1.SupportService.AddAttachmentMeta:output_type -> contracts.support.v1.AddAttachmentMetaResponse
+	45, // 79: contracts.support.v1.SupportService.ListAttachments:output_type -> contracts.support.v1.ListAttachmentsResponse
+	47, // 80: contracts.support.v1.SupportService.ListKBCategories:output_type -> contracts.support.v1.ListKBCategoriesResponse
+	49, // 81: contracts.support.v1.SupportService.GetKBCategory:output_type -> contracts.support.v1.GetKBCategoryResponse
+	51, // 82: contracts.support.v1.SupportService.ListKBArticles:output_type -> contracts.support.v1.ListKBArticlesResponse
+	53, // 83: contracts.support.v1.SupportService.GetKBArticle:output_type -> contracts.support.v1.GetKBArticleResponse
+	55, // 84: contracts.support.v1.SupportService.SearchKBArticles:output_type -> contracts.support.v1.SearchKBArticlesResponse
+	57, // 85: contracts.support.v1.SupportService.ListAllTickets:output_type -> contracts.support.v1.ListAllTicketsResponse
+	59, // 86: contracts.support.v1.SupportService.GetTicketAdmin:output_type -> contracts.support.v1.GetTicketAdminResponse
+	61, // 87: contracts.support.v1.SupportService.AddInternalNote:output_type -> contracts.support.v1.AddInternalNoteResponse
+	63, // 88: contracts.support.v1.SupportService.SetFirstResponse:output_type -> contracts.support.v1.SetFirstResponseResponse
+	65, // 89: contracts.support.v1.SupportService.ListBreachedTickets:output_type -> contracts.support.v1.ListBreachedTicketsResponse
+	67, // 90: contracts.support.v1.SupportService.UpdateTicketAdmin:output_type -> contracts.support.v1.UpdateTicketAdminResponse
+	69, // 91: contracts.support.v1.SupportService.SetDiscordThread:output_type -> contracts.support.v1.SetDiscordThreadResponse
+	71, // 92: contracts.support.v1.SupportService.GetTicketByDiscordChannel:output_type -> contracts.support.v1.GetTicketByDiscordChannelResponse
+	73, // 93: contracts.support.v1.SupportService.CheckHealth:output_type -> contracts.support.v1.CheckHealthResponse
+	61, // [61:94] is the sub-list for method output_type
+	28, // [28:61] is the sub-list for method input_type
+	28, // [28:28] is the sub-list for extension type_name
+	28, // [28:28] is the sub-list for extension extendee
+	0,  // [0:28] is the sub-list for field type_name
 }
 
 func init() { file_contracts_support_v1_support_proto_init() }
@@ -4710,7 +5306,7 @@ func file_contracts_support_v1_support_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_contracts_support_v1_support_proto_rawDesc), len(file_contracts_support_v1_support_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   65,
+			NumMessages:   74,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
