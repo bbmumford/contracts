@@ -19,10 +19,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BindingService_Bind_FullMethodName         = "/contracts.binding.v1.BindingService/Bind"
-	BindingService_Unbind_FullMethodName       = "/contracts.binding.v1.BindingService/Unbind"
-	BindingService_ListBindings_FullMethodName = "/contracts.binding.v1.BindingService/ListBindings"
-	BindingService_Resolve_FullMethodName      = "/contracts.binding.v1.BindingService/Resolve"
+	BindingService_Bind_FullMethodName         = "/orbtr.binding.v1.BindingService/Bind"
+	BindingService_Unbind_FullMethodName       = "/orbtr.binding.v1.BindingService/Unbind"
+	BindingService_ListBindings_FullMethodName = "/orbtr.binding.v1.BindingService/ListBindings"
+	BindingService_Resolve_FullMethodName      = "/orbtr.binding.v1.BindingService/Resolve"
 )
 
 // BindingServiceClient is the client API for BindingService service.
@@ -274,7 +274,7 @@ func _BindingService_Resolve_Handler(srv interface{}, ctx context.Context, dec f
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var BindingService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "contracts.binding.v1.BindingService",
+	ServiceName: "orbtr.binding.v1.BindingService",
 	HandlerType: (*BindingServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

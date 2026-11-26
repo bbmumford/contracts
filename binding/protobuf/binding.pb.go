@@ -996,7 +996,7 @@ var File_contracts_binding_v1_binding_proto protoreflect.FileDescriptor
 
 const file_contracts_binding_v1_binding_proto_rawDesc = "" +
 	"\n" +
-	"\"contracts/binding/v1/binding.proto\x12\x14contracts.binding.v1\"\xab\x05\n" +
+	"\"contracts/binding/v1/binding.proto\x12\x10orbtr.binding.v1\"\xab\x05\n" +
 	"\aBinding\x12\x1c\n" +
 	"\tbindingId\x18\x01 \x01(\tR\tbindingId\x12\"\n" +
 	"\fresourceKind\x18\x02 \x01(\tR\fresourceKind\x12\x1e\n" +
@@ -1041,13 +1041,13 @@ const file_contracts_binding_v1_binding_proto_rawDesc = "" +
 	"paramsJson\x18\n" +
 	" \x01(\tR\n" +
 	"paramsJson\x12 \n" +
-	"\vdecisionRef\x18\v \x01(\tR\vdecisionRef\"G\n" +
-	"\fBindResponse\x127\n" +
-	"\abinding\x18\x01 \x01(\v2\x1d.contracts.binding.v1.BindingR\abinding\"-\n" +
+	"\vdecisionRef\x18\v \x01(\tR\vdecisionRef\"C\n" +
+	"\fBindResponse\x123\n" +
+	"\abinding\x18\x01 \x01(\v2\x19.orbtr.binding.v1.BindingR\abinding\"-\n" +
 	"\rUnbindRequest\x12\x1c\n" +
-	"\tbindingId\x18\x01 \x01(\tR\tbindingId\"I\n" +
-	"\x0eUnbindResponse\x127\n" +
-	"\abinding\x18\x01 \x01(\v2\x1d.contracts.binding.v1.BindingR\abinding\"\xad\x01\n" +
+	"\tbindingId\x18\x01 \x01(\tR\tbindingId\"E\n" +
+	"\x0eUnbindResponse\x123\n" +
+	"\abinding\x18\x01 \x01(\v2\x19.orbtr.binding.v1.BindingR\abinding\"\xad\x01\n" +
 	"\x13ListBindingsRequest\x12\x1c\n" +
 	"\tscopeKind\x18\x01 \x01(\tR\tscopeKind\x12\x18\n" +
 	"\ascopeId\x18\x02 \x01(\tR\ascopeId\x12\"\n" +
@@ -1055,9 +1055,9 @@ const file_contracts_binding_v1_binding_proto_rawDesc = "" +
 	"\n" +
 	"resourceId\x18\x04 \x01(\tR\n" +
 	"resourceId\x12\x1a\n" +
-	"\brelation\x18\x05 \x01(\tR\brelation\"Q\n" +
-	"\x14ListBindingsResponse\x129\n" +
-	"\bbindings\x18\x01 \x03(\v2\x1d.contracts.binding.v1.BindingR\bbindings\"\x8a\x01\n" +
+	"\brelation\x18\x05 \x01(\tR\brelation\"M\n" +
+	"\x14ListBindingsResponse\x125\n" +
+	"\bbindings\x18\x01 \x03(\v2\x19.orbtr.binding.v1.BindingR\bbindings\"\x8a\x01\n" +
 	"\x0eResolveRequest\x12\x18\n" +
 	"\aspaceId\x18\x01 \x01(\tR\aspaceId\x12\x1a\n" +
 	"\brelation\x18\x02 \x01(\tR\brelation\x12\x14\n" +
@@ -1069,7 +1069,7 @@ const file_contracts_binding_v1_binding_proto_rawDesc = "" +
 	"\tbindingId\x18\x01 \x01(\tR\tbindingId\x12\x1c\n" +
 	"\tscopeKind\x18\x02 \x01(\tR\tscopeKind\x12\x18\n" +
 	"\ascopeId\x18\x03 \x01(\tR\ascopeId\x12\x16\n" +
-	"\x06effect\x18\x04 \x01(\tR\x06effect\"\xb7\x03\n" +
+	"\x06effect\x18\x04 \x01(\tR\x06effect\"\xab\x03\n" +
 	"\rResolvedEntry\x12\"\n" +
 	"\fresourceKind\x18\x01 \x01(\tR\fresourceKind\x12\x1e\n" +
 	"\n" +
@@ -1080,25 +1080,25 @@ const file_contracts_binding_v1_binding_proto_rawDesc = "" +
 	"\x0eresourceDigest\x18\x05 \x01(\fR\x0eresourceDigest\x12\x1e\n" +
 	"\n" +
 	"paramsJson\x18\x06 \x01(\tR\n" +
-	"paramsJson\x122\n" +
-	"\x03via\x18\a \x01(\v2 .contracts.binding.v1.BindingRefR\x03via\x12@\n" +
+	"paramsJson\x12.\n" +
+	"\x03via\x18\a \x01(\v2\x1c.orbtr.binding.v1.BindingRefR\x03via\x12<\n" +
 	"\n" +
-	"candidates\x18\b \x03(\v2 .contracts.binding.v1.BindingRefR\n" +
-	"candidates\x12<\n" +
-	"\bshadowed\x18\t \x03(\v2 .contracts.binding.v1.BindingRefR\bshadowed\x12\x1a\n" +
+	"candidates\x18\b \x03(\v2\x1c.orbtr.binding.v1.BindingRefR\n" +
+	"candidates\x128\n" +
+	"\bshadowed\x18\t \x03(\v2\x1c.orbtr.binding.v1.BindingRefR\bshadowed\x12\x1a\n" +
 	"\bfiltered\x18\n" +
 	" \x01(\tR\bfiltered\x12\x1c\n" +
-	"\tauthority\x18\v \x01(\tR\tauthority\"\xe5\x01\n" +
-	"\x0fResolveResponse\x12=\n" +
-	"\aentries\x18\x01 \x03(\v2#.contracts.binding.v1.ResolvedEntryR\aentries\x12;\n" +
-	"\x06hidden\x18\x02 \x03(\v2#.contracts.binding.v1.ResolvedEntryR\x06hidden\x12>\n" +
-	"\tambiguous\x18\x03 \x03(\v2 .contracts.binding.v1.BindingRefR\tambiguous\x12\x16\n" +
-	"\x06digest\x18\x04 \x01(\fR\x06digest2\xf3\x02\n" +
-	"\x0eBindingService\x12M\n" +
-	"\x04Bind\x12!.contracts.binding.v1.BindRequest\x1a\".contracts.binding.v1.BindResponse\x12S\n" +
-	"\x06Unbind\x12#.contracts.binding.v1.UnbindRequest\x1a$.contracts.binding.v1.UnbindResponse\x12e\n" +
-	"\fListBindings\x12).contracts.binding.v1.ListBindingsRequest\x1a*.contracts.binding.v1.ListBindingsResponse\x12V\n" +
-	"\aResolve\x12$.contracts.binding.v1.ResolveRequest\x1a%.contracts.binding.v1.ResolveResponseB:Z8github.com/bbmumford/contracts/binding/protobuf;protobufb\x06proto3"
+	"\tauthority\x18\v \x01(\tR\tauthority\"\xd9\x01\n" +
+	"\x0fResolveResponse\x129\n" +
+	"\aentries\x18\x01 \x03(\v2\x1f.orbtr.binding.v1.ResolvedEntryR\aentries\x127\n" +
+	"\x06hidden\x18\x02 \x03(\v2\x1f.orbtr.binding.v1.ResolvedEntryR\x06hidden\x12:\n" +
+	"\tambiguous\x18\x03 \x03(\v2\x1c.orbtr.binding.v1.BindingRefR\tambiguous\x12\x16\n" +
+	"\x06digest\x18\x04 \x01(\fR\x06digest2\xd3\x02\n" +
+	"\x0eBindingService\x12E\n" +
+	"\x04Bind\x12\x1d.orbtr.binding.v1.BindRequest\x1a\x1e.orbtr.binding.v1.BindResponse\x12K\n" +
+	"\x06Unbind\x12\x1f.orbtr.binding.v1.UnbindRequest\x1a .orbtr.binding.v1.UnbindResponse\x12]\n" +
+	"\fListBindings\x12%.orbtr.binding.v1.ListBindingsRequest\x1a&.orbtr.binding.v1.ListBindingsResponse\x12N\n" +
+	"\aResolve\x12 .orbtr.binding.v1.ResolveRequest\x1a!.orbtr.binding.v1.ResolveResponseB:Z8github.com/bbmumford/contracts/binding/protobuf;protobufb\x06proto3"
 
 var (
 	file_contracts_binding_v1_binding_proto_rawDescOnce sync.Once
@@ -1114,36 +1114,36 @@ func file_contracts_binding_v1_binding_proto_rawDescGZIP() []byte {
 
 var file_contracts_binding_v1_binding_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_contracts_binding_v1_binding_proto_goTypes = []any{
-	(*Binding)(nil),              // 0: contracts.binding.v1.Binding
-	(*BindRequest)(nil),          // 1: contracts.binding.v1.BindRequest
-	(*BindResponse)(nil),         // 2: contracts.binding.v1.BindResponse
-	(*UnbindRequest)(nil),        // 3: contracts.binding.v1.UnbindRequest
-	(*UnbindResponse)(nil),       // 4: contracts.binding.v1.UnbindResponse
-	(*ListBindingsRequest)(nil),  // 5: contracts.binding.v1.ListBindingsRequest
-	(*ListBindingsResponse)(nil), // 6: contracts.binding.v1.ListBindingsResponse
-	(*ResolveRequest)(nil),       // 7: contracts.binding.v1.ResolveRequest
-	(*BindingRef)(nil),           // 8: contracts.binding.v1.BindingRef
-	(*ResolvedEntry)(nil),        // 9: contracts.binding.v1.ResolvedEntry
-	(*ResolveResponse)(nil),      // 10: contracts.binding.v1.ResolveResponse
+	(*Binding)(nil),              // 0: orbtr.binding.v1.Binding
+	(*BindRequest)(nil),          // 1: orbtr.binding.v1.BindRequest
+	(*BindResponse)(nil),         // 2: orbtr.binding.v1.BindResponse
+	(*UnbindRequest)(nil),        // 3: orbtr.binding.v1.UnbindRequest
+	(*UnbindResponse)(nil),       // 4: orbtr.binding.v1.UnbindResponse
+	(*ListBindingsRequest)(nil),  // 5: orbtr.binding.v1.ListBindingsRequest
+	(*ListBindingsResponse)(nil), // 6: orbtr.binding.v1.ListBindingsResponse
+	(*ResolveRequest)(nil),       // 7: orbtr.binding.v1.ResolveRequest
+	(*BindingRef)(nil),           // 8: orbtr.binding.v1.BindingRef
+	(*ResolvedEntry)(nil),        // 9: orbtr.binding.v1.ResolvedEntry
+	(*ResolveResponse)(nil),      // 10: orbtr.binding.v1.ResolveResponse
 }
 var file_contracts_binding_v1_binding_proto_depIdxs = []int32{
-	0,  // 0: contracts.binding.v1.BindResponse.binding:type_name -> contracts.binding.v1.Binding
-	0,  // 1: contracts.binding.v1.UnbindResponse.binding:type_name -> contracts.binding.v1.Binding
-	0,  // 2: contracts.binding.v1.ListBindingsResponse.bindings:type_name -> contracts.binding.v1.Binding
-	8,  // 3: contracts.binding.v1.ResolvedEntry.via:type_name -> contracts.binding.v1.BindingRef
-	8,  // 4: contracts.binding.v1.ResolvedEntry.candidates:type_name -> contracts.binding.v1.BindingRef
-	8,  // 5: contracts.binding.v1.ResolvedEntry.shadowed:type_name -> contracts.binding.v1.BindingRef
-	9,  // 6: contracts.binding.v1.ResolveResponse.entries:type_name -> contracts.binding.v1.ResolvedEntry
-	9,  // 7: contracts.binding.v1.ResolveResponse.hidden:type_name -> contracts.binding.v1.ResolvedEntry
-	8,  // 8: contracts.binding.v1.ResolveResponse.ambiguous:type_name -> contracts.binding.v1.BindingRef
-	1,  // 9: contracts.binding.v1.BindingService.Bind:input_type -> contracts.binding.v1.BindRequest
-	3,  // 10: contracts.binding.v1.BindingService.Unbind:input_type -> contracts.binding.v1.UnbindRequest
-	5,  // 11: contracts.binding.v1.BindingService.ListBindings:input_type -> contracts.binding.v1.ListBindingsRequest
-	7,  // 12: contracts.binding.v1.BindingService.Resolve:input_type -> contracts.binding.v1.ResolveRequest
-	2,  // 13: contracts.binding.v1.BindingService.Bind:output_type -> contracts.binding.v1.BindResponse
-	4,  // 14: contracts.binding.v1.BindingService.Unbind:output_type -> contracts.binding.v1.UnbindResponse
-	6,  // 15: contracts.binding.v1.BindingService.ListBindings:output_type -> contracts.binding.v1.ListBindingsResponse
-	10, // 16: contracts.binding.v1.BindingService.Resolve:output_type -> contracts.binding.v1.ResolveResponse
+	0,  // 0: orbtr.binding.v1.BindResponse.binding:type_name -> orbtr.binding.v1.Binding
+	0,  // 1: orbtr.binding.v1.UnbindResponse.binding:type_name -> orbtr.binding.v1.Binding
+	0,  // 2: orbtr.binding.v1.ListBindingsResponse.bindings:type_name -> orbtr.binding.v1.Binding
+	8,  // 3: orbtr.binding.v1.ResolvedEntry.via:type_name -> orbtr.binding.v1.BindingRef
+	8,  // 4: orbtr.binding.v1.ResolvedEntry.candidates:type_name -> orbtr.binding.v1.BindingRef
+	8,  // 5: orbtr.binding.v1.ResolvedEntry.shadowed:type_name -> orbtr.binding.v1.BindingRef
+	9,  // 6: orbtr.binding.v1.ResolveResponse.entries:type_name -> orbtr.binding.v1.ResolvedEntry
+	9,  // 7: orbtr.binding.v1.ResolveResponse.hidden:type_name -> orbtr.binding.v1.ResolvedEntry
+	8,  // 8: orbtr.binding.v1.ResolveResponse.ambiguous:type_name -> orbtr.binding.v1.BindingRef
+	1,  // 9: orbtr.binding.v1.BindingService.Bind:input_type -> orbtr.binding.v1.BindRequest
+	3,  // 10: orbtr.binding.v1.BindingService.Unbind:input_type -> orbtr.binding.v1.UnbindRequest
+	5,  // 11: orbtr.binding.v1.BindingService.ListBindings:input_type -> orbtr.binding.v1.ListBindingsRequest
+	7,  // 12: orbtr.binding.v1.BindingService.Resolve:input_type -> orbtr.binding.v1.ResolveRequest
+	2,  // 13: orbtr.binding.v1.BindingService.Bind:output_type -> orbtr.binding.v1.BindResponse
+	4,  // 14: orbtr.binding.v1.BindingService.Unbind:output_type -> orbtr.binding.v1.UnbindResponse
+	6,  // 15: orbtr.binding.v1.BindingService.ListBindings:output_type -> orbtr.binding.v1.ListBindingsResponse
+	10, // 16: orbtr.binding.v1.BindingService.Resolve:output_type -> orbtr.binding.v1.ResolveResponse
 	13, // [13:17] is the sub-list for method output_type
 	9,  // [9:13] is the sub-list for method input_type
 	9,  // [9:9] is the sub-list for extension type_name
