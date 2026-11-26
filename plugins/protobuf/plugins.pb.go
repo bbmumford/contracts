@@ -58,8 +58,12 @@ type FunctionPluginArtifact struct {
 	// with its platform, sha256 and signature; body is never set here. Empty for a
 	// wasm artifact.
 	NativeArtifacts []*NativeArtifact `protobuf:"bytes,15,rep,name=nativeArtifacts,proto3" json:"nativeArtifacts,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// What the partition admin's card shows when this artifact is enabled, beside
+	// its authority set: "runs native code" for a native artifact, so enabling one,
+	// and an update that makes a plugin native, says so; empty for a wasm one.
+	EnableNotices []string `protobuf:"bytes,16,rep,name=enableNotices,proto3" json:"enableNotices,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *FunctionPluginArtifact) Reset() {
@@ -193,6 +197,13 @@ func (x *FunctionPluginArtifact) GetRuntime() string {
 func (x *FunctionPluginArtifact) GetNativeArtifacts() []*NativeArtifact {
 	if x != nil {
 		return x.NativeArtifacts
+	}
+	return nil
+}
+
+func (x *FunctionPluginArtifact) GetEnableNotices() []string {
+	if x != nil {
+		return x.EnableNotices
 	}
 	return nil
 }
@@ -2755,7 +2766,7 @@ var File_contracts_plugins_v1_plugins_proto protoreflect.FileDescriptor
 
 const file_contracts_plugins_v1_plugins_proto_rawDesc = "" +
 	"\n" +
-	"\"contracts/plugins/v1/plugins.proto\x12\x14contracts.plugins.v1\x1a\"contracts/options/v1/options.proto\"\xe4\x04\n" +
+	"\"contracts/plugins/v1/plugins.proto\x12\x14contracts.plugins.v1\x1a\"contracts/options/v1/options.proto\"\x8a\x05\n" +
 	"\x16FunctionPluginArtifact\x12\x1e\n" +
 	"\n" +
 	"artifactId\x18\x01 \x01(\tR\n" +
@@ -2778,7 +2789,8 @@ const file_contracts_plugins_v1_plugins_proto_rawDesc = "" +
 	"provenance\x18\r \x01(\v2&.contracts.plugins.v1.ImportProvenanceR\n" +
 	"provenance\x12\x18\n" +
 	"\aruntime\x18\x0e \x01(\tR\aruntime\x12N\n" +
-	"\x0fnativeArtifacts\x18\x0f \x03(\v2$.contracts.plugins.v1.NativeArtifactR\x0fnativeArtifacts\"v\n" +
+	"\x0fnativeArtifacts\x18\x0f \x03(\v2$.contracts.plugins.v1.NativeArtifactR\x0fnativeArtifacts\x12$\n" +
+	"\renableNotices\x18\x10 \x03(\tR\renableNotices\"v\n" +
 	"\x0eNativeArtifact\x12\x1a\n" +
 	"\bplatform\x18\x01 \x01(\tR\bplatform\x12\x16\n" +
 	"\x06sha256\x18\x02 \x01(\tR\x06sha256\x12\x1c\n" +
