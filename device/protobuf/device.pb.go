@@ -149,15 +149,15 @@ var File_contracts_device_v1_device_proto protoreflect.FileDescriptor
 
 const file_contracts_device_v1_device_proto_rawDesc = "" +
 	"\n" +
-	" contracts/device/v1/device.proto\x12\x13contracts.device.v1\x1a\"contracts/options/v1/options.proto\"U\n" +
+	" contracts/device/v1/device.proto\x12\x0forbtr.device.v1\x1a\"contracts/options/v1/options.proto\"U\n" +
 	"\x17ApplyBillingHoldRequest\x12\x12\n" +
 	"\x04hold\x18\x01 \x01(\bR\x04hold\x12&\n" +
 	"\vpartitionId\x18\x02 \x01(\tB\x04ػ\x18\x01R\vpartitionId\"J\n" +
 	"\x18ApplyBillingHoldResponse\x12\x12\n" +
 	"\x04held\x18\x01 \x01(\x05R\x04held\x12\x1a\n" +
-	"\breleased\x18\x02 \x01(\x05R\breleased2\x82\x01\n" +
-	"\rDeviceService\x12q\n" +
-	"\x10ApplyBillingHold\x12,.contracts.device.v1.ApplyBillingHoldRequest\x1a-.contracts.device.v1.ApplyBillingHoldResponse\"\x00B9Z7github.com/bbmumford/contracts/device/protobuf;protobufb\x06proto3"
+	"\breleased\x18\x02 \x01(\x05R\breleased2z\n" +
+	"\rDeviceService\x12i\n" +
+	"\x10ApplyBillingHold\x12(.orbtr.device.v1.ApplyBillingHoldRequest\x1a).orbtr.device.v1.ApplyBillingHoldResponse\"\x00B9Z7github.com/bbmumford/contracts/device/protobuf;protobufb\x06proto3"
 
 var (
 	file_contracts_device_v1_device_proto_rawDescOnce sync.Once
@@ -173,12 +173,12 @@ func file_contracts_device_v1_device_proto_rawDescGZIP() []byte {
 
 var file_contracts_device_v1_device_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_contracts_device_v1_device_proto_goTypes = []any{
-	(*ApplyBillingHoldRequest)(nil),  // 0: contracts.device.v1.ApplyBillingHoldRequest
-	(*ApplyBillingHoldResponse)(nil), // 1: contracts.device.v1.ApplyBillingHoldResponse
+	(*ApplyBillingHoldRequest)(nil),  // 0: orbtr.device.v1.ApplyBillingHoldRequest
+	(*ApplyBillingHoldResponse)(nil), // 1: orbtr.device.v1.ApplyBillingHoldResponse
 }
 var file_contracts_device_v1_device_proto_depIdxs = []int32{
-	0, // 0: contracts.device.v1.DeviceService.ApplyBillingHold:input_type -> contracts.device.v1.ApplyBillingHoldRequest
-	1, // 1: contracts.device.v1.DeviceService.ApplyBillingHold:output_type -> contracts.device.v1.ApplyBillingHoldResponse
+	0, // 0: orbtr.device.v1.DeviceService.ApplyBillingHold:input_type -> orbtr.device.v1.ApplyBillingHoldRequest
+	1, // 1: orbtr.device.v1.DeviceService.ApplyBillingHold:output_type -> orbtr.device.v1.ApplyBillingHoldResponse
 	1, // [1:2] is the sub-list for method output_type
 	0, // [0:1] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name

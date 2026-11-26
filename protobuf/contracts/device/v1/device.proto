@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-package contracts.device.v1;
+package orbtr.device.v1;
 
 import "contracts/options/v1/options.proto";
 

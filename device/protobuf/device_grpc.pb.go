@@ -19,7 +19,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	DeviceService_ApplyBillingHold_FullMethodName = "/contracts.device.v1.DeviceService/ApplyBillingHold"
+	DeviceService_ApplyBillingHold_FullMethodName = "/orbtr.device.v1.DeviceService/ApplyBillingHold"
 )
 
 // DeviceServiceClient is the client API for DeviceService service.
@@ -182,7 +182,7 @@ func _DeviceService_ApplyBillingHold_Handler(srv interface{}, ctx context.Contex
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var DeviceService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "contracts.device.v1.DeviceService",
+	ServiceName: "orbtr.device.v1.DeviceService",
 	HandlerType: (*DeviceServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

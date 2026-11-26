@@ -152,8 +152,8 @@ func TestTheHoldResponseCountsHeldAndReleased(t *testing.T) {
 
 func TestApplyBillingHoldIsAUnaryOperationOfTheDeviceService(t *testing.T) {
 	fd := File_contracts_device_v1_device_proto
-	if fd.Package() != "contracts.device.v1" || fd.Path() != "contracts/device/v1/device.proto" {
-		t.Errorf("the file is %s at %s, want contracts.device.v1 at contracts/device/v1/device.proto",
+	if fd.Package() != "orbtr.device.v1" || fd.Path() != "contracts/device/v1/device.proto" {
+		t.Errorf("the file is %s at %s, want orbtr.device.v1 at contracts/device/v1/device.proto",
 			fd.Package(), fd.Path())
 	}
 	s := fd.Services().ByName("DeviceService")
@@ -164,8 +164,8 @@ func TestApplyBillingHoldIsAUnaryOperationOfTheDeviceService(t *testing.T) {
 	if md == nil {
 		t.Fatal("DeviceService.ApplyBillingHold is not declared")
 	}
-	if md.Input().FullName() != "contracts.device.v1.ApplyBillingHoldRequest" ||
-		md.Output().FullName() != "contracts.device.v1.ApplyBillingHoldResponse" {
+	if md.Input().FullName() != "orbtr.device.v1.ApplyBillingHoldRequest" ||
+		md.Output().FullName() != "orbtr.device.v1.ApplyBillingHoldResponse" {
 		t.Errorf("ApplyBillingHold takes %s and answers %s, want its own request and response",
 			md.Input().FullName(), md.Output().FullName())
 	}
