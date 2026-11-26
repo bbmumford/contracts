@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-package contracts.subject.v1;
+package orbtr.subject.v1;
 
 option go_package = "github.com/bbmumford/contracts/subject/protobuf;protobuf";
 

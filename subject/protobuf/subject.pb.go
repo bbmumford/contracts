@@ -460,42 +460,42 @@ var File_contracts_subject_v1_subject_proto protoreflect.FileDescriptor
 
 const file_contracts_subject_v1_subject_proto_rawDesc = "" +
 	"\n" +
-	"\"contracts/subject/v1/subject.proto\x12\x14contracts.subject.v1\"\x89\x02\n" +
+	"\"contracts/subject/v1/subject.proto\x12\x10orbtr.subject.v1\"\x85\x02\n" +
 	"\x0fSubjectDocument\x12 \n" +
 	"\vdisplayName\x18\x01 \x01(\tR\vdisplayName\x12\x14\n" +
-	"\x05email\x18\x02 \x01(\tR\x05email\x12X\n" +
-	"\vpreferences\x18\x03 \x03(\v26.contracts.subject.v1.SubjectDocument.PreferencesEntryR\vpreferences\x12$\n" +
+	"\x05email\x18\x02 \x01(\tR\x05email\x12T\n" +
+	"\vpreferences\x18\x03 \x03(\v22.orbtr.subject.v1.SubjectDocument.PreferencesEntryR\vpreferences\x12$\n" +
 	"\rcreatedAtUnix\x18\x04 \x01(\x03R\rcreatedAtUnix\x1a>\n" +
 	"\x10PreferencesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x14\n" +
-	"\x12GetDocumentRequest\"X\n" +
-	"\x13GetDocumentResponse\x12A\n" +
-	"\bdocument\x18\x01 \x01(\v2%.contracts.subject.v1.SubjectDocumentR\bdocument\"\x93\x02\n" +
+	"\x12GetDocumentRequest\"T\n" +
+	"\x13GetDocumentResponse\x12=\n" +
+	"\bdocument\x18\x01 \x01(\v2!.orbtr.subject.v1.SubjectDocumentR\bdocument\"\x8f\x02\n" +
 	"\x15UpdateDocumentRequest\x12%\n" +
 	"\vdisplayName\x18\x01 \x01(\tH\x00R\vdisplayName\x88\x01\x01\x12\x19\n" +
-	"\x05email\x18\x02 \x01(\tH\x01R\x05email\x88\x01\x01\x12^\n" +
-	"\vpreferences\x18\x03 \x03(\v2<.contracts.subject.v1.UpdateDocumentRequest.PreferencesEntryR\vpreferences\x1a>\n" +
+	"\x05email\x18\x02 \x01(\tH\x01R\x05email\x88\x01\x01\x12Z\n" +
+	"\vpreferences\x18\x03 \x03(\v28.orbtr.subject.v1.UpdateDocumentRequest.PreferencesEntryR\vpreferences\x1a>\n" +
 	"\x10PreferencesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x0e\n" +
 	"\f_displayNameB\b\n" +
-	"\x06_email\"[\n" +
-	"\x16UpdateDocumentResponse\x12A\n" +
-	"\bdocument\x18\x01 \x01(\v2%.contracts.subject.v1.SubjectDocumentR\bdocument\"\x1a\n" +
-	"\x18GetMemberSettingsRequest\"\xb3\x01\n" +
-	"\x19GetMemberSettingsResponse\x12Y\n" +
-	"\bsettings\x18\x01 \x03(\v2=.contracts.subject.v1.GetMemberSettingsResponse.SettingsEntryR\bsettings\x1a;\n" +
+	"\x06_email\"W\n" +
+	"\x16UpdateDocumentResponse\x12=\n" +
+	"\bdocument\x18\x01 \x01(\v2!.orbtr.subject.v1.SubjectDocumentR\bdocument\"\x1a\n" +
+	"\x18GetMemberSettingsRequest\"\xaf\x01\n" +
+	"\x19GetMemberSettingsResponse\x12U\n" +
+	"\bsettings\x18\x01 \x03(\v29.orbtr.subject.v1.GetMemberSettingsResponse.SettingsEntryR\bsettings\x1a;\n" +
 	"\rSettingsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xb7\x01\n" +
-	"\x1bUpdateMemberSettingsRequest\x12[\n" +
-	"\bsettings\x18\x01 \x03(\v2?.contracts.subject.v1.UpdateMemberSettingsRequest.SettingsEntryR\bsettings\x1a;\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xb3\x01\n" +
+	"\x1bUpdateMemberSettingsRequest\x12W\n" +
+	"\bsettings\x18\x01 \x03(\v2;.orbtr.subject.v1.UpdateMemberSettingsRequest.SettingsEntryR\bsettings\x1a;\n" +
 	"\rSettingsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xb9\x01\n" +
-	"\x1cUpdateMemberSettingsResponse\x12\\\n" +
-	"\bsettings\x18\x01 \x03(\v2@.contracts.subject.v1.UpdateMemberSettingsResponse.SettingsEntryR\bsettings\x1a;\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xb5\x01\n" +
+	"\x1cUpdateMemberSettingsResponse\x12X\n" +
+	"\bsettings\x18\x01 \x03(\v2<.orbtr.subject.v1.UpdateMemberSettingsResponse.SettingsEntryR\bsettings\x1a;\n" +
 	"\rSettingsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B:Z8github.com/bbmumford/contracts/subject/protobuf;protobufb\x06proto3"
@@ -514,29 +514,29 @@ func file_contracts_subject_v1_subject_proto_rawDescGZIP() []byte {
 
 var file_contracts_subject_v1_subject_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_contracts_subject_v1_subject_proto_goTypes = []any{
-	(*SubjectDocument)(nil),              // 0: contracts.subject.v1.SubjectDocument
-	(*GetDocumentRequest)(nil),           // 1: contracts.subject.v1.GetDocumentRequest
-	(*GetDocumentResponse)(nil),          // 2: contracts.subject.v1.GetDocumentResponse
-	(*UpdateDocumentRequest)(nil),        // 3: contracts.subject.v1.UpdateDocumentRequest
-	(*UpdateDocumentResponse)(nil),       // 4: contracts.subject.v1.UpdateDocumentResponse
-	(*GetMemberSettingsRequest)(nil),     // 5: contracts.subject.v1.GetMemberSettingsRequest
-	(*GetMemberSettingsResponse)(nil),    // 6: contracts.subject.v1.GetMemberSettingsResponse
-	(*UpdateMemberSettingsRequest)(nil),  // 7: contracts.subject.v1.UpdateMemberSettingsRequest
-	(*UpdateMemberSettingsResponse)(nil), // 8: contracts.subject.v1.UpdateMemberSettingsResponse
-	nil,                                  // 9: contracts.subject.v1.SubjectDocument.PreferencesEntry
-	nil,                                  // 10: contracts.subject.v1.UpdateDocumentRequest.PreferencesEntry
-	nil,                                  // 11: contracts.subject.v1.GetMemberSettingsResponse.SettingsEntry
-	nil,                                  // 12: contracts.subject.v1.UpdateMemberSettingsRequest.SettingsEntry
-	nil,                                  // 13: contracts.subject.v1.UpdateMemberSettingsResponse.SettingsEntry
+	(*SubjectDocument)(nil),              // 0: orbtr.subject.v1.SubjectDocument
+	(*GetDocumentRequest)(nil),           // 1: orbtr.subject.v1.GetDocumentRequest
+	(*GetDocumentResponse)(nil),          // 2: orbtr.subject.v1.GetDocumentResponse
+	(*UpdateDocumentRequest)(nil),        // 3: orbtr.subject.v1.UpdateDocumentRequest
+	(*UpdateDocumentResponse)(nil),       // 4: orbtr.subject.v1.UpdateDocumentResponse
+	(*GetMemberSettingsRequest)(nil),     // 5: orbtr.subject.v1.GetMemberSettingsRequest
+	(*GetMemberSettingsResponse)(nil),    // 6: orbtr.subject.v1.GetMemberSettingsResponse
+	(*UpdateMemberSettingsRequest)(nil),  // 7: orbtr.subject.v1.UpdateMemberSettingsRequest
+	(*UpdateMemberSettingsResponse)(nil), // 8: orbtr.subject.v1.UpdateMemberSettingsResponse
+	nil,                                  // 9: orbtr.subject.v1.SubjectDocument.PreferencesEntry
+	nil,                                  // 10: orbtr.subject.v1.UpdateDocumentRequest.PreferencesEntry
+	nil,                                  // 11: orbtr.subject.v1.GetMemberSettingsResponse.SettingsEntry
+	nil,                                  // 12: orbtr.subject.v1.UpdateMemberSettingsRequest.SettingsEntry
+	nil,                                  // 13: orbtr.subject.v1.UpdateMemberSettingsResponse.SettingsEntry
 }
 var file_contracts_subject_v1_subject_proto_depIdxs = []int32{
-	9,  // 0: contracts.subject.v1.SubjectDocument.preferences:type_name -> contracts.subject.v1.SubjectDocument.PreferencesEntry
-	0,  // 1: contracts.subject.v1.GetDocumentResponse.document:type_name -> contracts.subject.v1.SubjectDocument
-	10, // 2: contracts.subject.v1.UpdateDocumentRequest.preferences:type_name -> contracts.subject.v1.UpdateDocumentRequest.PreferencesEntry
-	0,  // 3: contracts.subject.v1.UpdateDocumentResponse.document:type_name -> contracts.subject.v1.SubjectDocument
-	11, // 4: contracts.subject.v1.GetMemberSettingsResponse.settings:type_name -> contracts.subject.v1.GetMemberSettingsResponse.SettingsEntry
-	12, // 5: contracts.subject.v1.UpdateMemberSettingsRequest.settings:type_name -> contracts.subject.v1.UpdateMemberSettingsRequest.SettingsEntry
-	13, // 6: contracts.subject.v1.UpdateMemberSettingsResponse.settings:type_name -> contracts.subject.v1.UpdateMemberSettingsResponse.SettingsEntry
+	9,  // 0: orbtr.subject.v1.SubjectDocument.preferences:type_name -> orbtr.subject.v1.SubjectDocument.PreferencesEntry
+	0,  // 1: orbtr.subject.v1.GetDocumentResponse.document:type_name -> orbtr.subject.v1.SubjectDocument
+	10, // 2: orbtr.subject.v1.UpdateDocumentRequest.preferences:type_name -> orbtr.subject.v1.UpdateDocumentRequest.PreferencesEntry
+	0,  // 3: orbtr.subject.v1.UpdateDocumentResponse.document:type_name -> orbtr.subject.v1.SubjectDocument
+	11, // 4: orbtr.subject.v1.GetMemberSettingsResponse.settings:type_name -> orbtr.subject.v1.GetMemberSettingsResponse.SettingsEntry
+	12, // 5: orbtr.subject.v1.UpdateMemberSettingsRequest.settings:type_name -> orbtr.subject.v1.UpdateMemberSettingsRequest.SettingsEntry
+	13, // 6: orbtr.subject.v1.UpdateMemberSettingsResponse.settings:type_name -> orbtr.subject.v1.UpdateMemberSettingsResponse.SettingsEntry
 	7,  // [7:7] is the sub-list for method output_type
 	7,  // [7:7] is the sub-list for method input_type
 	7,  // [7:7] is the sub-list for extension type_name
