@@ -71,12 +71,14 @@ service PluginsService {
   }
 
   // Record the partition's decision to trust an author key. It is the only call
-  // that turns a revoked author back to trusted.
+  // that turns a revoked author back to trusted. With nativeApprovalId it also
+  // trusts the author's native plugins in the partition, under a two-approver
+  // approval of that decision.
   rpc TrustAuthor(TrustAuthorRequest) returns (TrustAuthorResponse) {
   }
 
-  // Revoke an author key, and in the same transaction disable every live
-  // enablement of that author's artifacts.
+  // Revoke an author key, its trust for native plugins with it, and in the same
+  // transaction disable every live enablement of that author's artifacts.
   rpc RevokePluginAuthor(RevokePluginAuthorRequest) returns (RevokePluginAuthorResponse) {
   }
 
@@ -216,6 +218,12 @@ message AuthorTrust {
   int64 decisionAtMs = 7;
   // Increases by one with each decision.
   int64 revision = 8;
+  // True while the partition trusts this author's native plugins: the author is
+  // trusted and its native-publisher decision stands.
+  bool nativePublisher = 9;
+  // The approval under which the partition last trusted this author's native
+  // plugins; empty when it never has.
+  string nativeApprovalId = 10;
 }
 
 // PluginGrant is what an enablement grants: a subset of the manifest's host
@@ -307,6 +315,10 @@ message ResolvedPlugin {
 
 message ResolveForProfileResponse {
   repeated ResolvedPlugin plugins = 1;
+  // The publishers the partition trusts for native plugins, which a policy
+  // bundle carries beside ORBTR's own list so a device admits a native plugin
+  // only from a signer on one of them.
+  repeated AuthorTrust nativePublishers = 2;
 }
 
 // ========== Admission, trust and enablement ==========
@@ -383,6 +395,11 @@ message TrustAuthorRequest {
   string authorPubkey = 1;
   // As on AuthorTrust.
   string selfDeclaredName = 2;
+  // When set, the id of a granted plugins.trust_native_publisher approval
+  // binding the partition, this key and this name: the partition then also
+  // trusts the author's native plugins. An approval that does not admit that
+  // decision is refused and nothing is written.
+  string nativeApprovalId = 3;
 }
 
 message TrustAuthorResponse {

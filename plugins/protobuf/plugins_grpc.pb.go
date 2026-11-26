@@ -87,10 +87,12 @@ type PluginsServiceClient interface {
 	// Read the partition's decision on one author key.
 	GetAuthor(ctx context.Context, in *GetAuthorRequest, opts ...grpc.CallOption) (*GetAuthorResponse, error)
 	// Record the partition's decision to trust an author key. It is the only call
-	// that turns a revoked author back to trusted.
+	// that turns a revoked author back to trusted. With nativeApprovalId it also
+	// trusts the author's native plugins in the partition, under a two-approver
+	// approval of that decision.
 	TrustAuthor(ctx context.Context, in *TrustAuthorRequest, opts ...grpc.CallOption) (*TrustAuthorResponse, error)
-	// Revoke an author key, and in the same transaction disable every live
-	// enablement of that author's artifacts.
+	// Revoke an author key, its trust for native plugins with it, and in the same
+	// transaction disable every live enablement of that author's artifacts.
 	RevokePluginAuthor(ctx context.Context, in *RevokePluginAuthorRequest, opts ...grpc.CallOption) (*RevokePluginAuthorResponse, error)
 	// Pack one admitted artifact as a signed .orbtr-plugin bundle. An artifact
 	// whose source is "public" is refused.
@@ -351,10 +353,12 @@ type PluginsServiceServer interface {
 	// Read the partition's decision on one author key.
 	GetAuthor(context.Context, *GetAuthorRequest) (*GetAuthorResponse, error)
 	// Record the partition's decision to trust an author key. It is the only call
-	// that turns a revoked author back to trusted.
+	// that turns a revoked author back to trusted. With nativeApprovalId it also
+	// trusts the author's native plugins in the partition, under a two-approver
+	// approval of that decision.
 	TrustAuthor(context.Context, *TrustAuthorRequest) (*TrustAuthorResponse, error)
-	// Revoke an author key, and in the same transaction disable every live
-	// enablement of that author's artifacts.
+	// Revoke an author key, its trust for native plugins with it, and in the same
+	// transaction disable every live enablement of that author's artifacts.
 	RevokePluginAuthor(context.Context, *RevokePluginAuthorRequest) (*RevokePluginAuthorResponse, error)
 	// Pack one admitted artifact as a signed .orbtr-plugin bundle. An artifact
 	// whose source is "public" is refused.

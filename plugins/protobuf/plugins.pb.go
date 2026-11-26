@@ -354,9 +354,15 @@ type AuthorTrust struct {
 	DecisionActorId   string `protobuf:"bytes,6,opt,name=decisionActorId,proto3" json:"decisionActorId,omitempty"`
 	DecisionAtMs      int64  `protobuf:"varint,7,opt,name=decisionAtMs,proto3" json:"decisionAtMs,omitempty"`
 	// Increases by one with each decision.
-	Revision      int64 `protobuf:"varint,8,opt,name=revision,proto3" json:"revision,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Revision int64 `protobuf:"varint,8,opt,name=revision,proto3" json:"revision,omitempty"`
+	// True while the partition trusts this author's native plugins: the author is
+	// trusted and its native-publisher decision stands.
+	NativePublisher bool `protobuf:"varint,9,opt,name=nativePublisher,proto3" json:"nativePublisher,omitempty"`
+	// The approval under which the partition last trusted this author's native
+	// plugins; empty when it never has.
+	NativeApprovalId string `protobuf:"bytes,10,opt,name=nativeApprovalId,proto3" json:"nativeApprovalId,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *AuthorTrust) Reset() {
@@ -443,6 +449,20 @@ func (x *AuthorTrust) GetRevision() int64 {
 		return x.Revision
 	}
 	return 0
+}
+
+func (x *AuthorTrust) GetNativePublisher() bool {
+	if x != nil {
+		return x.NativePublisher
+	}
+	return false
+}
+
+func (x *AuthorTrust) GetNativeApprovalId() string {
+	if x != nil {
+		return x.NativeApprovalId
+	}
+	return ""
 }
 
 // PluginGrant is what an enablement grants: a subset of the manifest's host
@@ -1059,10 +1079,14 @@ func (x *ResolvedPlugin) GetManifest() []byte {
 }
 
 type ResolveForProfileResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Plugins       []*ResolvedPlugin      `protobuf:"bytes,1,rep,name=plugins,proto3" json:"plugins,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Plugins []*ResolvedPlugin      `protobuf:"bytes,1,rep,name=plugins,proto3" json:"plugins,omitempty"`
+	// The publishers the partition trusts for native plugins, which a policy
+	// bundle carries beside ORBTR's own list so a device admits a native plugin
+	// only from a signer on one of them.
+	NativePublishers []*AuthorTrust `protobuf:"bytes,2,rep,name=nativePublishers,proto3" json:"nativePublishers,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *ResolveForProfileResponse) Reset() {
@@ -1098,6 +1122,13 @@ func (*ResolveForProfileResponse) Descriptor() ([]byte, []int) {
 func (x *ResolveForProfileResponse) GetPlugins() []*ResolvedPlugin {
 	if x != nil {
 		return x.Plugins
+	}
+	return nil
+}
+
+func (x *ResolveForProfileResponse) GetNativePublishers() []*AuthorTrust {
+	if x != nil {
+		return x.NativePublishers
 	}
 	return nil
 }
@@ -1645,6 +1676,11 @@ type TrustAuthorRequest struct {
 	AuthorPubkey string `protobuf:"bytes,1,opt,name=authorPubkey,proto3" json:"authorPubkey,omitempty"`
 	// As on AuthorTrust.
 	SelfDeclaredName string `protobuf:"bytes,2,opt,name=selfDeclaredName,proto3" json:"selfDeclaredName,omitempty"`
+	// When set, the id of a granted plugins.trust_native_publisher approval
+	// binding the partition, this key and this name: the partition then also
+	// trusts the author's native plugins. An approval that does not admit that
+	// decision is refused and nothing is written.
+	NativeApprovalId string `protobuf:"bytes,3,opt,name=nativeApprovalId,proto3" json:"nativeApprovalId,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -1689,6 +1725,13 @@ func (x *TrustAuthorRequest) GetAuthorPubkey() string {
 func (x *TrustAuthorRequest) GetSelfDeclaredName() string {
 	if x != nil {
 		return x.SelfDeclaredName
+	}
+	return ""
+}
+
+func (x *TrustAuthorRequest) GetNativeApprovalId() string {
+	if x != nil {
+		return x.NativeApprovalId
 	}
 	return ""
 }
@@ -2744,7 +2787,7 @@ const file_contracts_plugins_v1_plugins_proto_rawDesc = "" +
 	"\x10ImportProvenance\x12&\n" +
 	"\x0eexporterPubkey\x18\x01 \x01(\tR\x0eexporterPubkey\x120\n" +
 	"\x13exporterDisplayName\x18\x02 \x01(\tR\x13exporterDisplayName\x12\"\n" +
-	"\fexportedAtMs\x18\x03 \x01(\x03R\fexportedAtMs\"\xb9\x02\n" +
+	"\fexportedAtMs\x18\x03 \x01(\x03R\fexportedAtMs\"\x8f\x03\n" +
 	"\vAuthorTrust\x12,\n" +
 	"\x11authorFingerprint\x18\x01 \x01(\tR\x11authorFingerprint\x12\"\n" +
 	"\fauthorPubkey\x18\x02 \x01(\tR\fauthorPubkey\x12*\n" +
@@ -2753,7 +2796,10 @@ const file_contracts_plugins_v1_plugins_proto_rawDesc = "" +
 	"\x11decisionActorKind\x18\x05 \x01(\tR\x11decisionActorKind\x12(\n" +
 	"\x0fdecisionActorId\x18\x06 \x01(\tR\x0fdecisionActorId\x12\"\n" +
 	"\fdecisionAtMs\x18\a \x01(\x03R\fdecisionAtMs\x12\x1a\n" +
-	"\brevision\x18\b \x01(\x03R\brevision\"_\n" +
+	"\brevision\x18\b \x01(\x03R\brevision\x12(\n" +
+	"\x0fnativePublisher\x18\t \x01(\bR\x0fnativePublisher\x12*\n" +
+	"\x10nativeApprovalId\x18\n" +
+	" \x01(\tR\x10nativeApprovalId\"_\n" +
 	"\vPluginGrant\x12*\n" +
 	"\x10hostCapabilities\x18\x01 \x03(\tR\x10hostCapabilities\x12$\n" +
 	"\rallowedScopes\x18\x02 \x03(\tR\rallowedScopes\"\xa3\x03\n" +
@@ -2807,9 +2853,10 @@ const file_contracts_plugins_v1_plugins_proto_rawDesc = "" +
 	"\raccessScopeId\x18\b \x01(\tR\raccessScopeId\x127\n" +
 	"\x05grant\x18\t \x01(\v2!.contracts.plugins.v1.PluginGrantR\x05grant\x12\x1a\n" +
 	"\bmanifest\x18\n" +
-	" \x01(\fR\bmanifest\"[\n" +
+	" \x01(\fR\bmanifest\"\xaa\x01\n" +
 	"\x19ResolveForProfileResponse\x12>\n" +
-	"\aplugins\x18\x01 \x03(\v2$.contracts.plugins.v1.ResolvedPluginR\aplugins\"\xea\x01\n" +
+	"\aplugins\x18\x01 \x03(\v2$.contracts.plugins.v1.ResolvedPluginR\aplugins\x12M\n" +
+	"\x10nativePublishers\x18\x02 \x03(\v2!.contracts.plugins.v1.AuthorTrustR\x10nativePublishers\"\xea\x01\n" +
 	"\x1aAdmitFunctionPluginRequest\x12\x1a\n" +
 	"\bmanifest\x18\x01 \x01(\fR\bmanifest\x12\x12\n" +
 	"\x04wasm\x18\x02 \x01(\fR\x04wasm\x12\"\n" +
@@ -2845,10 +2892,11 @@ const file_contracts_plugins_v1_plugins_proto_rawDesc = "" +
 	"\x10GetAuthorRequest\x12,\n" +
 	"\x11authorFingerprint\x18\x01 \x01(\tR\x11authorFingerprint\"N\n" +
 	"\x11GetAuthorResponse\x129\n" +
-	"\x06author\x18\x01 \x01(\v2!.contracts.plugins.v1.AuthorTrustR\x06author\"d\n" +
+	"\x06author\x18\x01 \x01(\v2!.contracts.plugins.v1.AuthorTrustR\x06author\"\x90\x01\n" +
 	"\x12TrustAuthorRequest\x12\"\n" +
 	"\fauthorPubkey\x18\x01 \x01(\tR\fauthorPubkey\x12*\n" +
-	"\x10selfDeclaredName\x18\x02 \x01(\tR\x10selfDeclaredName\"P\n" +
+	"\x10selfDeclaredName\x18\x02 \x01(\tR\x10selfDeclaredName\x12*\n" +
+	"\x10nativeApprovalId\x18\x03 \x01(\tR\x10nativeApprovalId\"P\n" +
 	"\x13TrustAuthorResponse\x129\n" +
 	"\x06author\x18\x01 \x01(\v2!.contracts.plugins.v1.AuthorTrustR\x06author\"I\n" +
 	"\x19RevokePluginAuthorRequest\x12,\n" +
@@ -3003,63 +3051,64 @@ var file_contracts_plugins_v1_plugins_proto_depIdxs = []int32{
 	6,  // 7: contracts.plugins.v1.GetResponse.entry:type_name -> contracts.plugins.v1.CatalogueEntry
 	4,  // 8: contracts.plugins.v1.ResolvedPlugin.grant:type_name -> contracts.plugins.v1.PluginGrant
 	12, // 9: contracts.plugins.v1.ResolveForProfileResponse.plugins:type_name -> contracts.plugins.v1.ResolvedPlugin
-	1,  // 10: contracts.plugins.v1.AdmitFunctionPluginRequest.nativeArtifacts:type_name -> contracts.plugins.v1.NativeArtifact
-	0,  // 11: contracts.plugins.v1.AdmitFunctionPluginResponse.artifact:type_name -> contracts.plugins.v1.FunctionPluginArtifact
-	4,  // 12: contracts.plugins.v1.EnableFunctionPluginRequest.grant:type_name -> contracts.plugins.v1.PluginGrant
-	5,  // 13: contracts.plugins.v1.EnableFunctionPluginResponse.enablement:type_name -> contracts.plugins.v1.Enablement
-	3,  // 14: contracts.plugins.v1.EnableFunctionPluginResponse.author:type_name -> contracts.plugins.v1.AuthorTrust
-	5,  // 15: contracts.plugins.v1.DisableFunctionPluginResponse.enablement:type_name -> contracts.plugins.v1.Enablement
-	3,  // 16: contracts.plugins.v1.ListAuthorsResponse.authors:type_name -> contracts.plugins.v1.AuthorTrust
-	3,  // 17: contracts.plugins.v1.GetAuthorResponse.author:type_name -> contracts.plugins.v1.AuthorTrust
-	3,  // 18: contracts.plugins.v1.TrustAuthorResponse.author:type_name -> contracts.plugins.v1.AuthorTrust
-	3,  // 19: contracts.plugins.v1.RevokePluginAuthorResponse.author:type_name -> contracts.plugins.v1.AuthorTrust
-	5,  // 20: contracts.plugins.v1.RevokePluginAuthorResponse.disabled:type_name -> contracts.plugins.v1.Enablement
-	2,  // 21: contracts.plugins.v1.ImportPreview.exporter:type_name -> contracts.plugins.v1.ImportProvenance
-	30, // 22: contracts.plugins.v1.ImportResponse.preview:type_name -> contracts.plugins.v1.ImportPreview
-	0,  // 23: contracts.plugins.v1.ImportConfirmResponse.artifact:type_name -> contracts.plugins.v1.FunctionPluginArtifact
-	30, // 24: contracts.plugins.v1.PreviewImportFromURLResponse.preview:type_name -> contracts.plugins.v1.ImportPreview
-	0,  // 25: contracts.plugins.v1.ImportFromURLResponse.artifact:type_name -> contracts.plugins.v1.FunctionPluginArtifact
-	1,  // 26: contracts.plugins.v1.PullPluginResponse.nativeArtifact:type_name -> contracts.plugins.v1.NativeArtifact
-	12, // 27: contracts.plugins.v1.GetForEnforcementResponse.plugin:type_name -> contracts.plugins.v1.ResolvedPlugin
-	7,  // 28: contracts.plugins.v1.PluginsService.List:input_type -> contracts.plugins.v1.ListRequest
-	9,  // 29: contracts.plugins.v1.PluginsService.Get:input_type -> contracts.plugins.v1.GetRequest
-	11, // 30: contracts.plugins.v1.PluginsService.ResolveForProfile:input_type -> contracts.plugins.v1.ResolveForProfileRequest
-	14, // 31: contracts.plugins.v1.PluginsService.AdmitFunctionPlugin:input_type -> contracts.plugins.v1.AdmitFunctionPluginRequest
-	16, // 32: contracts.plugins.v1.PluginsService.EnableFunctionPlugin:input_type -> contracts.plugins.v1.EnableFunctionPluginRequest
-	18, // 33: contracts.plugins.v1.PluginsService.DisableFunctionPlugin:input_type -> contracts.plugins.v1.DisableFunctionPluginRequest
-	20, // 34: contracts.plugins.v1.PluginsService.ListAuthors:input_type -> contracts.plugins.v1.ListAuthorsRequest
-	22, // 35: contracts.plugins.v1.PluginsService.GetAuthor:input_type -> contracts.plugins.v1.GetAuthorRequest
-	24, // 36: contracts.plugins.v1.PluginsService.TrustAuthor:input_type -> contracts.plugins.v1.TrustAuthorRequest
-	26, // 37: contracts.plugins.v1.PluginsService.RevokePluginAuthor:input_type -> contracts.plugins.v1.RevokePluginAuthorRequest
-	28, // 38: contracts.plugins.v1.PluginsService.Export:input_type -> contracts.plugins.v1.ExportRequest
-	31, // 39: contracts.plugins.v1.PluginsService.Import:input_type -> contracts.plugins.v1.ImportRequest
-	33, // 40: contracts.plugins.v1.PluginsService.ImportConfirm:input_type -> contracts.plugins.v1.ImportConfirmRequest
-	35, // 41: contracts.plugins.v1.PluginsService.PreviewImportFromURL:input_type -> contracts.plugins.v1.PreviewImportFromURLRequest
-	37, // 42: contracts.plugins.v1.PluginsService.ImportFromURL:input_type -> contracts.plugins.v1.ImportFromURLRequest
-	39, // 43: contracts.plugins.v1.PluginsService.Pull:input_type -> contracts.plugins.v1.PullPluginRequest
-	41, // 44: contracts.plugins.v1.PluginsService.GetForEnforcement:input_type -> contracts.plugins.v1.GetForEnforcementRequest
-	8,  // 45: contracts.plugins.v1.PluginsService.List:output_type -> contracts.plugins.v1.ListResponse
-	10, // 46: contracts.plugins.v1.PluginsService.Get:output_type -> contracts.plugins.v1.GetResponse
-	13, // 47: contracts.plugins.v1.PluginsService.ResolveForProfile:output_type -> contracts.plugins.v1.ResolveForProfileResponse
-	15, // 48: contracts.plugins.v1.PluginsService.AdmitFunctionPlugin:output_type -> contracts.plugins.v1.AdmitFunctionPluginResponse
-	17, // 49: contracts.plugins.v1.PluginsService.EnableFunctionPlugin:output_type -> contracts.plugins.v1.EnableFunctionPluginResponse
-	19, // 50: contracts.plugins.v1.PluginsService.DisableFunctionPlugin:output_type -> contracts.plugins.v1.DisableFunctionPluginResponse
-	21, // 51: contracts.plugins.v1.PluginsService.ListAuthors:output_type -> contracts.plugins.v1.ListAuthorsResponse
-	23, // 52: contracts.plugins.v1.PluginsService.GetAuthor:output_type -> contracts.plugins.v1.GetAuthorResponse
-	25, // 53: contracts.plugins.v1.PluginsService.TrustAuthor:output_type -> contracts.plugins.v1.TrustAuthorResponse
-	27, // 54: contracts.plugins.v1.PluginsService.RevokePluginAuthor:output_type -> contracts.plugins.v1.RevokePluginAuthorResponse
-	29, // 55: contracts.plugins.v1.PluginsService.Export:output_type -> contracts.plugins.v1.ExportResponse
-	32, // 56: contracts.plugins.v1.PluginsService.Import:output_type -> contracts.plugins.v1.ImportResponse
-	34, // 57: contracts.plugins.v1.PluginsService.ImportConfirm:output_type -> contracts.plugins.v1.ImportConfirmResponse
-	36, // 58: contracts.plugins.v1.PluginsService.PreviewImportFromURL:output_type -> contracts.plugins.v1.PreviewImportFromURLResponse
-	38, // 59: contracts.plugins.v1.PluginsService.ImportFromURL:output_type -> contracts.plugins.v1.ImportFromURLResponse
-	40, // 60: contracts.plugins.v1.PluginsService.Pull:output_type -> contracts.plugins.v1.PullPluginResponse
-	42, // 61: contracts.plugins.v1.PluginsService.GetForEnforcement:output_type -> contracts.plugins.v1.GetForEnforcementResponse
-	45, // [45:62] is the sub-list for method output_type
-	28, // [28:45] is the sub-list for method input_type
-	28, // [28:28] is the sub-list for extension type_name
-	28, // [28:28] is the sub-list for extension extendee
-	0,  // [0:28] is the sub-list for field type_name
+	3,  // 10: contracts.plugins.v1.ResolveForProfileResponse.nativePublishers:type_name -> contracts.plugins.v1.AuthorTrust
+	1,  // 11: contracts.plugins.v1.AdmitFunctionPluginRequest.nativeArtifacts:type_name -> contracts.plugins.v1.NativeArtifact
+	0,  // 12: contracts.plugins.v1.AdmitFunctionPluginResponse.artifact:type_name -> contracts.plugins.v1.FunctionPluginArtifact
+	4,  // 13: contracts.plugins.v1.EnableFunctionPluginRequest.grant:type_name -> contracts.plugins.v1.PluginGrant
+	5,  // 14: contracts.plugins.v1.EnableFunctionPluginResponse.enablement:type_name -> contracts.plugins.v1.Enablement
+	3,  // 15: contracts.plugins.v1.EnableFunctionPluginResponse.author:type_name -> contracts.plugins.v1.AuthorTrust
+	5,  // 16: contracts.plugins.v1.DisableFunctionPluginResponse.enablement:type_name -> contracts.plugins.v1.Enablement
+	3,  // 17: contracts.plugins.v1.ListAuthorsResponse.authors:type_name -> contracts.plugins.v1.AuthorTrust
+	3,  // 18: contracts.plugins.v1.GetAuthorResponse.author:type_name -> contracts.plugins.v1.AuthorTrust
+	3,  // 19: contracts.plugins.v1.TrustAuthorResponse.author:type_name -> contracts.plugins.v1.AuthorTrust
+	3,  // 20: contracts.plugins.v1.RevokePluginAuthorResponse.author:type_name -> contracts.plugins.v1.AuthorTrust
+	5,  // 21: contracts.plugins.v1.RevokePluginAuthorResponse.disabled:type_name -> contracts.plugins.v1.Enablement
+	2,  // 22: contracts.plugins.v1.ImportPreview.exporter:type_name -> contracts.plugins.v1.ImportProvenance
+	30, // 23: contracts.plugins.v1.ImportResponse.preview:type_name -> contracts.plugins.v1.ImportPreview
+	0,  // 24: contracts.plugins.v1.ImportConfirmResponse.artifact:type_name -> contracts.plugins.v1.FunctionPluginArtifact
+	30, // 25: contracts.plugins.v1.PreviewImportFromURLResponse.preview:type_name -> contracts.plugins.v1.ImportPreview
+	0,  // 26: contracts.plugins.v1.ImportFromURLResponse.artifact:type_name -> contracts.plugins.v1.FunctionPluginArtifact
+	1,  // 27: contracts.plugins.v1.PullPluginResponse.nativeArtifact:type_name -> contracts.plugins.v1.NativeArtifact
+	12, // 28: contracts.plugins.v1.GetForEnforcementResponse.plugin:type_name -> contracts.plugins.v1.ResolvedPlugin
+	7,  // 29: contracts.plugins.v1.PluginsService.List:input_type -> contracts.plugins.v1.ListRequest
+	9,  // 30: contracts.plugins.v1.PluginsService.Get:input_type -> contracts.plugins.v1.GetRequest
+	11, // 31: contracts.plugins.v1.PluginsService.ResolveForProfile:input_type -> contracts.plugins.v1.ResolveForProfileRequest
+	14, // 32: contracts.plugins.v1.PluginsService.AdmitFunctionPlugin:input_type -> contracts.plugins.v1.AdmitFunctionPluginRequest
+	16, // 33: contracts.plugins.v1.PluginsService.EnableFunctionPlugin:input_type -> contracts.plugins.v1.EnableFunctionPluginRequest
+	18, // 34: contracts.plugins.v1.PluginsService.DisableFunctionPlugin:input_type -> contracts.plugins.v1.DisableFunctionPluginRequest
+	20, // 35: contracts.plugins.v1.PluginsService.ListAuthors:input_type -> contracts.plugins.v1.ListAuthorsRequest
+	22, // 36: contracts.plugins.v1.PluginsService.GetAuthor:input_type -> contracts.plugins.v1.GetAuthorRequest
+	24, // 37: contracts.plugins.v1.PluginsService.TrustAuthor:input_type -> contracts.plugins.v1.TrustAuthorRequest
+	26, // 38: contracts.plugins.v1.PluginsService.RevokePluginAuthor:input_type -> contracts.plugins.v1.RevokePluginAuthorRequest
+	28, // 39: contracts.plugins.v1.PluginsService.Export:input_type -> contracts.plugins.v1.ExportRequest
+	31, // 40: contracts.plugins.v1.PluginsService.Import:input_type -> contracts.plugins.v1.ImportRequest
+	33, // 41: contracts.plugins.v1.PluginsService.ImportConfirm:input_type -> contracts.plugins.v1.ImportConfirmRequest
+	35, // 42: contracts.plugins.v1.PluginsService.PreviewImportFromURL:input_type -> contracts.plugins.v1.PreviewImportFromURLRequest
+	37, // 43: contracts.plugins.v1.PluginsService.ImportFromURL:input_type -> contracts.plugins.v1.ImportFromURLRequest
+	39, // 44: contracts.plugins.v1.PluginsService.Pull:input_type -> contracts.plugins.v1.PullPluginRequest
+	41, // 45: contracts.plugins.v1.PluginsService.GetForEnforcement:input_type -> contracts.plugins.v1.GetForEnforcementRequest
+	8,  // 46: contracts.plugins.v1.PluginsService.List:output_type -> contracts.plugins.v1.ListResponse
+	10, // 47: contracts.plugins.v1.PluginsService.Get:output_type -> contracts.plugins.v1.GetResponse
+	13, // 48: contracts.plugins.v1.PluginsService.ResolveForProfile:output_type -> contracts.plugins.v1.ResolveForProfileResponse
+	15, // 49: contracts.plugins.v1.PluginsService.AdmitFunctionPlugin:output_type -> contracts.plugins.v1.AdmitFunctionPluginResponse
+	17, // 50: contracts.plugins.v1.PluginsService.EnableFunctionPlugin:output_type -> contracts.plugins.v1.EnableFunctionPluginResponse
+	19, // 51: contracts.plugins.v1.PluginsService.DisableFunctionPlugin:output_type -> contracts.plugins.v1.DisableFunctionPluginResponse
+	21, // 52: contracts.plugins.v1.PluginsService.ListAuthors:output_type -> contracts.plugins.v1.ListAuthorsResponse
+	23, // 53: contracts.plugins.v1.PluginsService.GetAuthor:output_type -> contracts.plugins.v1.GetAuthorResponse
+	25, // 54: contracts.plugins.v1.PluginsService.TrustAuthor:output_type -> contracts.plugins.v1.TrustAuthorResponse
+	27, // 55: contracts.plugins.v1.PluginsService.RevokePluginAuthor:output_type -> contracts.plugins.v1.RevokePluginAuthorResponse
+	29, // 56: contracts.plugins.v1.PluginsService.Export:output_type -> contracts.plugins.v1.ExportResponse
+	32, // 57: contracts.plugins.v1.PluginsService.Import:output_type -> contracts.plugins.v1.ImportResponse
+	34, // 58: contracts.plugins.v1.PluginsService.ImportConfirm:output_type -> contracts.plugins.v1.ImportConfirmResponse
+	36, // 59: contracts.plugins.v1.PluginsService.PreviewImportFromURL:output_type -> contracts.plugins.v1.PreviewImportFromURLResponse
+	38, // 60: contracts.plugins.v1.PluginsService.ImportFromURL:output_type -> contracts.plugins.v1.ImportFromURLResponse
+	40, // 61: contracts.plugins.v1.PluginsService.Pull:output_type -> contracts.plugins.v1.PullPluginResponse
+	42, // 62: contracts.plugins.v1.PluginsService.GetForEnforcement:output_type -> contracts.plugins.v1.GetForEnforcementResponse
+	46, // [46:63] is the sub-list for method output_type
+	29, // [29:46] is the sub-list for method input_type
+	29, // [29:29] is the sub-list for extension type_name
+	29, // [29:29] is the sub-list for extension extendee
+	0,  // [0:29] is the sub-list for field type_name
 }
 
 func init() { file_contracts_plugins_v1_plugins_proto_init() }
