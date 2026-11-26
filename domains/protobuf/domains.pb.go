@@ -610,7 +610,7 @@ var File_contracts_domains_v1_domains_proto protoreflect.FileDescriptor
 
 const file_contracts_domains_v1_domains_proto_rawDesc = "" +
 	"\n" +
-	"\"contracts/domains/v1/domains.proto\x12\x14contracts.domains.v1\"\xaa\x02\n" +
+	"\"contracts/domains/v1/domains.proto\x12\x10orbtr.domains.v1\"\xaa\x02\n" +
 	"\x0eVerifiedDomain\x12\x16\n" +
 	"\x06domain\x18\x01 \x01(\tR\x06domain\x12\x14\n" +
 	"\x05token\x18\x02 \x01(\tR\x05token\x12\x16\n" +
@@ -625,17 +625,17 @@ const file_contracts_domains_v1_domains_proto_rawDesc = "" +
 	"\bautoLink\x18\t \x01(\bR\bautoLink\x12 \n" +
 	"\vdefaultRole\x18\n" +
 	" \x01(\tR\vdefaultRole\"\x14\n" +
-	"\x12ListDomainsRequest\"U\n" +
-	"\x13ListDomainsResponse\x12>\n" +
-	"\adomains\x18\x01 \x03(\v2$.contracts.domains.v1.VerifiedDomainR\adomains\"/\n" +
+	"\x12ListDomainsRequest\"Q\n" +
+	"\x13ListDomainsResponse\x12:\n" +
+	"\adomains\x18\x01 \x03(\v2 .orbtr.domains.v1.VerifiedDomainR\adomains\"/\n" +
 	"\x15InitiateDomainRequest\x12\x16\n" +
-	"\x06domain\x18\x01 \x01(\tR\x06domain\"V\n" +
-	"\x16InitiateDomainResponse\x12<\n" +
-	"\x06domain\x18\x01 \x01(\v2$.contracts.domains.v1.VerifiedDomainR\x06domain\"-\n" +
+	"\x06domain\x18\x01 \x01(\tR\x06domain\"R\n" +
+	"\x16InitiateDomainResponse\x128\n" +
+	"\x06domain\x18\x01 \x01(\v2 .orbtr.domains.v1.VerifiedDomainR\x06domain\"-\n" +
 	"\x13VerifyDomainRequest\x12\x16\n" +
-	"\x06domain\x18\x01 \x01(\tR\x06domain\"p\n" +
-	"\x14VerifyDomainResponse\x12<\n" +
-	"\x06domain\x18\x01 \x01(\v2$.contracts.domains.v1.VerifiedDomainR\x06domain\x12\x1a\n" +
+	"\x06domain\x18\x01 \x01(\tR\x06domain\"l\n" +
+	"\x14VerifyDomainResponse\x128\n" +
+	"\x06domain\x18\x01 \x01(\v2 .orbtr.domains.v1.VerifiedDomainR\x06domain\x12\x1a\n" +
 	"\bverified\x18\x02 \x01(\bR\bverified\"-\n" +
 	"\x13DeleteDomainRequest\x12\x16\n" +
 	"\x06domain\x18\x01 \x01(\tR\x06domain\"\x16\n" +
@@ -643,9 +643,9 @@ const file_contracts_domains_v1_domains_proto_rawDesc = "" +
 	"\x1aSetDomainJoinPolicyRequest\x12\x16\n" +
 	"\x06domain\x18\x01 \x01(\tR\x06domain\x12\x1a\n" +
 	"\bautoLink\x18\x02 \x01(\bR\bautoLink\x12 \n" +
-	"\vdefaultRole\x18\x03 \x01(\tR\vdefaultRole\"[\n" +
-	"\x1bSetDomainJoinPolicyResponse\x12<\n" +
-	"\x06domain\x18\x01 \x01(\v2$.contracts.domains.v1.VerifiedDomainR\x06domainB:Z8github.com/bbmumford/contracts/domains/protobuf;protobufb\x06proto3"
+	"\vdefaultRole\x18\x03 \x01(\tR\vdefaultRole\"W\n" +
+	"\x1bSetDomainJoinPolicyResponse\x128\n" +
+	"\x06domain\x18\x01 \x01(\v2 .orbtr.domains.v1.VerifiedDomainR\x06domainB:Z8github.com/bbmumford/contracts/domains/protobuf;protobufb\x06proto3"
 
 var (
 	file_contracts_domains_v1_domains_proto_rawDescOnce sync.Once
@@ -661,23 +661,23 @@ func file_contracts_domains_v1_domains_proto_rawDescGZIP() []byte {
 
 var file_contracts_domains_v1_domains_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_contracts_domains_v1_domains_proto_goTypes = []any{
-	(*VerifiedDomain)(nil),              // 0: contracts.domains.v1.VerifiedDomain
-	(*ListDomainsRequest)(nil),          // 1: contracts.domains.v1.ListDomainsRequest
-	(*ListDomainsResponse)(nil),         // 2: contracts.domains.v1.ListDomainsResponse
-	(*InitiateDomainRequest)(nil),       // 3: contracts.domains.v1.InitiateDomainRequest
-	(*InitiateDomainResponse)(nil),      // 4: contracts.domains.v1.InitiateDomainResponse
-	(*VerifyDomainRequest)(nil),         // 5: contracts.domains.v1.VerifyDomainRequest
-	(*VerifyDomainResponse)(nil),        // 6: contracts.domains.v1.VerifyDomainResponse
-	(*DeleteDomainRequest)(nil),         // 7: contracts.domains.v1.DeleteDomainRequest
-	(*DeleteDomainResponse)(nil),        // 8: contracts.domains.v1.DeleteDomainResponse
-	(*SetDomainJoinPolicyRequest)(nil),  // 9: contracts.domains.v1.SetDomainJoinPolicyRequest
-	(*SetDomainJoinPolicyResponse)(nil), // 10: contracts.domains.v1.SetDomainJoinPolicyResponse
+	(*VerifiedDomain)(nil),              // 0: orbtr.domains.v1.VerifiedDomain
+	(*ListDomainsRequest)(nil),          // 1: orbtr.domains.v1.ListDomainsRequest
+	(*ListDomainsResponse)(nil),         // 2: orbtr.domains.v1.ListDomainsResponse
+	(*InitiateDomainRequest)(nil),       // 3: orbtr.domains.v1.InitiateDomainRequest
+	(*InitiateDomainResponse)(nil),      // 4: orbtr.domains.v1.InitiateDomainResponse
+	(*VerifyDomainRequest)(nil),         // 5: orbtr.domains.v1.VerifyDomainRequest
+	(*VerifyDomainResponse)(nil),        // 6: orbtr.domains.v1.VerifyDomainResponse
+	(*DeleteDomainRequest)(nil),         // 7: orbtr.domains.v1.DeleteDomainRequest
+	(*DeleteDomainResponse)(nil),        // 8: orbtr.domains.v1.DeleteDomainResponse
+	(*SetDomainJoinPolicyRequest)(nil),  // 9: orbtr.domains.v1.SetDomainJoinPolicyRequest
+	(*SetDomainJoinPolicyResponse)(nil), // 10: orbtr.domains.v1.SetDomainJoinPolicyResponse
 }
 var file_contracts_domains_v1_domains_proto_depIdxs = []int32{
-	0, // 0: contracts.domains.v1.ListDomainsResponse.domains:type_name -> contracts.domains.v1.VerifiedDomain
-	0, // 1: contracts.domains.v1.InitiateDomainResponse.domain:type_name -> contracts.domains.v1.VerifiedDomain
-	0, // 2: contracts.domains.v1.VerifyDomainResponse.domain:type_name -> contracts.domains.v1.VerifiedDomain
-	0, // 3: contracts.domains.v1.SetDomainJoinPolicyResponse.domain:type_name -> contracts.domains.v1.VerifiedDomain
+	0, // 0: orbtr.domains.v1.ListDomainsResponse.domains:type_name -> orbtr.domains.v1.VerifiedDomain
+	0, // 1: orbtr.domains.v1.InitiateDomainResponse.domain:type_name -> orbtr.domains.v1.VerifiedDomain
+	0, // 2: orbtr.domains.v1.VerifyDomainResponse.domain:type_name -> orbtr.domains.v1.VerifiedDomain
+	0, // 3: orbtr.domains.v1.SetDomainJoinPolicyResponse.domain:type_name -> orbtr.domains.v1.VerifiedDomain
 	4, // [4:4] is the sub-list for method output_type
 	4, // [4:4] is the sub-list for method input_type
 	4, // [4:4] is the sub-list for extension type_name
