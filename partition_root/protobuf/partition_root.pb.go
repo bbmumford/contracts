@@ -269,7 +269,7 @@ var File_contracts_partition_root_v1_partition_root_proto protoreflect.FileDescr
 
 const file_contracts_partition_root_v1_partition_root_proto_rawDesc = "" +
 	"\n" +
-	"0contracts/partition_root/v1/partition_root.proto\x12\x1bcontracts.partition_root.v1\x1a\"contracts/options/v1/options.proto\"\x7f\n" +
+	"0contracts/partition_root/v1/partition_root.proto\x12\x17orbtr.partition_root.v1\x1a\"contracts/options/v1/options.proto\"\x7f\n" +
 	"\vSignRequest\x12&\n" +
 	"\vpartitionId\x18\x01 \x01(\tB\x04ػ\x18\x01R\vpartitionId\x12\x18\n" +
 	"\asubject\x18\x02 \x01(\tR\asubject\x12\x18\n" +
@@ -300,10 +300,10 @@ func file_contracts_partition_root_v1_partition_root_proto_rawDescGZIP() []byte 
 
 var file_contracts_partition_root_v1_partition_root_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_contracts_partition_root_v1_partition_root_proto_goTypes = []any{
-	(*SignRequest)(nil),    // 0: contracts.partition_root.v1.SignRequest
-	(*SignResponse)(nil),   // 1: contracts.partition_root.v1.SignResponse
-	(*AnchorRequest)(nil),  // 2: contracts.partition_root.v1.AnchorRequest
-	(*AnchorResponse)(nil), // 3: contracts.partition_root.v1.AnchorResponse
+	(*SignRequest)(nil),    // 0: orbtr.partition_root.v1.SignRequest
+	(*SignResponse)(nil),   // 1: orbtr.partition_root.v1.SignResponse
+	(*AnchorRequest)(nil),  // 2: orbtr.partition_root.v1.AnchorRequest
+	(*AnchorResponse)(nil), // 3: orbtr.partition_root.v1.AnchorResponse
 }
 var file_contracts_partition_root_v1_partition_root_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for method output_type
