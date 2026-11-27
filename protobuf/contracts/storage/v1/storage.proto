@@ -572,7 +572,7 @@ message AddDatastoreMemberResponse {
 
 message RemoveDatastoreMemberRequest {
   string datastoreId = 1;
-  string userId = 2 [(contracts.options.v1.caller) = CALLER_SUBJECT];
+  string userId = 2;
 }
 
 message RemoveDatastoreMemberResponse {

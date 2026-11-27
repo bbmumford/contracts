@@ -9317,9 +9317,9 @@ const file_contracts_auth_v1_auth_proto_rawDesc = "" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x1c\n" +
 	"\tisTrusted\x18\x02 \x01(\bR\tisTrusted\x12\"\n" +
 	"\fcanBypass2fa\x18\x03 \x01(\bR\fcanBypass2fa\x12\x14\n" +
-	"\x05error\x18\x04 \x01(\tR\x05error\"3\n" +
-	"\x13ClearLockoutRequest\x12\x1c\n" +
-	"\x06userId\x18\x01 \x01(\tB\x04ػ\x18\x02R\x06userId\"F\n" +
+	"\x05error\x18\x04 \x01(\tR\x05error\"-\n" +
+	"\x13ClearLockoutRequest\x12\x16\n" +
+	"\x06userId\x18\x01 \x01(\tR\x06userId\"F\n" +
 	"\x14ClearLockoutResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x14\n" +
 	"\x05error\x18\x02 \x01(\tR\x05error\"\x87\x01\n" +
@@ -9362,9 +9362,9 @@ const file_contracts_auth_v1_auth_proto_rawDesc = "" +
 	"\aenabled\x18\x01 \x01(\bR\aenabled\x12\x18\n" +
 	"\amethods\x18\x02 \x03(\tR\amethods\x122\n" +
 	"\x14backupCodesRemaining\x18\x03 \x01(\x05R\x14backupCodesRemaining\x12\x14\n" +
-	"\x05error\x18\x04 \x01(\tR\x05error\"7\n" +
-	"\x17GetLockoutStatusRequest\x12\x1c\n" +
-	"\x06userId\x18\x01 \x01(\tB\x04ػ\x18\x02R\x06userId\"t\n" +
+	"\x05error\x18\x04 \x01(\tR\x05error\"1\n" +
+	"\x17GetLockoutStatusRequest\x12\x16\n" +
+	"\x06userId\x18\x01 \x01(\tR\x06userId\"t\n" +
 	"\x18GetLockoutStatusResponse\x12\x16\n" +
 	"\x06locked\x18\x01 \x01(\bR\x06locked\x12*\n" +
 	"\x10remainingSeconds\x18\x02 \x01(\x05R\x10remainingSeconds\x12\x14\n" +

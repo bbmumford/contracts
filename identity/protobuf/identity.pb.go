@@ -10989,10 +10989,10 @@ const file_contracts_identity_v1_identity_proto_rawDesc = "" +
 	"\x14ListOrgGroupsRequest\x12&\n" +
 	"\vpartitionId\x18\x01 \x01(\tB\x04ػ\x18\x01R\vpartitionId\x12\x1a\n" +
 	"\bpageSize\x18\x02 \x01(\x05R\bpageSize\x12\x1c\n" +
-	"\tpageToken\x18\x03 \x01(\tR\tpageToken\"]\n" +
+	"\tpageToken\x18\x03 \x01(\tR\tpageToken\"W\n" +
 	"\x15ListUserGroupsRequest\x12&\n" +
-	"\vpartitionId\x18\x01 \x01(\tB\x04ػ\x18\x01R\vpartitionId\x12\x1c\n" +
-	"\x06userId\x18\x02 \x01(\tB\x04ػ\x18\x02R\x06userId\"4\n" +
+	"\vpartitionId\x18\x01 \x01(\tB\x04ػ\x18\x01R\vpartitionId\x12\x16\n" +
+	"\x06userId\x18\x02 \x01(\tR\x06userId\"4\n" +
 	"\x16ListUserGroupsResponse\x12\x1a\n" +
 	"\bgroupIds\x18\x01 \x03(\tR\bgroupIds\"s\n" +
 	"\x15ListOrgGroupsResponse\x124\n" +
@@ -11083,9 +11083,9 @@ const file_contracts_identity_v1_identity_proto_rawDesc = "" +
 	"\x1aDeleteOrganizationResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12\x14\n" +
-	"\x05error\x18\x03 \x01(\tR\x05error\"1\n" +
-	"\x11DeleteUserRequest\x12\x1c\n" +
-	"\x06userId\x18\x01 \x01(\tB\x04ػ\x18\x02R\x06userId\"^\n" +
+	"\x05error\x18\x03 \x01(\tR\x05error\"+\n" +
+	"\x11DeleteUserRequest\x12\x16\n" +
+	"\x06userId\x18\x01 \x01(\tR\x06userId\"^\n" +
 	"\x12DeleteUserResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12\x14\n" +
@@ -11115,9 +11115,9 @@ const file_contracts_identity_v1_identity_proto_rawDesc = "" +
 	"\x1cListSubjectPartitionsRequest\x12\x1c\n" +
 	"\tsubjectId\x18\x01 \x01(\tR\tsubjectId\"d\n" +
 	"\x1dListSubjectPartitionsResponse\x12C\n" +
-	"\vmemberships\x18\x01 \x03(\v2!.contracts.identity.v1.MembershipR\vmemberships\"\x80\x01\n" +
-	"\x14GetUserEventsRequest\x12\x1c\n" +
-	"\x06userId\x18\x01 \x01(\tB\x04ػ\x18\x02R\x06userId\x12\x12\n" +
+	"\vmemberships\x18\x01 \x03(\v2!.contracts.identity.v1.MembershipR\vmemberships\"z\n" +
+	"\x14GetUserEventsRequest\x12\x16\n" +
+	"\x06userId\x18\x01 \x01(\tR\x06userId\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x18\n" +
 	"\aperPage\x18\x03 \x01(\x05R\aperPage\x12\x1c\n" +
 	"\teventType\x18\x04 \x01(\tR\teventType\"\xdd\x01\n" +
@@ -11130,9 +11130,9 @@ const file_contracts_identity_v1_identity_proto_rawDesc = "" +
 	"\n" +
 	"totalPages\x18\x06 \x01(\x05R\n" +
 	"totalPages\x12\x14\n" +
-	"\x05error\x18\a \x01(\tR\x05error\".\n" +
-	"\x0eGetUserRequest\x12\x1c\n" +
-	"\x06userId\x18\x01 \x01(\tB\x04ػ\x18\x02R\x06userId\"r\n" +
+	"\x05error\x18\a \x01(\tR\x05error\"(\n" +
+	"\x0eGetUserRequest\x12\x16\n" +
+	"\x06userId\x18\x01 \x01(\tR\x06userId\"r\n" +
 	"\x0fGetUserResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12/\n" +
 	"\x04data\x18\x02 \x01(\v2\x1b.contracts.identity.v1.UserR\x04data\x12\x14\n" +
@@ -11230,9 +11230,9 @@ const file_contracts_identity_v1_identity_proto_rawDesc = "" +
 	"\x1aUpdateOrganizationResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x127\n" +
 	"\x04data\x18\x02 \x01(\v2#.contracts.identity.v1.OrganisationR\x04data\x12\x14\n" +
-	"\x05error\x18\x03 \x01(\tR\x05error\"[\n" +
-	"\x11UpdateUserRequest\x12\x1c\n" +
-	"\x06userId\x18\x01 \x01(\tB\x04ػ\x18\x02R\x06userId\x12\x12\n" +
+	"\x05error\x18\x03 \x01(\tR\x05error\"U\n" +
+	"\x11UpdateUserRequest\x12\x16\n" +
+	"\x06userId\x18\x01 \x01(\tR\x06userId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
 	"\x05email\x18\x03 \x01(\tR\x05email\"u\n" +
 	"\x12UpdateUserResponse\x12\x18\n" +
@@ -11317,9 +11317,9 @@ const file_contracts_identity_v1_identity_proto_rawDesc = "" +
 	"\x05appId\x18\x02 \x01(\tR\x05appId\"D\n" +
 	"\x12DisableAppResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x14\n" +
-	"\x05error\x18\x02 \x01(\tR\x05error\";\n" +
-	"\x1bGetUserSubscriptionsRequest\x12\x1c\n" +
-	"\x06userId\x18\x01 \x01(\tB\x04ػ\x18\x02R\x06userId\"\x8b\x01\n" +
+	"\x05error\x18\x02 \x01(\tR\x05error\"5\n" +
+	"\x1bGetUserSubscriptionsRequest\x12\x16\n" +
+	"\x06userId\x18\x01 \x01(\tR\x06userId\"\x8b\x01\n" +
 	"\x1cGetUserSubscriptionsResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12;\n" +
 	"\x04data\x18\x02 \x03(\v2'.contracts.identity.v1.UserSubscriptionR\x04data\x12\x14\n" +
@@ -11494,19 +11494,19 @@ const file_contracts_identity_v1_identity_proto_rawDesc = "" +
 	"\x05email\x18\x03 \x01(\tR\x05email\x12\x1c\n" +
 	"\tgrantedBy\x18\x04 \x01(\tR\tgrantedBy\x12 \n" +
 	"\vgrantSource\x18\x05 \x01(\tR\vgrantSource\x12\x1c\n" +
-	"\tgrantedAt\x18\x06 \x01(\x03R\tgrantedAt\"\x92\x01\n" +
+	"\tgrantedAt\x18\x06 \x01(\x03R\tgrantedAt\"\x8c\x01\n" +
 	"\x16InviteUserToAppRequest\x12&\n" +
 	"\vpartitionId\x18\x01 \x01(\tB\x04ػ\x18\x01R\vpartitionId\x12\x14\n" +
-	"\x05appId\x18\x02 \x01(\tR\x05appId\x12\x1c\n" +
-	"\x06userId\x18\x03 \x01(\tB\x04ػ\x18\x02R\x06userId\x12\x1c\n" +
+	"\x05appId\x18\x02 \x01(\tR\x05appId\x12\x16\n" +
+	"\x06userId\x18\x03 \x01(\tR\x06userId\x12\x1c\n" +
 	"\tgrantedBy\x18\x04 \x01(\tR\tgrantedBy\"I\n" +
 	"\x17InviteUserToAppResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x14\n" +
-	"\x05error\x18\x02 \x01(\tR\x05error\"x\n" +
+	"\x05error\x18\x02 \x01(\tR\x05error\"r\n" +
 	"\x1aRevokeUserAppAccessRequest\x12&\n" +
 	"\vpartitionId\x18\x01 \x01(\tB\x04ػ\x18\x01R\vpartitionId\x12\x14\n" +
-	"\x05appId\x18\x02 \x01(\tR\x05appId\x12\x1c\n" +
-	"\x06userId\x18\x03 \x01(\tB\x04ػ\x18\x02R\x06userId\"M\n" +
+	"\x05appId\x18\x02 \x01(\tR\x05appId\x12\x16\n" +
+	"\x06userId\x18\x03 \x01(\tR\x06userId\"M\n" +
 	"\x1bRevokeUserAppAccessResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x14\n" +
 	"\x05error\x18\x02 \x01(\tR\x05error\"\x8d\x01\n" +

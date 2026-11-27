@@ -595,7 +595,7 @@ message CheckTrustedDeviceResponse {
 
 
 message ClearLockoutRequest {
-  string userId = 1 [(contracts.options.v1.caller) = CALLER_SUBJECT];
+  string userId = 1;
 }
 
 
@@ -683,7 +683,7 @@ message Get2FAStatusResponse {
 
 
 message GetLockoutStatusRequest {
-  string userId = 1 [(contracts.options.v1.caller) = CALLER_SUBJECT];
+  string userId = 1;
 }
 
 

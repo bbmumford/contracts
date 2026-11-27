@@ -651,7 +651,7 @@ message ListOrgGroupsRequest {
 
 message ListUserGroupsRequest {
   string partitionId = 1 [(contracts.options.v1.caller) = CALLER_PARTITION];
-  string userId = 2 [(contracts.options.v1.caller) = CALLER_SUBJECT];
+  string userId = 2;
 }
 
 message ListUserGroupsResponse {
@@ -858,7 +858,7 @@ message DeleteOrganizationResponse {
 
 
 message DeleteUserRequest {
-  string userId = 1 [(contracts.options.v1.caller) = CALLER_SUBJECT];
+  string userId = 1;
 }
 
 
@@ -914,7 +914,7 @@ message ListSubjectPartitionsResponse {
 }
 
 message GetUserEventsRequest {
-  string userId = 1 [(contracts.options.v1.caller) = CALLER_SUBJECT];
+  string userId = 1;
   int32 page = 2;
   int32 perPage = 3;
   string eventType = 4;
@@ -936,7 +936,7 @@ message GetUserEventsResponse {
 
 
 message GetUserRequest {
-  string userId = 1 [(contracts.options.v1.caller) = CALLER_SUBJECT];
+  string userId = 1;
 }
 
 
@@ -1088,7 +1088,7 @@ message UpdateOrganizationResponse {
 
 
 message UpdateUserRequest {
-  string userId = 1 [(contracts.options.v1.caller) = CALLER_SUBJECT];
+  string userId = 1;
   string name = 2;
   string email = 3;
 }
@@ -1214,7 +1214,7 @@ message DisableAppResponse {
 // ========== User Subscriptions Messages ==========
 
 message GetUserSubscriptionsRequest {
-  string userId = 1 [(contracts.options.v1.caller) = CALLER_SUBJECT];
+  string userId = 1;
 }
 
 message GetUserSubscriptionsResponse {
@@ -1460,7 +1460,7 @@ message AppUserGrant {
 message InviteUserToAppRequest {
   string partitionId = 1 [(contracts.options.v1.caller) = CALLER_PARTITION];
   string appId = 2;
-  string userId = 3 [(contracts.options.v1.caller) = CALLER_SUBJECT];       // user to invite
+  string userId = 3;       // user to invite
   string grantedBy = 4;    // admin userId performing the invite
 }
 
@@ -1472,7 +1472,7 @@ message InviteUserToAppResponse {
 message RevokeUserAppAccessRequest {
   string partitionId = 1 [(contracts.options.v1.caller) = CALLER_PARTITION];
   string appId = 2;
-  string userId = 3 [(contracts.options.v1.caller) = CALLER_SUBJECT];
+  string userId = 3;
 }
 
 message RevokeUserAppAccessResponse {

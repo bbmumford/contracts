@@ -4507,10 +4507,10 @@ const file_contracts_storage_v1_storage_proto_rawDesc = "" +
 	"\x1aAddDatastoreMemberResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12=\n" +
 	"\x06member\x18\x02 \x01(\v2%.contracts.storage.v1.DatastoreMemberR\x06member\x12\x14\n" +
-	"\x05error\x18\x03 \x01(\tR\x05error\"^\n" +
+	"\x05error\x18\x03 \x01(\tR\x05error\"X\n" +
 	"\x1cRemoveDatastoreMemberRequest\x12 \n" +
-	"\vdatastoreId\x18\x01 \x01(\tR\vdatastoreId\x12\x1c\n" +
-	"\x06userId\x18\x02 \x01(\tB\x04ػ\x18\x02R\x06userId\"O\n" +
+	"\vdatastoreId\x18\x01 \x01(\tR\vdatastoreId\x12\x16\n" +
+	"\x06userId\x18\x02 \x01(\tR\x06userId\"O\n" +
 	"\x1dRemoveDatastoreMemberResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x14\n" +
 	"\x05error\x18\x02 \x01(\tR\x05error\"?\n" +

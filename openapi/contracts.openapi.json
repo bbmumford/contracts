@@ -73,6 +73,17 @@
         },
         "type": "object"
       },
+      "contracts.auth.v1.ClearLockoutResponse": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
       "contracts.auth.v1.Configure2FARequest": {
         "properties": {
           "backupCodes": {
@@ -185,6 +196,21 @@
               "type": "string"
             },
             "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.auth.v1.GetLockoutStatusResponse": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "remainingSeconds": {
+            "format": "int32",
+            "type": "integer"
           }
         },
         "type": "object"
@@ -1933,6 +1959,17 @@
         },
         "type": "object"
       },
+      "contracts.executive.v1.DeletePlatformAdminResponse": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
       "contracts.executive.v1.DescribeOperationResponse": {
         "properties": {
           "error": {
@@ -2421,6 +2458,20 @@
         },
         "type": "object"
       },
+      "contracts.identity.v1.DeleteUserResponse": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
       "contracts.identity.v1.DirectoryProvider": {
         "properties": {
           "adminConsent": {
@@ -2648,6 +2699,70 @@
         },
         "type": "object"
       },
+      "contracts.identity.v1.GetUserEventsResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/contracts.identity.v1.Event"
+            },
+            "type": "array"
+          },
+          "error": {
+            "type": "string"
+          },
+          "page": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "perPage": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "total": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.GetUserResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/contracts.identity.v1.User"
+          },
+          "error": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.GetUserSubscriptionsResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/contracts.identity.v1.UserSubscription"
+            },
+            "type": "array"
+          },
+          "error": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
       "contracts.identity.v1.GlobalService": {
         "properties": {
           "accessModel": {
@@ -2744,8 +2859,7 @@
             "x-orbtr-caller": "CALLER_PARTITION"
           },
           "userId": {
-            "type": "string",
-            "x-orbtr-caller": "CALLER_SUBJECT"
+            "type": "string"
           }
         },
         "type": "object"
@@ -2958,6 +3072,17 @@
         },
         "type": "object"
       },
+      "contracts.identity.v1.ListUserGroupsResponse": {
+        "properties": {
+          "groupIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "contracts.identity.v1.ListUsersResponse": {
         "properties": {
           "data": {
@@ -3166,6 +3291,17 @@
           "data": {
             "$ref": "#/components/schemas/contracts.identity.v1.AppAccessRequest"
           },
+          "error": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.RevokeUserAppAccessResponse": {
+        "properties": {
           "error": {
             "type": "string"
           },
@@ -3497,6 +3633,34 @@
         },
         "type": "object"
       },
+      "contracts.identity.v1.UpdateUserRequest": {
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.UpdateUserResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/contracts.identity.v1.User"
+          },
+          "error": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
       "contracts.identity.v1.User": {
         "properties": {
           "createdAt": {
@@ -3514,6 +3678,42 @@
           },
           "updatedAt": {
             "format": "int64",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.UserSubscription": {
+        "properties": {
+          "amountCents": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "billingInterval": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "int64",
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "currentPeriodEnd": {
+            "format": "int64",
+            "type": "string"
+          },
+          "currentPeriodStart": {
+            "format": "int64",
+            "type": "string"
+          },
+          "productName": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "subscriptionId": {
             "type": "string"
           }
         },
@@ -5204,6 +5404,17 @@
         },
         "type": "object"
       },
+      "contracts.storage.v1.RemoveDatastoreMemberResponse": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
       "contracts.storage.v1.RenameDatastoreRequest": {
         "properties": {
           "datastoreId": {
@@ -6185,6 +6396,64 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/contracts.auth.v1.LockoutUserResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.auth.v1.AuthService"
+        ]
+      }
+    },
+    "/api/2fa/lockout/{userId}": {
+      "delete": {
+        "operationId": "AuthService_ClearLockout",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.auth.v1.ClearLockoutResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.auth.v1.AuthService"
+        ]
+      },
+      "get": {
+        "operationId": "AuthService_GetLockoutStatus",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.auth.v1.GetLockoutStatusResponse"
                 }
               }
             },
@@ -7436,6 +7705,36 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/contracts.executive.v1.CreatePlatformAdminResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.executive.v1.ExecutiveService"
+        ]
+      }
+    },
+    "/api/executive/admins/{userId}": {
+      "delete": {
+        "operationId": "ExecutiveService_DeletePlatformAdmin",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.executive.v1.DeletePlatformAdminResponse"
                 }
               }
             },
@@ -9080,6 +9379,44 @@
         ]
       }
     },
+    "/api/org/apps/{appId}/users/{userId}": {
+      "delete": {
+        "operationId": "IdentityService_RevokeUserAppAccess",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "appId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.RevokeUserAppAccessResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
     "/api/org/directory-sync/providers": {
       "get": {
         "operationId": "IdentityService_ListDirectoryProviders",
@@ -9430,6 +9767,36 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/contracts.identity.v1.UpdateRoleResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
+    "/api/org/users/{userId}/groups": {
+      "get": {
+        "operationId": "IdentityService_ListUserGroups",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.ListUserGroupsResponse"
                 }
               }
             },
@@ -10649,6 +11016,44 @@
         ]
       }
     },
+    "/api/storage/datastores/{datastoreId}/members/{userId}": {
+      "delete": {
+        "operationId": "StorageService_RemoveDatastoreMember",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "datastoreId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.storage.v1.RemoveDatastoreMemberResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.storage.v1.StorageService"
+        ]
+      }
+    },
     "/api/support/confirm/attachments": {
       "post": {
         "operationId": "SupportService_StageConfirmationAttachment",
@@ -11446,6 +11851,185 @@
         ]
       }
     },
+    "/api/users/{userId}": {
+      "delete": {
+        "operationId": "IdentityService_DeleteUser",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.DeleteUserResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      },
+      "get": {
+        "operationId": "IdentityService_GetUser",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.GetUserResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      },
+      "put": {
+        "operationId": "IdentityService_UpdateUser",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/contracts.identity.v1.UpdateUserRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.UpdateUserResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
+    "/api/users/{userId}/events": {
+      "get": {
+        "operationId": "IdentityService_GetUserEvents",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "perPage",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "eventType",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.GetUserEventsResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
+    "/api/users/{userId}/subscriptions": {
+      "get": {
+        "operationId": "IdentityService_GetUserSubscriptions",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.GetUserSubscriptionsResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
     "/auth": {
       "get": {
         "operationId": "AuthService_AuthFlow",
@@ -11547,51 +12131,5 @@
         ]
       }
     }
-  },
-  "x-orbtr-unstated": [
-    {
-      "method": "contracts.auth.v1.AuthService.ClearLockout",
-      "reason": "the path /api/2fa/lockout/{userId} cannot bind contracts.auth.v1.ClearLockoutRequest: {userId} binds userId, which the platform stamps from the proved caller (CALLER_SUBJECT)"
-    },
-    {
-      "method": "contracts.auth.v1.AuthService.GetLockoutStatus",
-      "reason": "the path /api/2fa/lockout/{userId} cannot bind contracts.auth.v1.GetLockoutStatusRequest: {userId} binds userId, which the platform stamps from the proved caller (CALLER_SUBJECT)"
-    },
-    {
-      "method": "contracts.executive.v1.ExecutiveService.DeletePlatformAdmin",
-      "reason": "the path /api/executive/admins/{userId} cannot bind contracts.executive.v1.DeletePlatformAdminRequest: {userId} binds userId, which the platform stamps from the proved caller (CALLER_SUBJECT)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.DeleteUser",
-      "reason": "the path /api/users/{userId} cannot bind contracts.identity.v1.DeleteUserRequest: {userId} binds userId, which the platform stamps from the proved caller (CALLER_SUBJECT)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.GetUser",
-      "reason": "the path /api/users/{userId} cannot bind contracts.identity.v1.GetUserRequest: {userId} binds userId, which the platform stamps from the proved caller (CALLER_SUBJECT)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.GetUserEvents",
-      "reason": "the path /api/users/{userId}/events cannot bind contracts.identity.v1.GetUserEventsRequest: {userId} binds userId, which the platform stamps from the proved caller (CALLER_SUBJECT)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.GetUserSubscriptions",
-      "reason": "the path /api/users/{userId}/subscriptions cannot bind contracts.identity.v1.GetUserSubscriptionsRequest: {userId} binds userId, which the platform stamps from the proved caller (CALLER_SUBJECT)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.ListUserGroups",
-      "reason": "the path /api/org/users/{userId}/groups cannot bind contracts.identity.v1.ListUserGroupsRequest: {userId} binds userId, which the platform stamps from the proved caller (CALLER_SUBJECT)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.RevokeUserAppAccess",
-      "reason": "the path /api/org/apps/{appId}/users/{userId} cannot bind contracts.identity.v1.RevokeUserAppAccessRequest: {userId} binds userId, which the platform stamps from the proved caller (CALLER_SUBJECT)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.UpdateUser",
-      "reason": "the path /api/users/{userId} cannot bind contracts.identity.v1.UpdateUserRequest: {userId} binds userId, which the platform stamps from the proved caller (CALLER_SUBJECT)"
-    },
-    {
-      "method": "contracts.storage.v1.StorageService.RemoveDatastoreMember",
-      "reason": "the path /api/storage/datastores/{datastoreId}/members/{userId} cannot bind contracts.storage.v1.RemoveDatastoreMemberRequest: {userId} binds userId, which the platform stamps from the proved caller (CALLER_SUBJECT)"
-    }
-  ]
+  }
 }

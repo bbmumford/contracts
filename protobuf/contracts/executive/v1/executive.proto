@@ -299,7 +299,7 @@ message ListPlatformAdminsResponse {
 }
 
 message DeletePlatformAdminRequest {
-  string userId = 1 [(contracts.options.v1.caller) = CALLER_SUBJECT];
+  string userId = 1;
 }
 
 message DeletePlatformAdminResponse {

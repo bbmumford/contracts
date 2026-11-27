@@ -380,3 +380,15 @@ func TestEveryRulesPathVariableNamesAField(t *testing.T) {
 		}
 	}
 }
+
+// TestEveryContractRuleIsStated generates contracts' document: no rule is left
+// out, so every route a server mounts from a rule is one the document states.
+func TestEveryContractRuleIsStated(t *testing.T) {
+	_, unstated, err := Document(ContractsInfo, Contracts())
+	if err != nil {
+		t.Fatalf("Document: %v", err)
+	}
+	for _, u := range unstated {
+		t.Errorf("%s: %s", u.Method, u.Reason)
+	}
+}

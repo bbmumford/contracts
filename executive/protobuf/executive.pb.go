@@ -2085,9 +2085,9 @@ const file_contracts_executive_v1_executive_proto_rawDesc = "" +
 	"\x1aListPlatformAdminsResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x14\n" +
 	"\x05error\x18\x02 \x01(\tR\x05error\x12A\n" +
-	"\x06admins\x18\x03 \x03(\v2).contracts.executive.v1.PlatformAdminInfoR\x06admins\":\n" +
-	"\x1aDeletePlatformAdminRequest\x12\x1c\n" +
-	"\x06userId\x18\x01 \x01(\tB\x04ػ\x18\x02R\x06userId\"M\n" +
+	"\x06admins\x18\x03 \x03(\v2).contracts.executive.v1.PlatformAdminInfoR\x06admins\"4\n" +
+	"\x1aDeletePlatformAdminRequest\x12\x16\n" +
+	"\x06userId\x18\x01 \x01(\tR\x06userId\"M\n" +
 	"\x1bDeletePlatformAdminResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x14\n" +
 	"\x05error\x18\x02 \x01(\tR\x05error2\x9e\v\n" +
