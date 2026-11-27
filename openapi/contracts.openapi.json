@@ -2194,6 +2194,38 @@
         },
         "type": "object"
       },
+      "contracts.identity.v1.AddIPAllowlistRequest": {
+        "properties": {
+          "cidr": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "partitionId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_PARTITION"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.AddIPAllowlistResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/contracts.identity.v1.IPAllowlistEntry"
+          },
+          "error": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
       "contracts.identity.v1.AppAccessRequest": {
         "properties": {
           "appId": {
@@ -2236,6 +2268,106 @@
         },
         "type": "object"
       },
+      "contracts.identity.v1.AppPolicy": {
+        "properties": {
+          "appId": {
+            "type": "string"
+          },
+          "config": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "int64",
+            "type": "string"
+          },
+          "partitionId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_PARTITION"
+          },
+          "policyMode": {
+            "type": "string"
+          },
+          "service": {
+            "$ref": "#/components/schemas/contracts.identity.v1.GlobalService"
+          },
+          "updatedAt": {
+            "format": "int64",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.AppUserGrant": {
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "grantSource": {
+            "type": "string"
+          },
+          "grantedAt": {
+            "format": "int64",
+            "type": "string"
+          },
+          "grantedBy": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_SUBJECT"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.CheckAppAccessResponse": {
+        "properties": {
+          "allowed": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.CreateRoleRequest": {
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "partitionId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_PARTITION"
+          },
+          "permissions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.CreateRoleResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/contracts.identity.v1.Role"
+          },
+          "error": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
       "contracts.identity.v1.CreateUserRequest": {
         "properties": {
           "email": {
@@ -2251,6 +2383,124 @@
         "properties": {
           "data": {
             "$ref": "#/components/schemas/contracts.identity.v1.User"
+          },
+          "error": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.DeleteOrganizationResponse": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.DeleteRoleResponse": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.DirectoryProvider": {
+        "properties": {
+          "adminConsent": {
+            "type": "boolean"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "lastError": {
+            "type": "string"
+          },
+          "lastSyncAt": {
+            "format": "int64",
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "providerId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "syncedGroups": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "syncedUsers": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "tenantId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_PARTITION"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.DisableAppResponse": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.DisconnectProviderResponse": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.EnableAppRequest": {
+        "properties": {
+          "appId": {
+            "type": "string"
+          },
+          "config": {
+            "type": "string"
+          },
+          "partitionId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_PARTITION"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.EnableAppResponse": {
+        "properties": {
+          "app": {
+            "$ref": "#/components/schemas/contracts.identity.v1.AppPolicy"
           },
           "error": {
             "type": "string"
@@ -2292,6 +2542,77 @@
           "userId": {
             "type": "string",
             "x-orbtr-caller": "CALLER_SUBJECT"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.ExternalGroup": {
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.GetAppPolicyResponse": {
+        "properties": {
+          "allowedGroups": {
+            "items": {
+              "$ref": "#/components/schemas/contracts.identity.v1.Group"
+            },
+            "type": "array"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/contracts.identity.v1.AppPolicy"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.GetDirectorySyncStatusResponse": {
+        "properties": {
+          "currentProvider": {
+            "type": "string"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/contracts.identity.v1.SyncHistoryEntry"
+            },
+            "type": "array"
+          },
+          "lastSyncAt": {
+            "format": "int64",
+            "type": "string"
+          },
+          "syncInProgress": {
+            "type": "boolean"
+          },
+          "totalSyncedGroups": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalSyncedUsers": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.GetOrganizationResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/contracts.identity.v1.Organisation"
+          },
+          "error": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
           }
         },
         "type": "object"
@@ -2353,6 +2674,93 @@
         },
         "type": "object"
       },
+      "contracts.identity.v1.Group": {
+        "properties": {
+          "createdAt": {
+            "format": "int64",
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "externalId": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "partitionId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_PARTITION"
+          },
+          "source": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "int64",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.IPAllowlistEntry": {
+        "properties": {
+          "cidr": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "int64",
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "entryId": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "partitionId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_PARTITION"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.InviteUserToAppRequest": {
+        "properties": {
+          "appId": {
+            "type": "string"
+          },
+          "grantedBy": {
+            "type": "string"
+          },
+          "partitionId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_PARTITION"
+          },
+          "userId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_SUBJECT"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.InviteUserToAppResponse": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
       "contracts.identity.v1.ListAppAccessRequestsResponse": {
         "properties": {
           "data": {
@@ -2367,6 +2775,57 @@
           "total": {
             "format": "int32",
             "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.ListAppUsersResponse": {
+        "properties": {
+          "directGrantCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "groupGrantCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "nextPageToken": {
+            "type": "string"
+          },
+          "totalUsers": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "users": {
+            "items": {
+              "$ref": "#/components/schemas/contracts.identity.v1.AppUserGrant"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.ListDirectoryProvidersResponse": {
+        "properties": {
+          "providers": {
+            "items": {
+              "$ref": "#/components/schemas/contracts.identity.v1.DirectoryProvider"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.ListEnabledAppsResponse": {
+        "properties": {
+          "apps": {
+            "items": {
+              "$ref": "#/components/schemas/contracts.identity.v1.AppPolicy"
+            },
+            "type": "array"
+          },
+          "nextPageToken": {
+            "type": "string"
           }
         },
         "type": "object"
@@ -2418,6 +2877,37 @@
         },
         "type": "object"
       },
+      "contracts.identity.v1.ListIPAllowlistResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/contracts.identity.v1.IPAllowlistEntry"
+            },
+            "type": "array"
+          },
+          "error": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.ListOrgGroupsResponse": {
+        "properties": {
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/contracts.identity.v1.Group"
+            },
+            "type": "array"
+          },
+          "nextPageToken": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "contracts.identity.v1.ListOrganizationsResponse": {
         "properties": {
           "data": {
@@ -2447,6 +2937,23 @@
           "totalPages": {
             "format": "int32",
             "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.ListRolesResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/contracts.identity.v1.Role"
+            },
+            "type": "array"
+          },
+          "error": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
           }
         },
         "type": "object"
@@ -2560,6 +3067,79 @@
         },
         "type": "object"
       },
+      "contracts.identity.v1.RemoveIPAllowlistResponse": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.RequestAppAccessRequest": {
+        "properties": {
+          "appId": {
+            "type": "string"
+          },
+          "partitionId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_PARTITION"
+          },
+          "requestedBy": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_SUBJECT"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.RequestAppAccessResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/contracts.identity.v1.AppAccessRequest"
+          },
+          "error": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.ResendOrgInvitationRequest": {
+        "properties": {
+          "invitationId": {
+            "type": "string"
+          },
+          "partitionId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_PARTITION"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.ResendOrgInvitationResponse": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
       "contracts.identity.v1.ReviewAppAccessRequestRequest": {
         "properties": {
           "approved": {
@@ -2595,6 +3175,262 @@
         },
         "type": "object"
       },
+      "contracts.identity.v1.Role": {
+        "properties": {
+          "createdAt": {
+            "format": "int64",
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "isSystem": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "partitionId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_PARTITION"
+          },
+          "permissions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "roleId": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "int64",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.SyncExternalGroupsRequest": {
+        "properties": {
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/contracts.identity.v1.ExternalGroup"
+            },
+            "type": "array"
+          },
+          "partitionId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_PARTITION"
+          },
+          "provider": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.SyncExternalGroupsResponse": {
+        "properties": {
+          "groupsRemoved": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "groupsSynced": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.SyncHistoryEntry": {
+        "properties": {
+          "changes": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "duration": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "groupsSynced": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "syncType": {
+            "type": "string"
+          },
+          "timestamp": {
+            "format": "int64",
+            "type": "string"
+          },
+          "usersSynced": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.TriggerDirectorySyncRequest": {
+        "properties": {
+          "fullSync": {
+            "type": "boolean"
+          },
+          "partitionId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_PARTITION"
+          },
+          "provider": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.TriggerDirectorySyncResponse": {
+        "properties": {
+          "duration": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "groupsSynced": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "usersAdded": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "usersSynced": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "usersUpdated": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.UpdateAppAccessRequest": {
+        "properties": {
+          "allowedGroupIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "appId": {
+            "type": "string"
+          },
+          "deniedGroupIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "partitionId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_PARTITION"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.UpdateAppAccessResponse": {
+        "properties": {
+          "rulesUpdated": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.UpdateAppConfigRequest": {
+        "properties": {
+          "appId": {
+            "type": "string"
+          },
+          "config": {
+            "type": "string"
+          },
+          "partitionId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_PARTITION"
+          },
+          "policyMode": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.UpdateAppConfigResponse": {
+        "properties": {
+          "app": {
+            "$ref": "#/components/schemas/contracts.identity.v1.AppPolicy"
+          },
+          "error": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.UpdateOrganizationRequest": {
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "allowedProviders": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "partitionId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_PARTITION"
+          },
+          "requireMfa": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.UpdateOrganizationResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/contracts.identity.v1.Organisation"
+          },
+          "error": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
       "contracts.identity.v1.UpdatePreferencesRequest": {
         "properties": {
           "preferences": {
@@ -2614,6 +3450,44 @@
       },
       "contracts.identity.v1.UpdatePreferencesResponse": {
         "properties": {
+          "error": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.UpdateRoleRequest": {
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "partitionId": {
+            "type": "string",
+            "x-orbtr-caller": "CALLER_PARTITION"
+          },
+          "permissions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "roleId": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "contracts.identity.v1.UpdateRoleResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/contracts.identity.v1.Role"
+          },
           "error": {
             "type": "string"
           },
@@ -7852,6 +8726,827 @@
         ]
       }
     },
+    "/api/org/apps": {
+      "get": {
+        "operationId": "IdentityService_ListEnabledApps",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "pageSize",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageToken",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.ListEnabledAppsResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      },
+      "post": {
+        "operationId": "IdentityService_EnableApp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/contracts.identity.v1.EnableAppRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.EnableAppResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
+    "/api/org/apps/{appId}": {
+      "delete": {
+        "operationId": "IdentityService_DisableApp",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "appId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.DisableAppResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      },
+      "put": {
+        "operationId": "IdentityService_UpdateAppConfig",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "appId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/contracts.identity.v1.UpdateAppConfigRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.UpdateAppConfigResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
+    "/api/org/apps/{appId}/access": {
+      "get": {
+        "operationId": "IdentityService_CheckAppAccess",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "appId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.CheckAppAccessResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      },
+      "put": {
+        "operationId": "IdentityService_UpdateAppAccess",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "appId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/contracts.identity.v1.UpdateAppAccessRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.UpdateAppAccessResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
+    "/api/org/apps/{appId}/policy": {
+      "get": {
+        "operationId": "IdentityService_GetAppPolicy",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "appId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.GetAppPolicyResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
+    "/api/org/apps/{appId}/request-access": {
+      "post": {
+        "operationId": "IdentityService_RequestAppAccess",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "appId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/contracts.identity.v1.RequestAppAccessRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.RequestAppAccessResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
+    "/api/org/apps/{appId}/users": {
+      "get": {
+        "operationId": "IdentityService_ListAppUsers",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "appId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageToken",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.ListAppUsersResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      },
+      "post": {
+        "operationId": "IdentityService_InviteUserToApp",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "appId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/contracts.identity.v1.InviteUserToAppRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.InviteUserToAppResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
+    "/api/org/directory-sync/providers": {
+      "get": {
+        "operationId": "IdentityService_ListDirectoryProviders",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.ListDirectoryProvidersResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
+    "/api/org/directory-sync/status": {
+      "get": {
+        "operationId": "IdentityService_GetDirectorySyncStatus",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.GetDirectorySyncStatusResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
+    "/api/org/directory-sync/trigger": {
+      "post": {
+        "operationId": "IdentityService_TriggerDirectorySync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/contracts.identity.v1.TriggerDirectorySyncRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.TriggerDirectorySyncResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
+    "/api/org/directory-sync/{provider}": {
+      "delete": {
+        "operationId": "IdentityService_DisconnectProvider",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "provider",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.DisconnectProviderResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
+    "/api/org/groups": {
+      "get": {
+        "operationId": "IdentityService_ListOrgGroups",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "pageSize",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageToken",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.ListOrgGroupsResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
+    "/api/org/groups/sync": {
+      "post": {
+        "operationId": "IdentityService_SyncExternalGroups",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/contracts.identity.v1.SyncExternalGroupsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.SyncExternalGroupsResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
+    "/api/org/ip-allowlist": {
+      "get": {
+        "operationId": "IdentityService_ListIPAllowlist",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.ListIPAllowlistResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      },
+      "post": {
+        "operationId": "IdentityService_AddIPAllowlist",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/contracts.identity.v1.AddIPAllowlistRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.AddIPAllowlistResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
+    "/api/org/ip-allowlist/{entryId}": {
+      "delete": {
+        "operationId": "IdentityService_RemoveIPAllowlist",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "entryId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.RemoveIPAllowlistResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
+    "/api/org/roles": {
+      "get": {
+        "operationId": "IdentityService_ListRoles",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.ListRolesResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      },
+      "post": {
+        "operationId": "IdentityService_CreateRole",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/contracts.identity.v1.CreateRoleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.CreateRoleResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
+    "/api/org/roles/{roleId}": {
+      "delete": {
+        "operationId": "IdentityService_DeleteRole",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roleId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.DeleteRoleResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      },
+      "put": {
+        "operationId": "IdentityService_UpdateRole",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roleId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/contracts.identity.v1.UpdateRoleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.UpdateRoleResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
+    "/api/organization": {
+      "delete": {
+        "operationId": "IdentityService_DeleteOrganization",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.DeleteOrganizationResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      },
+      "get": {
+        "operationId": "IdentityService_GetOrganization",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.GetOrganizationResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      },
+      "put": {
+        "operationId": "IdentityService_UpdateOrganization",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/contracts.identity.v1.UpdateOrganizationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.UpdateOrganizationResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
+    "/api/organization/invitations/{invitationId}/resend": {
+      "post": {
+        "operationId": "IdentityService_ResendOrgInvitation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "invitationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/contracts.identity.v1.ResendOrgInvitationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contracts.identity.v1.ResendOrgInvitationResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "contracts.identity.v1.IdentityService"
+        ]
+      }
+    },
     "/api/organizations": {
       "get": {
         "operationId": "IdentityService_ListOrganizations",
@@ -9856,63 +11551,19 @@
   "x-orbtr-unstated": [
     {
       "method": "contracts.auth.v1.AuthService.ClearLockout",
-      "reason": "the path /api/2fa/lockout/{userID} cannot bind contracts.auth.v1.ClearLockoutRequest: {userID} names no field (contracts.auth.v1.ClearLockoutRequest has no userID)"
+      "reason": "the path /api/2fa/lockout/{userId} cannot bind contracts.auth.v1.ClearLockoutRequest: {userId} binds userId, which the platform stamps from the proved caller (CALLER_SUBJECT)"
     },
     {
       "method": "contracts.auth.v1.AuthService.GetLockoutStatus",
-      "reason": "the path /api/2fa/lockout/{userID} cannot bind contracts.auth.v1.GetLockoutStatusRequest: {userID} names no field (contracts.auth.v1.GetLockoutStatusRequest has no userID)"
+      "reason": "the path /api/2fa/lockout/{userId} cannot bind contracts.auth.v1.GetLockoutStatusRequest: {userId} binds userId, which the platform stamps from the proved caller (CALLER_SUBJECT)"
     },
     {
       "method": "contracts.executive.v1.ExecutiveService.DeletePlatformAdmin",
       "reason": "the path /api/executive/admins/{userId} cannot bind contracts.executive.v1.DeletePlatformAdminRequest: {userId} binds userId, which the platform stamps from the proved caller (CALLER_SUBJECT)"
     },
     {
-      "method": "contracts.identity.v1.IdentityService.AddIPAllowlist",
-      "reason": "the path /api/org/{orgId}/ip-allowlist cannot bind contracts.identity.v1.AddIPAllowlistRequest: {orgId} names no field (contracts.identity.v1.AddIPAllowlistRequest has no orgId)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.CheckAppAccess",
-      "reason": "the path /api/org/{orgId}/apps/{appId}/access cannot bind contracts.identity.v1.CheckAppAccessRequest: {orgId} names no field (contracts.identity.v1.CheckAppAccessRequest has no orgId)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.CreateRole",
-      "reason": "the path /api/org/{orgId}/roles cannot bind contracts.identity.v1.CreateRoleRequest: {orgId} names no field (contracts.identity.v1.CreateRoleRequest has no orgId)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.DeleteOrganization",
-      "reason": "the path /api/organizations/{orgId} cannot bind contracts.identity.v1.DeleteOrganizationRequest: {orgId} names no field (contracts.identity.v1.DeleteOrganizationRequest has no orgId)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.DeleteRole",
-      "reason": "the path /api/org/{orgId}/roles/{roleId} cannot bind contracts.identity.v1.DeleteRoleRequest: {orgId} names no field (contracts.identity.v1.DeleteRoleRequest has no orgId)"
-    },
-    {
       "method": "contracts.identity.v1.IdentityService.DeleteUser",
       "reason": "the path /api/users/{userId} cannot bind contracts.identity.v1.DeleteUserRequest: {userId} binds userId, which the platform stamps from the proved caller (CALLER_SUBJECT)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.DisableApp",
-      "reason": "the path /api/org/{orgId}/apps/{appId} cannot bind contracts.identity.v1.DisableAppRequest: {orgId} names no field (contracts.identity.v1.DisableAppRequest has no orgId)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.DisconnectProvider",
-      "reason": "the path /api/org/{orgId}/directory-sync/{provider} cannot bind contracts.identity.v1.DisconnectProviderRequest: {orgId} names no field (contracts.identity.v1.DisconnectProviderRequest has no orgId)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.EnableApp",
-      "reason": "the path /api/org/{orgId}/apps cannot bind contracts.identity.v1.EnableAppRequest: {orgId} names no field (contracts.identity.v1.EnableAppRequest has no orgId)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.GetAppPolicy",
-      "reason": "the path /api/org/{orgId}/apps/{appId}/policy cannot bind contracts.identity.v1.GetAppPolicyRequest: {orgId} names no field (contracts.identity.v1.GetAppPolicyRequest has no orgId)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.GetDirectorySyncStatus",
-      "reason": "the path /api/org/{orgId}/directory-sync/status cannot bind contracts.identity.v1.GetDirectorySyncStatusRequest: {orgId} names no field (contracts.identity.v1.GetDirectorySyncStatusRequest has no orgId)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.GetOrganization",
-      "reason": "the path /api/organizations/{orgId} cannot bind contracts.identity.v1.GetOrganizationRequest: {orgId} names no field (contracts.identity.v1.GetOrganizationRequest has no orgId)"
     },
     {
       "method": "contracts.identity.v1.IdentityService.GetUser",
@@ -9927,76 +11578,12 @@
       "reason": "the path /api/users/{userId}/subscriptions cannot bind contracts.identity.v1.GetUserSubscriptionsRequest: {userId} binds userId, which the platform stamps from the proved caller (CALLER_SUBJECT)"
     },
     {
-      "method": "contracts.identity.v1.IdentityService.InviteUserToApp",
-      "reason": "the path /api/org/{orgId}/apps/{appId}/users cannot bind contracts.identity.v1.InviteUserToAppRequest: {orgId} names no field (contracts.identity.v1.InviteUserToAppRequest has no orgId)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.ListAppUsers",
-      "reason": "the path /api/org/{orgId}/apps/{appId}/users cannot bind contracts.identity.v1.ListAppUsersRequest: {orgId} names no field (contracts.identity.v1.ListAppUsersRequest has no orgId)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.ListDirectoryProviders",
-      "reason": "the path /api/org/{orgId}/directory-sync/providers cannot bind contracts.identity.v1.ListDirectoryProvidersRequest: {orgId} names no field (contracts.identity.v1.ListDirectoryProvidersRequest has no orgId)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.ListEnabledApps",
-      "reason": "the path /api/org/{orgId}/apps cannot bind contracts.identity.v1.ListEnabledAppsRequest: {orgId} names no field (contracts.identity.v1.ListEnabledAppsRequest has no orgId)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.ListIPAllowlist",
-      "reason": "the path /api/org/{orgId}/ip-allowlist cannot bind contracts.identity.v1.ListIPAllowlistRequest: {orgId} names no field (contracts.identity.v1.ListIPAllowlistRequest has no orgId)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.ListOrgGroups",
-      "reason": "the path /api/org/{orgId}/groups cannot bind contracts.identity.v1.ListOrgGroupsRequest: {orgId} names no field (contracts.identity.v1.ListOrgGroupsRequest has no orgId)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.ListRoles",
-      "reason": "the path /api/org/{orgId}/roles cannot bind contracts.identity.v1.ListRolesRequest: {orgId} names no field (contracts.identity.v1.ListRolesRequest has no orgId)"
-    },
-    {
       "method": "contracts.identity.v1.IdentityService.ListUserGroups",
-      "reason": "the path /api/org/{orgId}/users/{userId}/groups cannot bind contracts.identity.v1.ListUserGroupsRequest: {orgId} names no field (contracts.identity.v1.ListUserGroupsRequest has no orgId); {userId} binds userId, which the platform stamps from the proved caller (CALLER_SUBJECT)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.RemoveIPAllowlist",
-      "reason": "the path /api/org/{orgId}/ip-allowlist/{entryId} cannot bind contracts.identity.v1.RemoveIPAllowlistRequest: {orgId} names no field (contracts.identity.v1.RemoveIPAllowlistRequest has no orgId)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.RequestAppAccess",
-      "reason": "the path /api/org/{orgId}/apps/{appId}/request-access cannot bind contracts.identity.v1.RequestAppAccessRequest: {orgId} names no field (contracts.identity.v1.RequestAppAccessRequest has no orgId)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.ResendOrgInvitation",
-      "reason": "the path /api/organizations/{orgId}/invitations/{invitationId}/resend cannot bind contracts.identity.v1.ResendOrgInvitationRequest: {orgId} names no field (contracts.identity.v1.ResendOrgInvitationRequest has no orgId)"
+      "reason": "the path /api/org/users/{userId}/groups cannot bind contracts.identity.v1.ListUserGroupsRequest: {userId} binds userId, which the platform stamps from the proved caller (CALLER_SUBJECT)"
     },
     {
       "method": "contracts.identity.v1.IdentityService.RevokeUserAppAccess",
-      "reason": "the path /api/org/{orgId}/apps/{appId}/users/{userId} cannot bind contracts.identity.v1.RevokeUserAppAccessRequest: {orgId} names no field (contracts.identity.v1.RevokeUserAppAccessRequest has no orgId); {userId} binds userId, which the platform stamps from the proved caller (CALLER_SUBJECT)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.SyncExternalGroups",
-      "reason": "the path /api/org/{orgId}/groups/sync cannot bind contracts.identity.v1.SyncExternalGroupsRequest: {orgId} names no field (contracts.identity.v1.SyncExternalGroupsRequest has no orgId)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.TriggerDirectorySync",
-      "reason": "the path /api/org/{orgId}/directory-sync/trigger cannot bind contracts.identity.v1.TriggerDirectorySyncRequest: {orgId} names no field (contracts.identity.v1.TriggerDirectorySyncRequest has no orgId)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.UpdateAppAccess",
-      "reason": "the path /api/org/{orgId}/apps/{appId}/access cannot bind contracts.identity.v1.UpdateAppAccessRequest: {orgId} names no field (contracts.identity.v1.UpdateAppAccessRequest has no orgId)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.UpdateAppConfig",
-      "reason": "the path /api/org/{orgId}/apps/{appId} cannot bind contracts.identity.v1.UpdateAppConfigRequest: {orgId} names no field (contracts.identity.v1.UpdateAppConfigRequest has no orgId)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.UpdateOrganization",
-      "reason": "the path /api/organizations/{orgId} cannot bind contracts.identity.v1.UpdateOrganizationRequest: {orgId} names no field (contracts.identity.v1.UpdateOrganizationRequest has no orgId)"
-    },
-    {
-      "method": "contracts.identity.v1.IdentityService.UpdateRole",
-      "reason": "the path /api/org/{orgId}/roles/{roleId} cannot bind contracts.identity.v1.UpdateRoleRequest: {orgId} names no field (contracts.identity.v1.UpdateRoleRequest has no orgId)"
+      "reason": "the path /api/org/apps/{appId}/users/{userId} cannot bind contracts.identity.v1.RevokeUserAppAccessRequest: {userId} binds userId, which the platform stamps from the proved caller (CALLER_SUBJECT)"
     },
     {
       "method": "contracts.identity.v1.IdentityService.UpdateUser",

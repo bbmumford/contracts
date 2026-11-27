@@ -9999,8 +9999,8 @@ const file_contracts_auth_v1_auth_proto_rawDesc = "" +
 	"\x12CheckTrustedDevice\x12,.contracts.auth.v1.CheckTrustedDeviceRequest\x1a-.contracts.auth.v1.CheckTrustedDeviceResponse\"\x1f\x82\xd3\xe4\x93\x02\x19\x12\x17/api/2fa/trusted-device\x12\x8e\x01\n" +
 	"\x13CheckPendingSession\x12-.contracts.auth.v1.CheckPendingSessionRequest\x1a..contracts.auth.v1.CheckPendingSessionResponse\"\x18\x82\xd3\xe4\x93\x02\x12\x12\x10/api/2fa/pending\x12y\n" +
 	"\vLockoutUser\x12%.contracts.auth.v1.LockoutUserRequest\x1a&.contracts.auth.v1.LockoutUserResponse\"\x1b\x82\xd3\xe4\x93\x02\x15:\x01*\"\x10/api/2fa/lockout\x12\x82\x01\n" +
-	"\fClearLockout\x12&.contracts.auth.v1.ClearLockoutRequest\x1a'.contracts.auth.v1.ClearLockoutResponse\"!\x82\xd3\xe4\x93\x02\x1b*\x19/api/2fa/lockout/{userID}\x12\x8e\x01\n" +
-	"\x10GetLockoutStatus\x12*.contracts.auth.v1.GetLockoutStatusRequest\x1a+.contracts.auth.v1.GetLockoutStatusResponse\"!\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/2fa/lockout/{userID}\x12f\n" +
+	"\fClearLockout\x12&.contracts.auth.v1.ClearLockoutRequest\x1a'.contracts.auth.v1.ClearLockoutResponse\"!\x82\xd3\xe4\x93\x02\x1b*\x19/api/2fa/lockout/{userId}\x12\x8e\x01\n" +
+	"\x10GetLockoutStatus\x12*.contracts.auth.v1.GetLockoutStatusRequest\x1a+.contracts.auth.v1.GetLockoutStatusResponse\"!\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/2fa/lockout/{userId}\x12f\n" +
 	"\bAuthFlow\x12\".contracts.auth.v1.AuthFlowRequest\x1a#.contracts.auth.v1.AuthFlowResponse\"\x11\xc0\xbb\x18\x04\x82\xd3\xe4\x93\x02\a\x12\x05/auth\x12t\n" +
 	"\tAuthStart\x12#.contracts.auth.v1.AuthStartRequest\x1a$.contracts.auth.v1.AuthStartResponse\"\x1c\xc0\xbb\x18\x04\x82\xd3\xe4\x93\x02\x12\x12\x10/auth/{provider}\x12^\n" +
 	"\vMintSession\x12%.contracts.auth.v1.MintSessionRequest\x1a&.contracts.auth.v1.MintSessionResponse\"\x00\x12w\n" +

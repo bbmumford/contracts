@@ -80,14 +80,14 @@ service IdentityService {
   // Retrieve an organization by ID
   rpc GetOrganization(GetOrganizationRequest) returns (GetOrganizationResponse) {
     option (google.api.http) = {
-      get: "/api/organizations/{orgId}"
+      get: "/api/organization"
     };
   }
 
   // Update an existing organization
   rpc UpdateOrganization(UpdateOrganizationRequest) returns (UpdateOrganizationResponse) {
     option (google.api.http) = {
-      put: "/api/organizations/{orgId}"
+      put: "/api/organization"
       body: "*"
     };
   }
@@ -97,7 +97,7 @@ service IdentityService {
   // Sync external groups (Google/M365) to internal organisation groups
   rpc SyncExternalGroups(SyncExternalGroupsRequest) returns (SyncExternalGroupsResponse) {
     option (google.api.http) = {
-      post: "/api/org/{orgId}/groups/sync"
+      post: "/api/org/groups/sync"
       body: "*"
     };
   }
@@ -105,7 +105,7 @@ service IdentityService {
   // List groups for an organisation
   rpc ListOrgGroups(ListOrgGroupsRequest) returns (ListOrgGroupsResponse) {
     option (google.api.http) = {
-      get: "/api/org/{orgId}/groups"
+      get: "/api/org/groups"
     };
   }
 
@@ -114,7 +114,7 @@ service IdentityService {
   // deprovisioned user stops resolving to any group.
   rpc ListUserGroups(ListUserGroupsRequest) returns (ListUserGroupsResponse) {
     option (google.api.http) = {
-      get: "/api/org/{orgId}/users/{userId}/groups"
+      get: "/api/org/users/{userId}/groups"
     };
   }
 
@@ -123,14 +123,14 @@ service IdentityService {
   // Check if a user has access to a specific app
   rpc CheckAppAccess(CheckAppAccessRequest) returns (CheckAppAccessResponse) {
     option (google.api.http) = {
-      get: "/api/org/{orgId}/apps/{appId}/access"
+      get: "/api/org/apps/{appId}/access"
     };
   }
 
   // Update access rules for an app (e.g. assign group to app)
   rpc UpdateAppAccess(UpdateAppAccessRequest) returns (UpdateAppAccessResponse) {
     option (google.api.http) = {
-      put: "/api/org/{orgId}/apps/{appId}/access"
+      put: "/api/org/apps/{appId}/access"
       body: "*"
     };
   }
@@ -138,7 +138,7 @@ service IdentityService {
   // Delete an organization by ID
   rpc DeleteOrganization(DeleteOrganizationRequest) returns (DeleteOrganizationResponse) {
     option (google.api.http) = {
-      delete: "/api/organizations/{orgId}"
+      delete: "/api/organization"
     };
   }
 
@@ -154,14 +154,14 @@ service IdentityService {
   // List enabled apps for an organisation
   rpc ListEnabledApps(ListEnabledAppsRequest) returns (ListEnabledAppsResponse) {
     option (google.api.http) = {
-      get: "/api/org/{orgId}/apps"
+      get: "/api/org/apps"
     };
   }
 
   // Enable an app for an organisation (create policy)
   rpc EnableApp(EnableAppRequest) returns (EnableAppResponse) {
     option (google.api.http) = {
-      post: "/api/org/{orgId}/apps"
+      post: "/api/org/apps"
       body: "*"
     };
   }
@@ -169,14 +169,14 @@ service IdentityService {
   // Get app policy and access rules
   rpc GetAppPolicy(GetAppPolicyRequest) returns (GetAppPolicyResponse) {
     option (google.api.http) = {
-      get: "/api/org/{orgId}/apps/{appId}/policy"
+      get: "/api/org/apps/{appId}/policy"
     };
   }
 
   // Update app configuration/policy
   rpc UpdateAppConfig(UpdateAppConfigRequest) returns (UpdateAppConfigResponse) {
     option (google.api.http) = {
-      put: "/api/org/{orgId}/apps/{appId}"
+      put: "/api/org/apps/{appId}"
       body: "*"
     };
   }
@@ -184,7 +184,7 @@ service IdentityService {
   // Disable an app for an organisation (delete policy)
   rpc DisableApp(DisableAppRequest) returns (DisableAppResponse) {
     option (google.api.http) = {
-      delete: "/api/org/{orgId}/apps/{appId}"
+      delete: "/api/org/apps/{appId}"
     };
   }
 
@@ -193,7 +193,7 @@ service IdentityService {
   // Request access to an invite_required app for an organisation
   rpc RequestAppAccess(RequestAppAccessRequest) returns (RequestAppAccessResponse) {
     option (google.api.http) = {
-      post: "/api/org/{orgId}/apps/{appId}/request-access"
+      post: "/api/org/apps/{appId}/request-access"
       body: "*"
     };
   }
@@ -218,7 +218,7 @@ service IdentityService {
   // Invite a specific user to access an app within their org
   rpc InviteUserToApp(InviteUserToAppRequest) returns (InviteUserToAppResponse) {
     option (google.api.http) = {
-      post: "/api/org/{orgId}/apps/{appId}/users"
+      post: "/api/org/apps/{appId}/users"
       body: "*"
     };
   }
@@ -226,14 +226,14 @@ service IdentityService {
   // Revoke a specific user's direct app access
   rpc RevokeUserAppAccess(RevokeUserAppAccessRequest) returns (RevokeUserAppAccessResponse) {
     option (google.api.http) = {
-      delete: "/api/org/{orgId}/apps/{appId}/users/{userId}"
+      delete: "/api/org/apps/{appId}/users/{userId}"
     };
   }
 
   // List all users with access to an app (direct grants + group members with total count)
   rpc ListAppUsers(ListAppUsersRequest) returns (ListAppUsersResponse) {
     option (google.api.http) = {
-      get: "/api/org/{orgId}/apps/{appId}/users"
+      get: "/api/org/apps/{appId}/users"
     };
   }
 
@@ -272,7 +272,7 @@ service IdentityService {
   // Resend an invitation email
   rpc ResendOrgInvitation(ResendOrgInvitationRequest) returns (ResendOrgInvitationResponse) {
     option (google.api.http) = {
-      post: "/api/organizations/{orgId}/invitations/{invitationId}/resend"
+      post: "/api/organization/invitations/{invitationId}/resend"
       body: "*"
     };
   }
@@ -297,14 +297,14 @@ service IdentityService {
   // List roles defined for an organization
   rpc ListRoles(ListRolesRequest) returns (ListRolesResponse) {
     option (google.api.http) = {
-      get: "/api/org/{orgId}/roles"
+      get: "/api/org/roles"
     };
   }
 
   // Create a custom role for an organization
   rpc CreateRole(CreateRoleRequest) returns (CreateRoleResponse) {
     option (google.api.http) = {
-      post: "/api/org/{orgId}/roles"
+      post: "/api/org/roles"
       body: "*"
     };
   }
@@ -312,7 +312,7 @@ service IdentityService {
   // Update a role's name, description, or permissions
   rpc UpdateRole(UpdateRoleRequest) returns (UpdateRoleResponse) {
     option (google.api.http) = {
-      put: "/api/org/{orgId}/roles/{roleId}"
+      put: "/api/org/roles/{roleId}"
       body: "*"
     };
   }
@@ -320,7 +320,7 @@ service IdentityService {
   // Delete a custom role
   rpc DeleteRole(DeleteRoleRequest) returns (DeleteRoleResponse) {
     option (google.api.http) = {
-      delete: "/api/org/{orgId}/roles/{roleId}"
+      delete: "/api/org/roles/{roleId}"
     };
   }
 
@@ -346,14 +346,14 @@ service IdentityService {
   // List IP allowlist entries for an organization
   rpc ListIPAllowlist(ListIPAllowlistRequest) returns (ListIPAllowlistResponse) {
     option (google.api.http) = {
-      get: "/api/org/{orgId}/ip-allowlist"
+      get: "/api/org/ip-allowlist"
     };
   }
 
   // Add an IP address or CIDR to the org allowlist
   rpc AddIPAllowlist(AddIPAllowlistRequest) returns (AddIPAllowlistResponse) {
     option (google.api.http) = {
-      post: "/api/org/{orgId}/ip-allowlist"
+      post: "/api/org/ip-allowlist"
       body: "*"
     };
   }
@@ -361,7 +361,7 @@ service IdentityService {
   // Remove an IP allowlist entry
   rpc RemoveIPAllowlist(RemoveIPAllowlistRequest) returns (RemoveIPAllowlistResponse) {
     option (google.api.http) = {
-      delete: "/api/org/{orgId}/ip-allowlist/{entryId}"
+      delete: "/api/org/ip-allowlist/{entryId}"
     };
   }
 
@@ -402,21 +402,21 @@ service IdentityService {
   // Disconnect a directory provider from an organisation
   rpc DisconnectProvider(DisconnectProviderRequest) returns (DisconnectProviderResponse) {
     option (google.api.http) = {
-      delete: "/api/org/{orgId}/directory-sync/{provider}"
+      delete: "/api/org/directory-sync/{provider}"
     };
   }
 
   // List connected directory providers for an organisation
   rpc ListDirectoryProviders(ListDirectoryProvidersRequest) returns (ListDirectoryProvidersResponse) {
     option (google.api.http) = {
-      get: "/api/org/{orgId}/directory-sync/providers"
+      get: "/api/org/directory-sync/providers"
     };
   }
 
   // Trigger a directory sync for an organisation (manual or scheduled)
   rpc TriggerDirectorySync(TriggerDirectorySyncRequest) returns (TriggerDirectorySyncResponse) {
     option (google.api.http) = {
-      post: "/api/org/{orgId}/directory-sync/trigger"
+      post: "/api/org/directory-sync/trigger"
       body: "*"
     };
   }
@@ -424,7 +424,7 @@ service IdentityService {
   // Get directory sync status and history for an organisation
   rpc GetDirectorySyncStatus(GetDirectorySyncStatusRequest) returns (GetDirectorySyncStatusResponse) {
     option (google.api.http) = {
-      get: "/api/org/{orgId}/directory-sync/status"
+      get: "/api/org/directory-sync/status"
     };
   }
 

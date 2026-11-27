@@ -334,14 +334,14 @@ service AuthService {
   // Clear user lockout (admin/service operation)
   rpc ClearLockout(ClearLockoutRequest) returns (ClearLockoutResponse) {
     option (google.api.http) = {
-      delete: "/api/2fa/lockout/{userID}"
+      delete: "/api/2fa/lockout/{userId}"
     };
   }
 
   // Check user lockout status
   rpc GetLockoutStatus(GetLockoutStatusRequest) returns (GetLockoutStatusResponse) {
     option (google.api.http) = {
-      get: "/api/2fa/lockout/{userID}"
+      get: "/api/2fa/lockout/{userId}"
     };
   }
 

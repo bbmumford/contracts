@@ -352,3 +352,31 @@ func TestAMethodWithNoRuleIsLeftOut(t *testing.T) {
 		t.Errorf("a method with no rule is listed as left out: %v", reasons)
 	}
 }
+
+// TestEveryRulesPathVariableNamesAField reads every google.api.http rule of
+// contracts' methods: each path variable names a field of the method's request,
+// so a route a server mounts from the rule fills a field the handler reads.
+func TestEveryRulesPathVariableNamesAField(t *testing.T) {
+	for _, fd := range Contracts() {
+		services := fd.Services()
+		for i := 0; i < services.Len(); i++ {
+			methods := services.Get(i).Methods()
+			for j := 0; j < methods.Len(); j++ {
+				m := methods.Get(j)
+				rule := httpRule(m)
+				if rule == nil {
+					continue
+				}
+				_, path, err := pattern(rule)
+				if err != nil {
+					continue
+				}
+				for _, match := range pathParam.FindAllStringSubmatch(path, -1) {
+					if _, err := fieldPath(m.Input(), match[1]); err != nil && strings.Contains(err.Error(), "names no field") {
+						t.Errorf("%s: %s: {%s} %v", m.FullName(), path, match[1], err)
+					}
+				}
+			}
+		}
+	}
+}

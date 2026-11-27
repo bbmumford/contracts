@@ -11743,7 +11743,7 @@ const file_contracts_identity_v1_identity_proto_rawDesc = "" +
 	"\x1bPARTITION_STATE_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16PARTITION_STATE_ACTIVE\x10\x01\x12\x1d\n" +
 	"\x19PARTITION_STATE_SUSPENDED\x10\x02\x12\x1b\n" +
-	"\x17PARTITION_STATE_DELETED\x10\x032\xfaS\n" +
+	"\x17PARTITION_STATE_DELETED\x10\x032\x8cR\n" +
 	"\x0fIdentityService\x12x\n" +
 	"\n" +
 	"CreateUser\x12(.contracts.identity.v1.CreateUserRequest\x1a).contracts.identity.v1.CreateUserResponse\"\x15\x82\xd3\xe4\x93\x02\x0f:\x01*\"\n" +
@@ -11758,28 +11758,28 @@ const file_contracts_identity_v1_identity_proto_rawDesc = "" +
 	"\x0eGetUserByEmail\x12,.contracts.identity.v1.GetUserByEmailRequest\x1a-.contracts.identity.v1.GetUserByEmailResponse\"\x1b\x82\xd3\xe4\x93\x02\x15\x12\x13/api/users/by-email\x12\x84\x01\n" +
 	"\x15ListSubjectPartitions\x123.contracts.identity.v1.ListSubjectPartitionsRequest\x1a4.contracts.identity.v1.ListSubjectPartitionsResponse\"\x00\x12r\n" +
 	"\x0fCreatePartition\x12-.contracts.identity.v1.CreatePartitionRequest\x1a..contracts.identity.v1.CreatePartitionResponse\"\x00\x12\x92\x01\n" +
-	"\x11ListOrganizations\x12/.contracts.identity.v1.ListOrganizationsRequest\x1a0.contracts.identity.v1.ListOrganizationsResponse\"\x1a\x82\xd3\xe4\x93\x02\x14\x12\x12/api/organizations\x12\x94\x01\n" +
-	"\x0fGetOrganization\x12-.contracts.identity.v1.GetOrganizationRequest\x1a..contracts.identity.v1.GetOrganizationResponse\"\"\x82\xd3\xe4\x93\x02\x1c\x12\x1a/api/organizations/{orgId}\x12\xa0\x01\n" +
-	"\x12UpdateOrganization\x120.contracts.identity.v1.UpdateOrganizationRequest\x1a1.contracts.identity.v1.UpdateOrganizationResponse\"%\x82\xd3\xe4\x93\x02\x1f:\x01*\x1a\x1a/api/organizations/{orgId}\x12\xa2\x01\n" +
-	"\x12SyncExternalGroups\x120.contracts.identity.v1.SyncExternalGroupsRequest\x1a1.contracts.identity.v1.SyncExternalGroupsResponse\"'\x82\xd3\xe4\x93\x02!:\x01*\"\x1c/api/org/{orgId}/groups/sync\x12\x8b\x01\n" +
-	"\rListOrgGroups\x12+.contracts.identity.v1.ListOrgGroupsRequest\x1a,.contracts.identity.v1.ListOrgGroupsResponse\"\x1f\x82\xd3\xe4\x93\x02\x19\x12\x17/api/org/{orgId}/groups\x12\x9d\x01\n" +
-	"\x0eListUserGroups\x12,.contracts.identity.v1.ListUserGroupsRequest\x1a-.contracts.identity.v1.ListUserGroupsResponse\".\x82\xd3\xe4\x93\x02(\x12&/api/org/{orgId}/users/{userId}/groups\x12\x9b\x01\n" +
-	"\x0eCheckAppAccess\x12,.contracts.identity.v1.CheckAppAccessRequest\x1a-.contracts.identity.v1.CheckAppAccessResponse\",\x82\xd3\xe4\x93\x02&\x12$/api/org/{orgId}/apps/{appId}/access\x12\xa1\x01\n" +
-	"\x0fUpdateAppAccess\x12-.contracts.identity.v1.UpdateAppAccessRequest\x1a..contracts.identity.v1.UpdateAppAccessResponse\"/\x82\xd3\xe4\x93\x02):\x01*\x1a$/api/org/{orgId}/apps/{appId}/access\x12\x9d\x01\n" +
-	"\x12DeleteOrganization\x120.contracts.identity.v1.DeleteOrganizationRequest\x1a1.contracts.identity.v1.DeleteOrganizationResponse\"\"\x82\xd3\xe4\x93\x02\x1c*\x1a/api/organizations/{orgId}\x12\x90\x01\n" +
-	"\x12ListGlobalServices\x120.contracts.identity.v1.ListGlobalServicesRequest\x1a1.contracts.identity.v1.ListGlobalServicesResponse\"\x15\x82\xd3\xe4\x93\x02\x0f\x12\r/api/services\x12\x8f\x01\n" +
-	"\x0fListEnabledApps\x12-.contracts.identity.v1.ListEnabledAppsRequest\x1a..contracts.identity.v1.ListEnabledAppsResponse\"\x1d\x82\xd3\xe4\x93\x02\x17\x12\x15/api/org/{orgId}/apps\x12\x80\x01\n" +
-	"\tEnableApp\x12'.contracts.identity.v1.EnableAppRequest\x1a(.contracts.identity.v1.EnableAppResponse\" \x82\xd3\xe4\x93\x02\x1a:\x01*\"\x15/api/org/{orgId}/apps\x12\x95\x01\n" +
-	"\fGetAppPolicy\x12*.contracts.identity.v1.GetAppPolicyRequest\x1a+.contracts.identity.v1.GetAppPolicyResponse\",\x82\xd3\xe4\x93\x02&\x12$/api/org/{orgId}/apps/{appId}/policy\x12\x9a\x01\n" +
-	"\x0fUpdateAppConfig\x12-.contracts.identity.v1.UpdateAppConfigRequest\x1a..contracts.identity.v1.UpdateAppConfigResponse\"(\x82\xd3\xe4\x93\x02\":\x01*\x1a\x1d/api/org/{orgId}/apps/{appId}\x12\x88\x01\n" +
+	"\x11ListOrganizations\x12/.contracts.identity.v1.ListOrganizationsRequest\x1a0.contracts.identity.v1.ListOrganizationsResponse\"\x1a\x82\xd3\xe4\x93\x02\x14\x12\x12/api/organizations\x12\x8b\x01\n" +
+	"\x0fGetOrganization\x12-.contracts.identity.v1.GetOrganizationRequest\x1a..contracts.identity.v1.GetOrganizationResponse\"\x19\x82\xd3\xe4\x93\x02\x13\x12\x11/api/organization\x12\x97\x01\n" +
+	"\x12UpdateOrganization\x120.contracts.identity.v1.UpdateOrganizationRequest\x1a1.contracts.identity.v1.UpdateOrganizationResponse\"\x1c\x82\xd3\xe4\x93\x02\x16:\x01*\x1a\x11/api/organization\x12\x9a\x01\n" +
+	"\x12SyncExternalGroups\x120.contracts.identity.v1.SyncExternalGroupsRequest\x1a1.contracts.identity.v1.SyncExternalGroupsResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/api/org/groups/sync\x12\x83\x01\n" +
+	"\rListOrgGroups\x12+.contracts.identity.v1.ListOrgGroupsRequest\x1a,.contracts.identity.v1.ListOrgGroupsResponse\"\x17\x82\xd3\xe4\x93\x02\x11\x12\x0f/api/org/groups\x12\x95\x01\n" +
+	"\x0eListUserGroups\x12,.contracts.identity.v1.ListUserGroupsRequest\x1a-.contracts.identity.v1.ListUserGroupsResponse\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/org/users/{userId}/groups\x12\x93\x01\n" +
+	"\x0eCheckAppAccess\x12,.contracts.identity.v1.CheckAppAccessRequest\x1a-.contracts.identity.v1.CheckAppAccessResponse\"$\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/org/apps/{appId}/access\x12\x99\x01\n" +
+	"\x0fUpdateAppAccess\x12-.contracts.identity.v1.UpdateAppAccessRequest\x1a..contracts.identity.v1.UpdateAppAccessResponse\"'\x82\xd3\xe4\x93\x02!:\x01*\x1a\x1c/api/org/apps/{appId}/access\x12\x94\x01\n" +
+	"\x12DeleteOrganization\x120.contracts.identity.v1.DeleteOrganizationRequest\x1a1.contracts.identity.v1.DeleteOrganizationResponse\"\x19\x82\xd3\xe4\x93\x02\x13*\x11/api/organization\x12\x90\x01\n" +
+	"\x12ListGlobalServices\x120.contracts.identity.v1.ListGlobalServicesRequest\x1a1.contracts.identity.v1.ListGlobalServicesResponse\"\x15\x82\xd3\xe4\x93\x02\x0f\x12\r/api/services\x12\x87\x01\n" +
+	"\x0fListEnabledApps\x12-.contracts.identity.v1.ListEnabledAppsRequest\x1a..contracts.identity.v1.ListEnabledAppsResponse\"\x15\x82\xd3\xe4\x93\x02\x0f\x12\r/api/org/apps\x12x\n" +
+	"\tEnableApp\x12'.contracts.identity.v1.EnableAppRequest\x1a(.contracts.identity.v1.EnableAppResponse\"\x18\x82\xd3\xe4\x93\x02\x12:\x01*\"\r/api/org/apps\x12\x8d\x01\n" +
+	"\fGetAppPolicy\x12*.contracts.identity.v1.GetAppPolicyRequest\x1a+.contracts.identity.v1.GetAppPolicyResponse\"$\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/org/apps/{appId}/policy\x12\x92\x01\n" +
+	"\x0fUpdateAppConfig\x12-.contracts.identity.v1.UpdateAppConfigRequest\x1a..contracts.identity.v1.UpdateAppConfigResponse\" \x82\xd3\xe4\x93\x02\x1a:\x01*\x1a\x15/api/org/apps/{appId}\x12\x80\x01\n" +
 	"\n" +
-	"DisableApp\x12(.contracts.identity.v1.DisableAppRequest\x1a).contracts.identity.v1.DisableAppResponse\"%\x82\xd3\xe4\x93\x02\x1f*\x1d/api/org/{orgId}/apps/{appId}\x12\xac\x01\n" +
-	"\x10RequestAppAccess\x12..contracts.identity.v1.RequestAppAccessRequest\x1a/.contracts.identity.v1.RequestAppAccessResponse\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/org/{orgId}/apps/{appId}/request-access\x12\xa5\x01\n" +
+	"DisableApp\x12(.contracts.identity.v1.DisableAppRequest\x1a).contracts.identity.v1.DisableAppResponse\"\x1d\x82\xd3\xe4\x93\x02\x17*\x15/api/org/apps/{appId}\x12\xa4\x01\n" +
+	"\x10RequestAppAccess\x12..contracts.identity.v1.RequestAppAccessRequest\x1a/.contracts.identity.v1.RequestAppAccessResponse\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/org/apps/{appId}/request-access\x12\xa5\x01\n" +
 	"\x15ListAppAccessRequests\x123.contracts.identity.v1.ListAppAccessRequestsRequest\x1a4.contracts.identity.v1.ListAppAccessRequestsResponse\"!\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/apps/access-requests\x12\xb7\x01\n" +
-	"\x16ReviewAppAccessRequest\x124.contracts.identity.v1.ReviewAppAccessRequestRequest\x1a5.contracts.identity.v1.ReviewAppAccessRequestResponse\"0\x82\xd3\xe4\x93\x02*:\x01*\x1a%/api/apps/access-requests/{requestId}\x12\xa0\x01\n" +
-	"\x0fInviteUserToApp\x12-.contracts.identity.v1.InviteUserToAppRequest\x1a..contracts.identity.v1.InviteUserToAppResponse\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/org/{orgId}/apps/{appId}/users\x12\xb2\x01\n" +
-	"\x13RevokeUserAppAccess\x121.contracts.identity.v1.RevokeUserAppAccessRequest\x1a2.contracts.identity.v1.RevokeUserAppAccessResponse\"4\x82\xd3\xe4\x93\x02.*,/api/org/{orgId}/apps/{appId}/users/{userId}\x12\x94\x01\n" +
-	"\fListAppUsers\x12*.contracts.identity.v1.ListAppUsersRequest\x1a+.contracts.identity.v1.ListAppUsersResponse\"+\x82\xd3\xe4\x93\x02%\x12#/api/org/{orgId}/apps/{appId}/users\x12c\n" +
+	"\x16ReviewAppAccessRequest\x124.contracts.identity.v1.ReviewAppAccessRequestRequest\x1a5.contracts.identity.v1.ReviewAppAccessRequestResponse\"0\x82\xd3\xe4\x93\x02*:\x01*\x1a%/api/apps/access-requests/{requestId}\x12\x98\x01\n" +
+	"\x0fInviteUserToApp\x12-.contracts.identity.v1.InviteUserToAppRequest\x1a..contracts.identity.v1.InviteUserToAppResponse\"&\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/api/org/apps/{appId}/users\x12\xaa\x01\n" +
+	"\x13RevokeUserAppAccess\x121.contracts.identity.v1.RevokeUserAppAccessRequest\x1a2.contracts.identity.v1.RevokeUserAppAccessResponse\",\x82\xd3\xe4\x93\x02&*$/api/org/apps/{appId}/users/{userId}\x12\x8c\x01\n" +
+	"\fListAppUsers\x12*.contracts.identity.v1.ListAppUsersRequest\x1a+.contracts.identity.v1.ListAppUsersResponse\"#\x82\xd3\xe4\x93\x02\x1d\x12\x1b/api/org/apps/{appId}/users\x12c\n" +
 	"\n" +
 	"AddSubject\x12(.contracts.identity.v1.AddSubjectRequest\x1a).contracts.identity.v1.AddSubjectResponse\"\x00\x12i\n" +
 	"\fListSubjects\x12*.contracts.identity.v1.ListSubjectsRequest\x1a+.contracts.identity.v1.ListSubjectsResponse\"\x00\x12l\n" +
@@ -11787,32 +11787,32 @@ const file_contracts_identity_v1_identity_proto_rawDesc = "" +
 	"\x10SetSubjectStatus\x12..contracts.identity.v1.SetSubjectStatusRequest\x1a/.contracts.identity.v1.SetSubjectStatusResponse\"\x00\x12l\n" +
 	"\rInviteSubject\x12+.contracts.identity.v1.InviteSubjectRequest\x1a,.contracts.identity.v1.InviteSubjectResponse\"\x00\x12r\n" +
 	"\x0fListInvitations\x12-.contracts.identity.v1.ListInvitationsRequest\x1a..contracts.identity.v1.ListInvitationsResponse\"\x00\x12u\n" +
-	"\x10RevokeInvitation\x12..contracts.identity.v1.RevokeInvitationRequest\x1a/.contracts.identity.v1.RevokeInvitationResponse\"\x00\x12\xc5\x01\n" +
-	"\x13ResendOrgInvitation\x121.contracts.identity.v1.ResendOrgInvitationRequest\x1a2.contracts.identity.v1.ResendOrgInvitationResponse\"G\x82\xd3\xe4\x93\x02A:\x01*\"</api/organizations/{orgId}/invitations/{invitationId}/resend\x12u\n" +
+	"\x10RevokeInvitation\x12..contracts.identity.v1.RevokeInvitationRequest\x1a/.contracts.identity.v1.RevokeInvitationResponse\"\x00\x12\xbc\x01\n" +
+	"\x13ResendOrgInvitation\x121.contracts.identity.v1.ResendOrgInvitationRequest\x1a2.contracts.identity.v1.ResendOrgInvitationResponse\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/organization/invitations/{invitationId}/resend\x12u\n" +
 	"\x10AcceptInvitation\x12..contracts.identity.v1.AcceptInvitationRequest\x1a/.contracts.identity.v1.AcceptInvitationResponse\"\x00\x12\xaa\x01\n" +
-	"\x14GetUserSubscriptions\x122.contracts.identity.v1.GetUserSubscriptionsRequest\x1a3.contracts.identity.v1.GetUserSubscriptionsResponse\")\x82\xd3\xe4\x93\x02#\x12!/api/users/{userId}/subscriptions\x12~\n" +
-	"\tListRoles\x12'.contracts.identity.v1.ListRolesRequest\x1a(.contracts.identity.v1.ListRolesResponse\"\x1e\x82\xd3\xe4\x93\x02\x18\x12\x16/api/org/{orgId}/roles\x12\x84\x01\n" +
+	"\x14GetUserSubscriptions\x122.contracts.identity.v1.GetUserSubscriptionsRequest\x1a3.contracts.identity.v1.GetUserSubscriptionsResponse\")\x82\xd3\xe4\x93\x02#\x12!/api/users/{userId}/subscriptions\x12v\n" +
+	"\tListRoles\x12'.contracts.identity.v1.ListRolesRequest\x1a(.contracts.identity.v1.ListRolesResponse\"\x16\x82\xd3\xe4\x93\x02\x10\x12\x0e/api/org/roles\x12|\n" +
 	"\n" +
-	"CreateRole\x12(.contracts.identity.v1.CreateRoleRequest\x1a).contracts.identity.v1.CreateRoleResponse\"!\x82\xd3\xe4\x93\x02\x1b:\x01*\"\x16/api/org/{orgId}/roles\x12\x8d\x01\n" +
+	"CreateRole\x12(.contracts.identity.v1.CreateRoleRequest\x1a).contracts.identity.v1.CreateRoleResponse\"\x19\x82\xd3\xe4\x93\x02\x13:\x01*\"\x0e/api/org/roles\x12\x85\x01\n" +
 	"\n" +
-	"UpdateRole\x12(.contracts.identity.v1.UpdateRoleRequest\x1a).contracts.identity.v1.UpdateRoleResponse\"*\x82\xd3\xe4\x93\x02$:\x01*\x1a\x1f/api/org/{orgId}/roles/{roleId}\x12\x8a\x01\n" +
+	"UpdateRole\x12(.contracts.identity.v1.UpdateRoleRequest\x1a).contracts.identity.v1.UpdateRoleResponse\"\"\x82\xd3\xe4\x93\x02\x1c:\x01*\x1a\x17/api/org/roles/{roleId}\x12\x82\x01\n" +
 	"\n" +
-	"DeleteRole\x12(.contracts.identity.v1.DeleteRoleRequest\x1a).contracts.identity.v1.DeleteRoleResponse\"'\x82\xd3\xe4\x93\x02!*\x1f/api/org/{orgId}/roles/{roleId}\x12\x87\x01\n" +
+	"DeleteRole\x12(.contracts.identity.v1.DeleteRoleRequest\x1a).contracts.identity.v1.DeleteRoleResponse\"\x1f\x82\xd3\xe4\x93\x02\x19*\x17/api/org/roles/{roleId}\x12\x87\x01\n" +
 	"\x0eGetPreferences\x12,.contracts.identity.v1.GetPreferencesRequest\x1a-.contracts.identity.v1.GetPreferencesResponse\"\x18\x82\xd3\xe4\x93\x02\x12\x12\x10/api/preferences\x12\x93\x01\n" +
-	"\x11UpdatePreferences\x12/.contracts.identity.v1.UpdatePreferencesRequest\x1a0.contracts.identity.v1.UpdatePreferencesResponse\"\x1b\x82\xd3\xe4\x93\x02\x15:\x01*\x1a\x10/api/preferences\x12\x97\x01\n" +
-	"\x0fListIPAllowlist\x12-.contracts.identity.v1.ListIPAllowlistRequest\x1a..contracts.identity.v1.ListIPAllowlistResponse\"%\x82\xd3\xe4\x93\x02\x1f\x12\x1d/api/org/{orgId}/ip-allowlist\x12\x97\x01\n" +
-	"\x0eAddIPAllowlist\x12,.contracts.identity.v1.AddIPAllowlistRequest\x1a-.contracts.identity.v1.AddIPAllowlistResponse\"(\x82\xd3\xe4\x93\x02\":\x01*\"\x1d/api/org/{orgId}/ip-allowlist\x12\xa7\x01\n" +
-	"\x11RemoveIPAllowlist\x12/.contracts.identity.v1.RemoveIPAllowlistRequest\x1a0.contracts.identity.v1.RemoveIPAllowlistResponse\"/\x82\xd3\xe4\x93\x02)*'/api/org/{orgId}/ip-allowlist/{entryId}\x12q\n" +
+	"\x11UpdatePreferences\x12/.contracts.identity.v1.UpdatePreferencesRequest\x1a0.contracts.identity.v1.UpdatePreferencesResponse\"\x1b\x82\xd3\xe4\x93\x02\x15:\x01*\x1a\x10/api/preferences\x12\x8f\x01\n" +
+	"\x0fListIPAllowlist\x12-.contracts.identity.v1.ListIPAllowlistRequest\x1a..contracts.identity.v1.ListIPAllowlistResponse\"\x1d\x82\xd3\xe4\x93\x02\x17\x12\x15/api/org/ip-allowlist\x12\x8f\x01\n" +
+	"\x0eAddIPAllowlist\x12,.contracts.identity.v1.AddIPAllowlistRequest\x1a-.contracts.identity.v1.AddIPAllowlistResponse\" \x82\xd3\xe4\x93\x02\x1a:\x01*\"\x15/api/org/ip-allowlist\x12\x9f\x01\n" +
+	"\x11RemoveIPAllowlist\x12/.contracts.identity.v1.RemoveIPAllowlistRequest\x1a0.contracts.identity.v1.RemoveIPAllowlistResponse\"'\x82\xd3\xe4\x93\x02!*\x1f/api/org/ip-allowlist/{entryId}\x12q\n" +
 	"\bLogEvent\x12&.contracts.identity.v1.LogEventRequest\x1a'.contracts.identity.v1.LogEventResponse\"\x14\x82\xd3\xe4\x93\x02\x0e:\x01*\"\t/api/logs\x12v\n" +
 	"\n" +
 	"ListEvents\x12(.contracts.identity.v1.ListEventsRequest\x1a).contracts.identity.v1.ListEventsResponse\"\x13\x82\xd3\xe4\x93\x02\r\x12\v/api/events\x12\x8e\x01\n" +
 	"\rGetUserEvents\x12+.contracts.identity.v1.GetUserEventsRequest\x1a,.contracts.identity.v1.GetUserEventsResponse\"\"\x82\xd3\xe4\x93\x02\x1c\x12\x1a/api/users/{userId}/events\x12\x81\x01\n" +
 	"\x14InitiateAdminConsent\x122.contracts.identity.v1.InitiateAdminConsentRequest\x1a3.contracts.identity.v1.InitiateAdminConsentResponse\"\x00\x12\x81\x01\n" +
-	"\x14CompleteAdminConsent\x122.contracts.identity.v1.CompleteAdminConsentRequest\x1a3.contracts.identity.v1.CompleteAdminConsentResponse\"\x00\x12\xad\x01\n" +
-	"\x12DisconnectProvider\x120.contracts.identity.v1.DisconnectProviderRequest\x1a1.contracts.identity.v1.DisconnectProviderResponse\"2\x82\xd3\xe4\x93\x02,**/api/org/{orgId}/directory-sync/{provider}\x12\xb8\x01\n" +
-	"\x16ListDirectoryProviders\x124.contracts.identity.v1.ListDirectoryProvidersRequest\x1a5.contracts.identity.v1.ListDirectoryProvidersResponse\"1\x82\xd3\xe4\x93\x02+\x12)/api/org/{orgId}/directory-sync/providers\x12\xb3\x01\n" +
-	"\x14TriggerDirectorySync\x122.contracts.identity.v1.TriggerDirectorySyncRequest\x1a3.contracts.identity.v1.TriggerDirectorySyncResponse\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/org/{orgId}/directory-sync/trigger\x12\xb5\x01\n" +
-	"\x16GetDirectorySyncStatus\x124.contracts.identity.v1.GetDirectorySyncStatusRequest\x1a5.contracts.identity.v1.GetDirectorySyncStatusResponse\".\x82\xd3\xe4\x93\x02(\x12&/api/org/{orgId}/directory-sync/status\x12f\n" +
+	"\x14CompleteAdminConsent\x122.contracts.identity.v1.CompleteAdminConsentRequest\x1a3.contracts.identity.v1.CompleteAdminConsentResponse\"\x00\x12\xa5\x01\n" +
+	"\x12DisconnectProvider\x120.contracts.identity.v1.DisconnectProviderRequest\x1a1.contracts.identity.v1.DisconnectProviderResponse\"*\x82\xd3\xe4\x93\x02$*\"/api/org/directory-sync/{provider}\x12\xb0\x01\n" +
+	"\x16ListDirectoryProviders\x124.contracts.identity.v1.ListDirectoryProvidersRequest\x1a5.contracts.identity.v1.ListDirectoryProvidersResponse\")\x82\xd3\xe4\x93\x02#\x12!/api/org/directory-sync/providers\x12\xab\x01\n" +
+	"\x14TriggerDirectorySync\x122.contracts.identity.v1.TriggerDirectorySyncRequest\x1a3.contracts.identity.v1.TriggerDirectorySyncResponse\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/org/directory-sync/trigger\x12\xad\x01\n" +
+	"\x16GetDirectorySyncStatus\x124.contracts.identity.v1.GetDirectorySyncStatusRequest\x1a5.contracts.identity.v1.GetDirectorySyncStatusResponse\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/org/directory-sync/status\x12f\n" +
 	"\vCheckHealth\x12).contracts.identity.v1.CheckHealthRequest\x1a*.contracts.identity.v1.CheckHealthResponse\"\x00\x12l\n" +
 	"\rEnsureSubject\x12+.contracts.identity.v1.EnsureSubjectRequest\x1a,.contracts.identity.v1.EnsureSubjectResponse\"\x00\x12\x81\x01\n" +
 	"\x14CheckOrgAccessPolicy\x122.contracts.identity.v1.CheckOrgAccessPolicyRequest\x1a3.contracts.identity.v1.CheckOrgAccessPolicyResponse\"\x00\x12`\n" +
