@@ -13,13 +13,19 @@ option go_package = "github.com/bbmumford/contracts/device/protobuf;protobuf";
 // shared rule drives, so the dialling endpoint and the serving domain compile
 // against one generated type instead of one importing the other's tree.
 //
-// Each operation here is a cross-partition act: the caller is a principal of
-// the control partition and the request names the partition acted on. The
-// serving endpoint declares it on its control-plane registry, allowlisted plus
-// a capability of the control realm, and serves no member-facing proxy or
+// ApplyBillingHold is a cross-partition act: the caller is a principal of the
+// control partition and the request names the partition acted on. The serving
+// endpoint declares it on its control-plane registry, allowlisted plus a
+// capability of the control realm, and serves no member-facing proxy or
 // catalogue with it, because a control capability counts only for a principal
 // of the control partition and such a principal is sealed into no customer
 // partition.
+//
+// CheckDeviceAccess is asked inside the caller's own partition: the caller is
+// the person a tool call runs for, sealed into that partition, and the request
+// names devices only. The serving endpoint declares it on its per-partition
+// registry, so it answers for the sealed partition and subject alone, and no
+// member-facing proxy or catalogue serves it either.
 service DeviceService {
   // Apply or release the billing hold over the devices of the partition the
   // request names.
@@ -44,6 +50,21 @@ service DeviceService {
   // and answers held = 0 and released = 0, which is what lets the rule's
   // sweep dial it on every pass.
   rpc ApplyBillingHold(ApplyBillingHoldRequest) returns (ApplyBillingHoldResponse) {
+  }
+
+  // Answer whether the person a tool call runs for may act on every device
+  // the request names.
+  //
+  // Dialled by the endpoint that composes the tool router, before a tool call
+  // whose arguments name devices dispatches, with the sealed principal of the
+  // turn or run the call belongs to. Admitted only for a caller holding the
+  // device write capability, orbtr:device.write. Each device is then held to
+  // the sealed partition (its row must be one of that partition's devices),
+  // to that capability, and to the subject's device group scope where one
+  // applies. The first device outside the caller's authority refuses the
+  // whole call with that device's reason, rather than admitting the rest, and
+  // an empty list refuses. An admitted call answers the empty response.
+  rpc CheckDeviceAccess(CheckDeviceAccessRequest) returns (CheckDeviceAccessResponse) {
   }
 }
 
@@ -75,3 +96,16 @@ message ApplyBillingHoldResponse {
   // ordering; under hold = false, every device that carried one.
   int32 released = 2;
 }
+
+// CheckDeviceAccessRequest names the devices a tool call is about to act on.
+// It carries no partition: the caller's seal is the only partition the call
+// may ask about.
+message CheckDeviceAccessRequest {
+  // The devices the tool call names, in the order it names them, each a
+  // device id of the sealed partition.
+  repeated string deviceIds = 1;
+}
+
+// CheckDeviceAccessResponse is empty: an answer admits every device the
+// request named, and a refusal is the call's error.
+message CheckDeviceAccessResponse {}

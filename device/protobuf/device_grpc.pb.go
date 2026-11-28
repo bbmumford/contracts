@@ -19,7 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	DeviceService_ApplyBillingHold_FullMethodName = "/orbtr.device.v1.DeviceService/ApplyBillingHold"
+	DeviceService_ApplyBillingHold_FullMethodName  = "/orbtr.device.v1.DeviceService/ApplyBillingHold"
+	DeviceService_CheckDeviceAccess_FullMethodName = "/orbtr.device.v1.DeviceService/CheckDeviceAccess"
 )
 
 // DeviceServiceClient is the client API for DeviceService service.
@@ -33,13 +34,19 @@ const (
 // shared rule drives, so the dialling endpoint and the serving domain compile
 // against one generated type instead of one importing the other's tree.
 //
-// Each operation here is a cross-partition act: the caller is a principal of
-// the control partition and the request names the partition acted on. The
-// serving endpoint declares it on its control-plane registry, allowlisted plus
-// a capability of the control realm, and serves no member-facing proxy or
+// ApplyBillingHold is a cross-partition act: the caller is a principal of the
+// control partition and the request names the partition acted on. The serving
+// endpoint declares it on its control-plane registry, allowlisted plus a
+// capability of the control realm, and serves no member-facing proxy or
 // catalogue with it, because a control capability counts only for a principal
 // of the control partition and such a principal is sealed into no customer
 // partition.
+//
+// CheckDeviceAccess is asked inside the caller's own partition: the caller is
+// the person a tool call runs for, sealed into that partition, and the request
+// names devices only. The serving endpoint declares it on its per-partition
+// registry, so it answers for the sealed partition and subject alone, and no
+// member-facing proxy or catalogue serves it either.
 type DeviceServiceClient interface {
 	// Apply or release the billing hold over the devices of the partition the
 	// request names.
@@ -64,6 +71,19 @@ type DeviceServiceClient interface {
 	// and answers held = 0 and released = 0, which is what lets the rule's
 	// sweep dial it on every pass.
 	ApplyBillingHold(ctx context.Context, in *ApplyBillingHoldRequest, opts ...grpc.CallOption) (*ApplyBillingHoldResponse, error)
+	// Answer whether the person a tool call runs for may act on every device
+	// the request names.
+	//
+	// Dialled by the endpoint that composes the tool router, before a tool call
+	// whose arguments name devices dispatches, with the sealed principal of the
+	// turn or run the call belongs to. Admitted only for a caller holding the
+	// device write capability, orbtr:device.write. Each device is then held to
+	// the sealed partition (its row must be one of that partition's devices),
+	// to that capability, and to the subject's device group scope where one
+	// applies. The first device outside the caller's authority refuses the
+	// whole call with that device's reason, rather than admitting the rest, and
+	// an empty list refuses. An admitted call answers the empty response.
+	CheckDeviceAccess(ctx context.Context, in *CheckDeviceAccessRequest, opts ...grpc.CallOption) (*CheckDeviceAccessResponse, error)
 }
 
 type deviceServiceClient struct {
@@ -84,6 +104,16 @@ func (c *deviceServiceClient) ApplyBillingHold(ctx context.Context, in *ApplyBil
 	return out, nil
 }
 
+func (c *deviceServiceClient) CheckDeviceAccess(ctx context.Context, in *CheckDeviceAccessRequest, opts ...grpc.CallOption) (*CheckDeviceAccessResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CheckDeviceAccessResponse)
+	err := c.cc.Invoke(ctx, DeviceService_CheckDeviceAccess_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // DeviceServiceServer is the server API for DeviceService service.
 // All implementations must embed UnimplementedDeviceServiceServer
 // for forward compatibility.
@@ -95,13 +125,19 @@ func (c *deviceServiceClient) ApplyBillingHold(ctx context.Context, in *ApplyBil
 // shared rule drives, so the dialling endpoint and the serving domain compile
 // against one generated type instead of one importing the other's tree.
 //
-// Each operation here is a cross-partition act: the caller is a principal of
-// the control partition and the request names the partition acted on. The
-// serving endpoint declares it on its control-plane registry, allowlisted plus
-// a capability of the control realm, and serves no member-facing proxy or
+// ApplyBillingHold is a cross-partition act: the caller is a principal of the
+// control partition and the request names the partition acted on. The serving
+// endpoint declares it on its control-plane registry, allowlisted plus a
+// capability of the control realm, and serves no member-facing proxy or
 // catalogue with it, because a control capability counts only for a principal
 // of the control partition and such a principal is sealed into no customer
 // partition.
+//
+// CheckDeviceAccess is asked inside the caller's own partition: the caller is
+// the person a tool call runs for, sealed into that partition, and the request
+// names devices only. The serving endpoint declares it on its per-partition
+// registry, so it answers for the sealed partition and subject alone, and no
+// member-facing proxy or catalogue serves it either.
 type DeviceServiceServer interface {
 	// Apply or release the billing hold over the devices of the partition the
 	// request names.
@@ -126,6 +162,19 @@ type DeviceServiceServer interface {
 	// and answers held = 0 and released = 0, which is what lets the rule's
 	// sweep dial it on every pass.
 	ApplyBillingHold(context.Context, *ApplyBillingHoldRequest) (*ApplyBillingHoldResponse, error)
+	// Answer whether the person a tool call runs for may act on every device
+	// the request names.
+	//
+	// Dialled by the endpoint that composes the tool router, before a tool call
+	// whose arguments name devices dispatches, with the sealed principal of the
+	// turn or run the call belongs to. Admitted only for a caller holding the
+	// device write capability, orbtr:device.write. Each device is then held to
+	// the sealed partition (its row must be one of that partition's devices),
+	// to that capability, and to the subject's device group scope where one
+	// applies. The first device outside the caller's authority refuses the
+	// whole call with that device's reason, rather than admitting the rest, and
+	// an empty list refuses. An admitted call answers the empty response.
+	CheckDeviceAccess(context.Context, *CheckDeviceAccessRequest) (*CheckDeviceAccessResponse, error)
 	mustEmbedUnimplementedDeviceServiceServer()
 }
 
@@ -138,6 +187,9 @@ type UnimplementedDeviceServiceServer struct{}
 
 func (UnimplementedDeviceServiceServer) ApplyBillingHold(context.Context, *ApplyBillingHoldRequest) (*ApplyBillingHoldResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ApplyBillingHold not implemented")
+}
+func (UnimplementedDeviceServiceServer) CheckDeviceAccess(context.Context, *CheckDeviceAccessRequest) (*CheckDeviceAccessResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckDeviceAccess not implemented")
 }
 func (UnimplementedDeviceServiceServer) mustEmbedUnimplementedDeviceServiceServer() {}
 func (UnimplementedDeviceServiceServer) testEmbeddedByValue()                       {}
@@ -178,6 +230,24 @@ func _DeviceService_ApplyBillingHold_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _DeviceService_CheckDeviceAccess_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckDeviceAccessRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DeviceServiceServer).CheckDeviceAccess(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DeviceService_CheckDeviceAccess_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DeviceServiceServer).CheckDeviceAccess(ctx, req.(*CheckDeviceAccessRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // DeviceService_ServiceDesc is the grpc.ServiceDesc for DeviceService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -188,6 +258,10 @@ var DeviceService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ApplyBillingHold",
 			Handler:    _DeviceService_ApplyBillingHold_Handler,
+		},
+		{
+			MethodName: "CheckDeviceAccess",
+			Handler:    _DeviceService_CheckDeviceAccess_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

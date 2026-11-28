@@ -9,23 +9,34 @@ import (
 	"testing"
 )
 
-// TestTheFQNNamesTheDeclaredOperationUnderTheDeviceDomain pins the name both
-// sides dial and declare: its operation segment is the one method DeviceService
-// declares, read from the descriptor, and its prefix is the device domain under
-// the bare namespace every device operation is registered under.
-func TestTheFQNNamesTheDeclaredOperationUnderTheDeviceDomain(t *testing.T) {
+// TestEachFQNNamesADeclaredOperationUnderTheDeviceDomain pins the names both
+// sides dial and declare: DeviceService declares exactly the methods the
+// constants name, read from the descriptor, and each constant is its method
+// under the device domain and the bare namespace every device operation is
+// registered under.
+func TestEachFQNNamesADeclaredOperationUnderTheDeviceDomain(t *testing.T) {
 	s := File_contracts_device_v1_device_proto.Services().ByName("DeviceService")
 	if s == nil {
 		t.Fatal("DeviceService is not declared")
 	}
-	if s.Methods().Len() != 1 {
-		t.Fatalf("DeviceService declares %d methods, want the one this constant names", s.Methods().Len())
+	fqns := map[string]string{
+		"ApplyBillingHold":  FQNApplyBillingHold,
+		"CheckDeviceAccess": FQNCheckDeviceAccess,
 	}
-	method := string(s.Methods().Get(0).Name())
-	if got, want := FQNApplyBillingHold, "orbtr.device."+method; got != want {
-		t.Fatalf("FQNApplyBillingHold = %q, want %q", got, want)
+	if s.Methods().Len() != len(fqns) {
+		t.Fatalf("DeviceService declares %d methods, want the %d these constants name", s.Methods().Len(), len(fqns))
 	}
-	if strings.Count(FQNApplyBillingHold, ".") != 2 {
-		t.Fatalf("FQNApplyBillingHold = %q, want namespace.domain.Operation", FQNApplyBillingHold)
+	for i := 0; i < s.Methods().Len(); i++ {
+		method := string(s.Methods().Get(i).Name())
+		got, ok := fqns[method]
+		if !ok {
+			t.Fatalf("DeviceService declares %s, which no constant names", method)
+		}
+		if want := "orbtr.device." + method; got != want {
+			t.Fatalf("the constant for %s = %q, want %q", method, got, want)
+		}
+		if strings.Count(got, ".") != 2 {
+			t.Fatalf("%q, want namespace.domain.Operation", got)
+		}
 	}
 }

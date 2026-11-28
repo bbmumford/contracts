@@ -1,0 +1,94 @@
+/*
+ * Copyright (c) 2026 Brandon Miller-Mumford. Licensed under the MIT License; see LICENSE.
+ */
+
+package protobuf
+
+import (
+	"strings"
+	"testing"
+
+	"google.golang.org/protobuf/reflect/protoreflect"
+)
+
+// The contract of orbtr.device.CheckDeviceAccess, held to what its two sides
+// rely on: the serving device domain registers the request and response types
+// this package generates on its per-partition registry, and the tool router's
+// composition dials the operation with them under the caller's own seal.
+
+func TestTheAccessRequestNamesDevicesAndNoPartition(t *testing.T) {
+	md := (&CheckDeviceAccessRequest{}).ProtoReflect().Descriptor()
+	if md.FullName() != "orbtr.device.v1.CheckDeviceAccessRequest" {
+		t.Fatalf("request is %s, want orbtr.device.v1.CheckDeviceAccessRequest", md.FullName())
+	}
+	if md.Fields().Len() != 1 {
+		t.Fatalf("the request has %d fields, want deviceIds alone: the caller's seal is its partition", md.Fields().Len())
+	}
+	f := md.Fields().ByName("deviceIds")
+	if f == nil || f.Number() != 1 || f.Kind() != protoreflect.StringKind || f.Cardinality() != protoreflect.Repeated {
+		t.Fatalf("deviceIds = %v, want repeated string deviceIds = 1", f)
+	}
+	if f.JSONName() != "deviceIds" {
+		t.Fatalf("deviceIds travels as %q in JSON, want its own name", f.JSONName())
+	}
+	for i := 0; i < md.Fields().Len(); i++ {
+		if name := string(md.Fields().Get(i).Name()); axisField.MatchString(name) || strings.Contains(strings.ToLower(name), "partition") {
+			t.Fatalf("the request carries %s, an axis the caller's seal already answers", name)
+		}
+	}
+	got := (&CheckDeviceAccessRequest{DeviceIds: []string{"dev_a", "dev_b"}}).GetDeviceIds()
+	if len(got) != 2 || got[0] != "dev_a" || got[1] != "dev_b" {
+		t.Fatalf("GetDeviceIds = %v, want the ids in order", got)
+	}
+}
+
+func TestTheAccessResponseIsEmpty(t *testing.T) {
+	md := (&CheckDeviceAccessResponse{}).ProtoReflect().Descriptor()
+	if md.FullName() != "orbtr.device.v1.CheckDeviceAccessResponse" || md.Fields().Len() != 0 {
+		t.Fatalf("response is %s with %d fields, want the empty orbtr.device.v1.CheckDeviceAccessResponse", md.FullName(), md.Fields().Len())
+	}
+}
+
+func TestCheckDeviceAccessIsAUnaryOperationOfTheDeviceService(t *testing.T) {
+	s := File_contracts_device_v1_device_proto.Services().ByName("DeviceService")
+	if s == nil {
+		t.Fatal("DeviceService is not declared")
+	}
+	md := s.Methods().ByName("CheckDeviceAccess")
+	if md == nil {
+		t.Fatal("DeviceService.CheckDeviceAccess is not declared")
+	}
+	if md.Input().FullName() != "orbtr.device.v1.CheckDeviceAccessRequest" ||
+		md.Output().FullName() != "orbtr.device.v1.CheckDeviceAccessResponse" {
+		t.Errorf("CheckDeviceAccess takes %s and answers %s, want its own request and response",
+			md.Input().FullName(), md.Output().FullName())
+	}
+	if md.IsStreamingClient() || md.IsStreamingServer() {
+		t.Errorf("CheckDeviceAccess streams (client %v, server %v); a tool call asks once before it dispatches",
+			md.IsStreamingClient(), md.IsStreamingServer())
+	}
+}
+
+func TestTheAccessCommentsStateWhoAsksAndWhatIsHeld(t *testing.T) {
+	src := readSource(t, deviceProto)
+	for _, c := range []struct {
+		open, decl string
+		want       []string
+	}{
+		{"", `^service DeviceService \{`, []string{
+			"caller's own partition", "per-partition registry", "sealed partition and subject"}},
+		{"service DeviceService {", `^rpc CheckDeviceAccess\(`, []string{
+			"composes the tool router", "before a tool call", "sealed principal", "orbtr:device.write",
+			"device group scope", "refuses the whole call", "an empty list refuses"}},
+		{"", `^message CheckDeviceAccessRequest \{`, []string{"carries no partition"}},
+		{"message CheckDeviceAccessRequest {", `^repeated string deviceIds = 1;`, []string{"sealed partition"}},
+		{"", `^message CheckDeviceAccessResponse \{\}`, []string{"empty", "refusal is the call's error"}},
+	} {
+		got := commentAbove(t, src, c.open, c.decl)
+		for _, w := range c.want {
+			if !strings.Contains(got, w) {
+				t.Errorf("%s %s: the comment does not state %q:\n%s", c.open, c.decl, w, got)
+			}
+		}
+	}
+}

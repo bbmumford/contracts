@@ -145,6 +145,93 @@ func (x *ApplyBillingHoldResponse) GetReleased() int32 {
 	return 0
 }
 
+// CheckDeviceAccessRequest names the devices a tool call is about to act on.
+// It carries no partition: the caller's seal is the only partition the call
+// may ask about.
+type CheckDeviceAccessRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The devices the tool call names, in the order it names them, each a
+	// device id of the sealed partition.
+	DeviceIds     []string `protobuf:"bytes,1,rep,name=deviceIds,proto3" json:"deviceIds,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CheckDeviceAccessRequest) Reset() {
+	*x = CheckDeviceAccessRequest{}
+	mi := &file_contracts_device_v1_device_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CheckDeviceAccessRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CheckDeviceAccessRequest) ProtoMessage() {}
+
+func (x *CheckDeviceAccessRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_device_v1_device_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CheckDeviceAccessRequest.ProtoReflect.Descriptor instead.
+func (*CheckDeviceAccessRequest) Descriptor() ([]byte, []int) {
+	return file_contracts_device_v1_device_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *CheckDeviceAccessRequest) GetDeviceIds() []string {
+	if x != nil {
+		return x.DeviceIds
+	}
+	return nil
+}
+
+// CheckDeviceAccessResponse is empty: an answer admits every device the
+// request named, and a refusal is the call's error.
+type CheckDeviceAccessResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CheckDeviceAccessResponse) Reset() {
+	*x = CheckDeviceAccessResponse{}
+	mi := &file_contracts_device_v1_device_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CheckDeviceAccessResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CheckDeviceAccessResponse) ProtoMessage() {}
+
+func (x *CheckDeviceAccessResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_device_v1_device_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CheckDeviceAccessResponse.ProtoReflect.Descriptor instead.
+func (*CheckDeviceAccessResponse) Descriptor() ([]byte, []int) {
+	return file_contracts_device_v1_device_proto_rawDescGZIP(), []int{3}
+}
+
 var File_contracts_device_v1_device_proto protoreflect.FileDescriptor
 
 const file_contracts_device_v1_device_proto_rawDesc = "" +
@@ -155,9 +242,13 @@ const file_contracts_device_v1_device_proto_rawDesc = "" +
 	"\vpartitionId\x18\x02 \x01(\tB\x04ػ\x18\x01R\vpartitionId\"J\n" +
 	"\x18ApplyBillingHoldResponse\x12\x12\n" +
 	"\x04held\x18\x01 \x01(\x05R\x04held\x12\x1a\n" +
-	"\breleased\x18\x02 \x01(\x05R\breleased2z\n" +
+	"\breleased\x18\x02 \x01(\x05R\breleased\"8\n" +
+	"\x18CheckDeviceAccessRequest\x12\x1c\n" +
+	"\tdeviceIds\x18\x01 \x03(\tR\tdeviceIds\"\x1b\n" +
+	"\x19CheckDeviceAccessResponse2\xe8\x01\n" +
 	"\rDeviceService\x12i\n" +
-	"\x10ApplyBillingHold\x12(.orbtr.device.v1.ApplyBillingHoldRequest\x1a).orbtr.device.v1.ApplyBillingHoldResponse\"\x00B9Z7github.com/bbmumford/contracts/device/protobuf;protobufb\x06proto3"
+	"\x10ApplyBillingHold\x12(.orbtr.device.v1.ApplyBillingHoldRequest\x1a).orbtr.device.v1.ApplyBillingHoldResponse\"\x00\x12l\n" +
+	"\x11CheckDeviceAccess\x12).orbtr.device.v1.CheckDeviceAccessRequest\x1a*.orbtr.device.v1.CheckDeviceAccessResponse\"\x00B9Z7github.com/bbmumford/contracts/device/protobuf;protobufb\x06proto3"
 
 var (
 	file_contracts_device_v1_device_proto_rawDescOnce sync.Once
@@ -171,16 +262,20 @@ func file_contracts_device_v1_device_proto_rawDescGZIP() []byte {
 	return file_contracts_device_v1_device_proto_rawDescData
 }
 
-var file_contracts_device_v1_device_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_contracts_device_v1_device_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_contracts_device_v1_device_proto_goTypes = []any{
-	(*ApplyBillingHoldRequest)(nil),  // 0: orbtr.device.v1.ApplyBillingHoldRequest
-	(*ApplyBillingHoldResponse)(nil), // 1: orbtr.device.v1.ApplyBillingHoldResponse
+	(*ApplyBillingHoldRequest)(nil),   // 0: orbtr.device.v1.ApplyBillingHoldRequest
+	(*ApplyBillingHoldResponse)(nil),  // 1: orbtr.device.v1.ApplyBillingHoldResponse
+	(*CheckDeviceAccessRequest)(nil),  // 2: orbtr.device.v1.CheckDeviceAccessRequest
+	(*CheckDeviceAccessResponse)(nil), // 3: orbtr.device.v1.CheckDeviceAccessResponse
 }
 var file_contracts_device_v1_device_proto_depIdxs = []int32{
 	0, // 0: orbtr.device.v1.DeviceService.ApplyBillingHold:input_type -> orbtr.device.v1.ApplyBillingHoldRequest
-	1, // 1: orbtr.device.v1.DeviceService.ApplyBillingHold:output_type -> orbtr.device.v1.ApplyBillingHoldResponse
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
+	2, // 1: orbtr.device.v1.DeviceService.CheckDeviceAccess:input_type -> orbtr.device.v1.CheckDeviceAccessRequest
+	1, // 2: orbtr.device.v1.DeviceService.ApplyBillingHold:output_type -> orbtr.device.v1.ApplyBillingHoldResponse
+	3, // 3: orbtr.device.v1.DeviceService.CheckDeviceAccess:output_type -> orbtr.device.v1.CheckDeviceAccessResponse
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -197,7 +292,7 @@ func file_contracts_device_v1_device_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_contracts_device_v1_device_proto_rawDesc), len(file_contracts_device_v1_device_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

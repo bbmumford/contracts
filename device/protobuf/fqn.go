@@ -14,3 +14,10 @@ package protobuf
 // such constant. It carries no capability: the capability the operation requires
 // is composed from the control realm in the shared security library.
 const FQNApplyBillingHold = "orbtr.device.ApplyBillingHold"
+
+// FQNCheckDeviceAccess is the name under which the device domain registers
+// CheckDeviceAccess and the tool router's mesh device-access check dials it,
+// read from here by both sides for the reason FQNApplyBillingHold is. Like it,
+// it carries no capability: the serving declaration names the device write
+// capability it admits on.
+const FQNCheckDeviceAccess = "orbtr.device.CheckDeviceAccess"
