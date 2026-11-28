@@ -2695,6 +2695,9 @@ func (x *GetUserByEmailResponse) GetError() string {
 	return ""
 }
 
+// ListSubjectPartitionsRequest asks for the caller's own memberships. subjectId is
+// compare-only, empty or the caller's own; a session bridge stamps the proved caller
+// there, so the request can name no other subject.
 type ListSubjectPartitionsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SubjectId     string                 `protobuf:"bytes,1,opt,name=subjectId,proto3" json:"subjectId,omitempty"`
@@ -11111,9 +11114,9 @@ const file_contracts_identity_v1_identity_proto_rawDesc = "" +
 	"\x16GetUserByEmailResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12/\n" +
 	"\x04data\x18\x02 \x01(\v2\x1b.contracts.identity.v1.UserR\x04data\x12\x14\n" +
-	"\x05error\x18\x03 \x01(\tR\x05error\"<\n" +
-	"\x1cListSubjectPartitionsRequest\x12\x1c\n" +
-	"\tsubjectId\x18\x01 \x01(\tR\tsubjectId\"d\n" +
+	"\x05error\x18\x03 \x01(\tR\x05error\"B\n" +
+	"\x1cListSubjectPartitionsRequest\x12\"\n" +
+	"\tsubjectId\x18\x01 \x01(\tB\x04ػ\x18\x02R\tsubjectId\"d\n" +
 	"\x1dListSubjectPartitionsResponse\x12C\n" +
 	"\vmemberships\x18\x01 \x03(\v2!.contracts.identity.v1.MembershipR\vmemberships\"z\n" +
 	"\x14GetUserEventsRequest\x12\x16\n" +

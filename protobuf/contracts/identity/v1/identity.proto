@@ -905,8 +905,11 @@ message GetUserByEmailResponse {
   string error = 3;
 }
 
+// ListSubjectPartitionsRequest asks for the caller's own memberships. subjectId is
+// compare-only, empty or the caller's own; a session bridge stamps the proved caller
+// there, so the request can name no other subject.
 message ListSubjectPartitionsRequest {
-  string subjectId = 1;
+  string subjectId = 1 [(contracts.options.v1.caller) = CALLER_SUBJECT];
 }
 
 message ListSubjectPartitionsResponse {
