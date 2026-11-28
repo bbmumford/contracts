@@ -130,6 +130,97 @@ func (x *CreatePartitionDatabaseResponse) GetUrl() string {
 	return ""
 }
 
+type DeletePartitionDatabaseRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The group to delete from; the host refuses any group but its partition group.
+	Group string `protobuf:"bytes,1,opt,name=group,proto3" json:"group,omitempty"`
+	// The database name, a partition opener's DatabaseName.
+	Name          string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeletePartitionDatabaseRequest) Reset() {
+	*x = DeletePartitionDatabaseRequest{}
+	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeletePartitionDatabaseRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeletePartitionDatabaseRequest) ProtoMessage() {}
+
+func (x *DeletePartitionDatabaseRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeletePartitionDatabaseRequest.ProtoReflect.Descriptor instead.
+func (*DeletePartitionDatabaseRequest) Descriptor() ([]byte, []int) {
+	return file_contracts_provisioning_v1_partition_database_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *DeletePartitionDatabaseRequest) GetGroup() string {
+	if x != nil {
+		return x.Group
+	}
+	return ""
+}
+
+func (x *DeletePartitionDatabaseRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+// Empty: the database is gone once the call answers.
+type DeletePartitionDatabaseResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeletePartitionDatabaseResponse) Reset() {
+	*x = DeletePartitionDatabaseResponse{}
+	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeletePartitionDatabaseResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeletePartitionDatabaseResponse) ProtoMessage() {}
+
+func (x *DeletePartitionDatabaseResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeletePartitionDatabaseResponse.ProtoReflect.Descriptor instead.
+func (*DeletePartitionDatabaseResponse) Descriptor() ([]byte, []int) {
+	return file_contracts_provisioning_v1_partition_database_proto_rawDescGZIP(), []int{3}
+}
+
 type PartitionDatabaseExistsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
@@ -139,7 +230,7 @@ type PartitionDatabaseExistsRequest struct {
 
 func (x *PartitionDatabaseExistsRequest) Reset() {
 	*x = PartitionDatabaseExistsRequest{}
-	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[2]
+	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -151,7 +242,7 @@ func (x *PartitionDatabaseExistsRequest) String() string {
 func (*PartitionDatabaseExistsRequest) ProtoMessage() {}
 
 func (x *PartitionDatabaseExistsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[2]
+	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -164,7 +255,7 @@ func (x *PartitionDatabaseExistsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PartitionDatabaseExistsRequest.ProtoReflect.Descriptor instead.
 func (*PartitionDatabaseExistsRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_provisioning_v1_partition_database_proto_rawDescGZIP(), []int{2}
+	return file_contracts_provisioning_v1_partition_database_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *PartitionDatabaseExistsRequest) GetName() string {
@@ -183,7 +274,7 @@ type PartitionDatabaseExistsResponse struct {
 
 func (x *PartitionDatabaseExistsResponse) Reset() {
 	*x = PartitionDatabaseExistsResponse{}
-	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[3]
+	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -195,7 +286,7 @@ func (x *PartitionDatabaseExistsResponse) String() string {
 func (*PartitionDatabaseExistsResponse) ProtoMessage() {}
 
 func (x *PartitionDatabaseExistsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[3]
+	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -208,7 +299,7 @@ func (x *PartitionDatabaseExistsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PartitionDatabaseExistsResponse.ProtoReflect.Descriptor instead.
 func (*PartitionDatabaseExistsResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_provisioning_v1_partition_database_proto_rawDescGZIP(), []int{3}
+	return file_contracts_provisioning_v1_partition_database_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *PartitionDatabaseExistsResponse) GetExists() bool {
@@ -233,7 +324,7 @@ type MintReadOnlyRequest struct {
 
 func (x *MintReadOnlyRequest) Reset() {
 	*x = MintReadOnlyRequest{}
-	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[4]
+	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -245,7 +336,7 @@ func (x *MintReadOnlyRequest) String() string {
 func (*MintReadOnlyRequest) ProtoMessage() {}
 
 func (x *MintReadOnlyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[4]
+	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -258,7 +349,7 @@ func (x *MintReadOnlyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MintReadOnlyRequest.ProtoReflect.Descriptor instead.
 func (*MintReadOnlyRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_provisioning_v1_partition_database_proto_rawDescGZIP(), []int{4}
+	return file_contracts_provisioning_v1_partition_database_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *MintReadOnlyRequest) GetPartitionId() string {
@@ -303,7 +394,7 @@ type MintReadOnlyResponse struct {
 
 func (x *MintReadOnlyResponse) Reset() {
 	*x = MintReadOnlyResponse{}
-	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[5]
+	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -315,7 +406,7 @@ func (x *MintReadOnlyResponse) String() string {
 func (*MintReadOnlyResponse) ProtoMessage() {}
 
 func (x *MintReadOnlyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[5]
+	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -328,7 +419,7 @@ func (x *MintReadOnlyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MintReadOnlyResponse.ProtoReflect.Descriptor instead.
 func (*MintReadOnlyResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_provisioning_v1_partition_database_proto_rawDescGZIP(), []int{5}
+	return file_contracts_provisioning_v1_partition_database_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *MintReadOnlyResponse) GetDatabaseName() string {
@@ -370,7 +461,7 @@ type RotateRequest struct {
 
 func (x *RotateRequest) Reset() {
 	*x = RotateRequest{}
-	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[6]
+	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -382,7 +473,7 @@ func (x *RotateRequest) String() string {
 func (*RotateRequest) ProtoMessage() {}
 
 func (x *RotateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[6]
+	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -395,7 +486,7 @@ func (x *RotateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RotateRequest.ProtoReflect.Descriptor instead.
 func (*RotateRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_provisioning_v1_partition_database_proto_rawDescGZIP(), []int{6}
+	return file_contracts_provisioning_v1_partition_database_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *RotateRequest) GetPartitionId() string {
@@ -427,7 +518,7 @@ type RotateResponse struct {
 
 func (x *RotateResponse) Reset() {
 	*x = RotateResponse{}
-	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[7]
+	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -439,7 +530,7 @@ func (x *RotateResponse) String() string {
 func (*RotateResponse) ProtoMessage() {}
 
 func (x *RotateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[7]
+	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -452,7 +543,7 @@ func (x *RotateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RotateResponse.ProtoReflect.Descriptor instead.
 func (*RotateResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_provisioning_v1_partition_database_proto_rawDescGZIP(), []int{7}
+	return file_contracts_provisioning_v1_partition_database_proto_rawDescGZIP(), []int{9}
 }
 
 type CreateScopeDatabaseRequest struct {
@@ -466,7 +557,7 @@ type CreateScopeDatabaseRequest struct {
 
 func (x *CreateScopeDatabaseRequest) Reset() {
 	*x = CreateScopeDatabaseRequest{}
-	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[8]
+	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -478,7 +569,7 @@ func (x *CreateScopeDatabaseRequest) String() string {
 func (*CreateScopeDatabaseRequest) ProtoMessage() {}
 
 func (x *CreateScopeDatabaseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[8]
+	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -491,7 +582,7 @@ func (x *CreateScopeDatabaseRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateScopeDatabaseRequest.ProtoReflect.Descriptor instead.
 func (*CreateScopeDatabaseRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_provisioning_v1_partition_database_proto_rawDescGZIP(), []int{8}
+	return file_contracts_provisioning_v1_partition_database_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *CreateScopeDatabaseRequest) GetPartitionId() string {
@@ -526,7 +617,7 @@ type CreateScopeDatabaseResponse struct {
 
 func (x *CreateScopeDatabaseResponse) Reset() {
 	*x = CreateScopeDatabaseResponse{}
-	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[9]
+	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -538,7 +629,7 @@ func (x *CreateScopeDatabaseResponse) String() string {
 func (*CreateScopeDatabaseResponse) ProtoMessage() {}
 
 func (x *CreateScopeDatabaseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[9]
+	mi := &file_contracts_provisioning_v1_partition_database_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -551,7 +642,7 @@ func (x *CreateScopeDatabaseResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateScopeDatabaseResponse.ProtoReflect.Descriptor instead.
 func (*CreateScopeDatabaseResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_provisioning_v1_partition_database_proto_rawDescGZIP(), []int{9}
+	return file_contracts_provisioning_v1_partition_database_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *CreateScopeDatabaseResponse) GetDatabaseName() string {
@@ -578,7 +669,11 @@ const file_contracts_provisioning_v1_partition_database_proto_rawDesc = "" +
 	"\x04name\x18\x02 \x01(\tR\x04name\"G\n" +
 	"\x1fCreatePartitionDatabaseResponse\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x10\n" +
-	"\x03url\x18\x02 \x01(\tR\x03url\"4\n" +
+	"\x03url\x18\x02 \x01(\tR\x03url\"J\n" +
+	"\x1eDeletePartitionDatabaseRequest\x12\x14\n" +
+	"\x05group\x18\x01 \x01(\tR\x05group\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\"!\n" +
+	"\x1fDeletePartitionDatabaseResponse\"4\n" +
 	"\x1ePartitionDatabaseExistsRequest\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\"9\n" +
 	"\x1fPartitionDatabaseExistsResponse\x12\x16\n" +
@@ -608,10 +703,11 @@ const file_contracts_provisioning_v1_partition_database_proto_rawDesc = "" +
 	"\tsegmentId\x18\x03 \x01(\tR\tsegmentId\"S\n" +
 	"\x1bCreateScopeDatabaseResponse\x12\"\n" +
 	"\fdatabaseName\x18\x01 \x01(\tR\fdatabaseName\x12\x10\n" +
-	"\x03url\x18\x02 \x01(\tR\x03url2\xc0\x02\n" +
+	"\x03url\x18\x02 \x01(\tR\x03url2\xd3\x03\n" +
 	"\x18PartitionDatabaseService\x12\x90\x01\n" +
 	"\x17CreatePartitionDatabase\x129.contracts.provisioning.v1.CreatePartitionDatabaseRequest\x1a:.contracts.provisioning.v1.CreatePartitionDatabaseResponse\x12\x90\x01\n" +
-	"\x17PartitionDatabaseExists\x129.contracts.provisioning.v1.PartitionDatabaseExistsRequest\x1a:.contracts.provisioning.v1.PartitionDatabaseExistsResponse2\xed\x02\n" +
+	"\x17PartitionDatabaseExists\x129.contracts.provisioning.v1.PartitionDatabaseExistsRequest\x1a:.contracts.provisioning.v1.PartitionDatabaseExistsResponse\x12\x90\x01\n" +
+	"\x17DeletePartitionDatabase\x129.contracts.provisioning.v1.DeletePartitionDatabaseRequest\x1a:.contracts.provisioning.v1.DeletePartitionDatabaseResponse2\xed\x02\n" +
 	"\x14ScopeDatabaseService\x12o\n" +
 	"\fMintReadOnly\x12..contracts.provisioning.v1.MintReadOnlyRequest\x1a/.contracts.provisioning.v1.MintReadOnlyResponse\x12]\n" +
 	"\x06Rotate\x12(.contracts.provisioning.v1.RotateRequest\x1a).contracts.provisioning.v1.RotateResponse\x12\x84\x01\n" +
@@ -629,35 +725,39 @@ func file_contracts_provisioning_v1_partition_database_proto_rawDescGZIP() []byt
 	return file_contracts_provisioning_v1_partition_database_proto_rawDescData
 }
 
-var file_contracts_provisioning_v1_partition_database_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_contracts_provisioning_v1_partition_database_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_contracts_provisioning_v1_partition_database_proto_goTypes = []any{
 	(*CreatePartitionDatabaseRequest)(nil),  // 0: contracts.provisioning.v1.CreatePartitionDatabaseRequest
 	(*CreatePartitionDatabaseResponse)(nil), // 1: contracts.provisioning.v1.CreatePartitionDatabaseResponse
-	(*PartitionDatabaseExistsRequest)(nil),  // 2: contracts.provisioning.v1.PartitionDatabaseExistsRequest
-	(*PartitionDatabaseExistsResponse)(nil), // 3: contracts.provisioning.v1.PartitionDatabaseExistsResponse
-	(*MintReadOnlyRequest)(nil),             // 4: contracts.provisioning.v1.MintReadOnlyRequest
-	(*MintReadOnlyResponse)(nil),            // 5: contracts.provisioning.v1.MintReadOnlyResponse
-	(*RotateRequest)(nil),                   // 6: contracts.provisioning.v1.RotateRequest
-	(*RotateResponse)(nil),                  // 7: contracts.provisioning.v1.RotateResponse
-	(*CreateScopeDatabaseRequest)(nil),      // 8: contracts.provisioning.v1.CreateScopeDatabaseRequest
-	(*CreateScopeDatabaseResponse)(nil),     // 9: contracts.provisioning.v1.CreateScopeDatabaseResponse
+	(*DeletePartitionDatabaseRequest)(nil),  // 2: contracts.provisioning.v1.DeletePartitionDatabaseRequest
+	(*DeletePartitionDatabaseResponse)(nil), // 3: contracts.provisioning.v1.DeletePartitionDatabaseResponse
+	(*PartitionDatabaseExistsRequest)(nil),  // 4: contracts.provisioning.v1.PartitionDatabaseExistsRequest
+	(*PartitionDatabaseExistsResponse)(nil), // 5: contracts.provisioning.v1.PartitionDatabaseExistsResponse
+	(*MintReadOnlyRequest)(nil),             // 6: contracts.provisioning.v1.MintReadOnlyRequest
+	(*MintReadOnlyResponse)(nil),            // 7: contracts.provisioning.v1.MintReadOnlyResponse
+	(*RotateRequest)(nil),                   // 8: contracts.provisioning.v1.RotateRequest
+	(*RotateResponse)(nil),                  // 9: contracts.provisioning.v1.RotateResponse
+	(*CreateScopeDatabaseRequest)(nil),      // 10: contracts.provisioning.v1.CreateScopeDatabaseRequest
+	(*CreateScopeDatabaseResponse)(nil),     // 11: contracts.provisioning.v1.CreateScopeDatabaseResponse
 }
 var file_contracts_provisioning_v1_partition_database_proto_depIdxs = []int32{
-	0, // 0: contracts.provisioning.v1.PartitionDatabaseService.CreatePartitionDatabase:input_type -> contracts.provisioning.v1.CreatePartitionDatabaseRequest
-	2, // 1: contracts.provisioning.v1.PartitionDatabaseService.PartitionDatabaseExists:input_type -> contracts.provisioning.v1.PartitionDatabaseExistsRequest
-	4, // 2: contracts.provisioning.v1.ScopeDatabaseService.MintReadOnly:input_type -> contracts.provisioning.v1.MintReadOnlyRequest
-	6, // 3: contracts.provisioning.v1.ScopeDatabaseService.Rotate:input_type -> contracts.provisioning.v1.RotateRequest
-	8, // 4: contracts.provisioning.v1.ScopeDatabaseService.CreateScopeDatabase:input_type -> contracts.provisioning.v1.CreateScopeDatabaseRequest
-	1, // 5: contracts.provisioning.v1.PartitionDatabaseService.CreatePartitionDatabase:output_type -> contracts.provisioning.v1.CreatePartitionDatabaseResponse
-	3, // 6: contracts.provisioning.v1.PartitionDatabaseService.PartitionDatabaseExists:output_type -> contracts.provisioning.v1.PartitionDatabaseExistsResponse
-	5, // 7: contracts.provisioning.v1.ScopeDatabaseService.MintReadOnly:output_type -> contracts.provisioning.v1.MintReadOnlyResponse
-	7, // 8: contracts.provisioning.v1.ScopeDatabaseService.Rotate:output_type -> contracts.provisioning.v1.RotateResponse
-	9, // 9: contracts.provisioning.v1.ScopeDatabaseService.CreateScopeDatabase:output_type -> contracts.provisioning.v1.CreateScopeDatabaseResponse
-	5, // [5:10] is the sub-list for method output_type
-	0, // [0:5] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0,  // 0: contracts.provisioning.v1.PartitionDatabaseService.CreatePartitionDatabase:input_type -> contracts.provisioning.v1.CreatePartitionDatabaseRequest
+	4,  // 1: contracts.provisioning.v1.PartitionDatabaseService.PartitionDatabaseExists:input_type -> contracts.provisioning.v1.PartitionDatabaseExistsRequest
+	2,  // 2: contracts.provisioning.v1.PartitionDatabaseService.DeletePartitionDatabase:input_type -> contracts.provisioning.v1.DeletePartitionDatabaseRequest
+	6,  // 3: contracts.provisioning.v1.ScopeDatabaseService.MintReadOnly:input_type -> contracts.provisioning.v1.MintReadOnlyRequest
+	8,  // 4: contracts.provisioning.v1.ScopeDatabaseService.Rotate:input_type -> contracts.provisioning.v1.RotateRequest
+	10, // 5: contracts.provisioning.v1.ScopeDatabaseService.CreateScopeDatabase:input_type -> contracts.provisioning.v1.CreateScopeDatabaseRequest
+	1,  // 6: contracts.provisioning.v1.PartitionDatabaseService.CreatePartitionDatabase:output_type -> contracts.provisioning.v1.CreatePartitionDatabaseResponse
+	5,  // 7: contracts.provisioning.v1.PartitionDatabaseService.PartitionDatabaseExists:output_type -> contracts.provisioning.v1.PartitionDatabaseExistsResponse
+	3,  // 8: contracts.provisioning.v1.PartitionDatabaseService.DeletePartitionDatabase:output_type -> contracts.provisioning.v1.DeletePartitionDatabaseResponse
+	7,  // 9: contracts.provisioning.v1.ScopeDatabaseService.MintReadOnly:output_type -> contracts.provisioning.v1.MintReadOnlyResponse
+	9,  // 10: contracts.provisioning.v1.ScopeDatabaseService.Rotate:output_type -> contracts.provisioning.v1.RotateResponse
+	11, // 11: contracts.provisioning.v1.ScopeDatabaseService.CreateScopeDatabase:output_type -> contracts.provisioning.v1.CreateScopeDatabaseResponse
+	6,  // [6:12] is the sub-list for method output_type
+	0,  // [0:6] is the sub-list for method input_type
+	0,  // [0:0] is the sub-list for extension type_name
+	0,  // [0:0] is the sub-list for extension extendee
+	0,  // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_contracts_provisioning_v1_partition_database_proto_init() }
@@ -671,7 +771,7 @@ func file_contracts_provisioning_v1_partition_database_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_contracts_provisioning_v1_partition_database_proto_rawDesc), len(file_contracts_provisioning_v1_partition_database_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   10,
+			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   2,
 		},

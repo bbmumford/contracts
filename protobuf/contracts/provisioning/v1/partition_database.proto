@@ -6,7 +6,8 @@ option go_package = "github.com/bbmumford/contracts/provisioning/protobuf;protob
 
 // PartitionDatabaseService is the partition-database half of provisioning that
 // needs the Turso organisation token: creating a partition's database in the
-// partition group, and asking whether one exists. One host holds the token and
+// partition group, asking whether one exists, and deleting a deleted partition's
+// database. One host holds the token and
 // serves it; every other host's partition opener reaches it over the mesh as its
 // Platform. SERVICE-level only: a control-plane caller holding the control-realm
 // capability the operations declare.
@@ -17,6 +18,11 @@ service PartitionDatabaseService {
 
   // Report whether the named database exists.
   rpc PartitionDatabaseExists(PartitionDatabaseExistsRequest) returns (PartitionDatabaseExistsResponse);
+
+  // Delete the named database from the partition group. A database already gone
+  // is answered as deleted, so a deletion that stopped after its delete
+  // converges on the next call.
+  rpc DeletePartitionDatabase(DeletePartitionDatabaseRequest) returns (DeletePartitionDatabaseResponse);
 }
 
 message CreatePartitionDatabaseRequest {
@@ -33,6 +39,16 @@ message CreatePartitionDatabaseResponse {
   // The libsql:// URL the opener dials.
   string url = 2;
 }
+
+message DeletePartitionDatabaseRequest {
+  // The group to delete from; the host refuses any group but its partition group.
+  string group = 1;
+  // The database name, a partition opener's DatabaseName.
+  string name = 2;
+}
+
+// Empty: the database is gone once the call answers.
+message DeletePartitionDatabaseResponse {}
 
 message PartitionDatabaseExistsRequest {
   string name = 1;
