@@ -824,6 +824,28 @@ message ResolveSessionResponse {
   // none. It is set from the session record on every answer that carries
   // the session.
   string partitionVia = 8;
+  // The registrable root of the domain the session's cookie is set on. A
+  // cookie reader refuses the session at a host whose registrable root, among
+  // the reader's own cookie roots, is not this one. It and the four fields
+  // after it are set only when the request names the session by sessionId,
+  // the cookie's value, because only a cookie proof judges them; an answer to
+  // a handle leaves them unset.
+  string audienceRoot = 9;
+  // Whether the session's partition requires a second factor of every
+  // session minted into it. A cookie reader refuses a session carrying it
+  // without secondFactor.
+  bool requireMfa = 10;
+  // The application ids the session's partition allows it at; empty allows
+  // every application. A cookie reader refuses the session when this is
+  // non-empty and does not hold the reader's own application id.
+  repeated string allowedApps = 11;
+  // The sign-in providers the session's partition allows; empty allows every
+  // provider. A cookie reader refuses the session when this is non-empty and
+  // does not hold provider.
+  repeated string allowedProviders = 12;
+  // The sign-in provider that minted the session, the value allowedProviders
+  // is judged against.
+  string provider = 13;
 }
 
 

@@ -2071,7 +2071,29 @@ type ResolveSessionResponse struct {
 	// membership, resolver, chooser or joined), empty when its creator named
 	// none. It is set from the session record on every answer that carries
 	// the session.
-	PartitionVia  string `protobuf:"bytes,8,opt,name=partitionVia,proto3" json:"partitionVia,omitempty"`
+	PartitionVia string `protobuf:"bytes,8,opt,name=partitionVia,proto3" json:"partitionVia,omitempty"`
+	// The registrable root of the domain the session's cookie is set on. A
+	// cookie reader refuses the session at a host whose registrable root, among
+	// the reader's own cookie roots, is not this one. It and the four fields
+	// after it are set only when the request names the session by sessionId,
+	// the cookie's value, because only a cookie proof judges them; an answer to
+	// a handle leaves them unset.
+	AudienceRoot string `protobuf:"bytes,9,opt,name=audienceRoot,proto3" json:"audienceRoot,omitempty"`
+	// Whether the session's partition requires a second factor of every
+	// session minted into it. A cookie reader refuses a session carrying it
+	// without secondFactor.
+	RequireMfa bool `protobuf:"varint,10,opt,name=requireMfa,proto3" json:"requireMfa,omitempty"`
+	// The application ids the session's partition allows it at; empty allows
+	// every application. A cookie reader refuses the session when this is
+	// non-empty and does not hold the reader's own application id.
+	AllowedApps []string `protobuf:"bytes,11,rep,name=allowedApps,proto3" json:"allowedApps,omitempty"`
+	// The sign-in providers the session's partition allows; empty allows every
+	// provider. A cookie reader refuses the session when this is non-empty and
+	// does not hold provider.
+	AllowedProviders []string `protobuf:"bytes,12,rep,name=allowedProviders,proto3" json:"allowedProviders,omitempty"`
+	// The sign-in provider that minted the session, the value allowedProviders
+	// is judged against.
+	Provider      string `protobuf:"bytes,13,opt,name=provider,proto3" json:"provider,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2158,6 +2180,41 @@ func (x *ResolveSessionResponse) GetProofSecret() string {
 func (x *ResolveSessionResponse) GetPartitionVia() string {
 	if x != nil {
 		return x.PartitionVia
+	}
+	return ""
+}
+
+func (x *ResolveSessionResponse) GetAudienceRoot() string {
+	if x != nil {
+		return x.AudienceRoot
+	}
+	return ""
+}
+
+func (x *ResolveSessionResponse) GetRequireMfa() bool {
+	if x != nil {
+		return x.RequireMfa
+	}
+	return false
+}
+
+func (x *ResolveSessionResponse) GetAllowedApps() []string {
+	if x != nil {
+		return x.AllowedApps
+	}
+	return nil
+}
+
+func (x *ResolveSessionResponse) GetAllowedProviders() []string {
+	if x != nil {
+		return x.AllowedProviders
+	}
+	return nil
+}
+
+func (x *ResolveSessionResponse) GetProvider() string {
+	if x != nil {
+		return x.Provider
 	}
 	return ""
 }
@@ -9410,7 +9467,7 @@ const file_contracts_auth_v1_auth_proto_rawDesc = "" +
 	"\x05error\x18\x03 \x01(\tR\x05error\"S\n" +
 	"\x15ResolveSessionRequest\x12\"\n" +
 	"\tsessionId\x18\x01 \x01(\tB\x04ػ\x18\x03R\tsessionId\x12\x16\n" +
-	"\x06handle\x18\x02 \x01(\tR\x06handle\"\xb3\x02\n" +
+	"\x06handle\x18\x02 \x01(\tR\x06handle\"\xe1\x03\n" +
 	"\x16ResolveSessionResponse\x12\x1c\n" +
 	"\tsessionId\x18\x01 \x01(\tR\tsessionId\x12\x18\n" +
 	"\asubject\x18\x02 \x01(\tR\asubject\x12 \n" +
@@ -9419,7 +9476,15 @@ const file_contracts_auth_v1_auth_proto_rawDesc = "" +
 	"\fsecondFactor\x18\x05 \x01(\bR\fsecondFactor\x12\x16\n" +
 	"\x06native\x18\x06 \x01(\bR\x06native\x12%\n" +
 	"\vproofSecret\x18\a \x01(\tB\x03\x80\x01\x01R\vproofSecret\x12\"\n" +
-	"\fpartitionVia\x18\b \x01(\tR\fpartitionVia\"y\n" +
+	"\fpartitionVia\x18\b \x01(\tR\fpartitionVia\x12\"\n" +
+	"\faudienceRoot\x18\t \x01(\tR\faudienceRoot\x12\x1e\n" +
+	"\n" +
+	"requireMfa\x18\n" +
+	" \x01(\bR\n" +
+	"requireMfa\x12 \n" +
+	"\vallowedApps\x18\v \x03(\tR\vallowedApps\x12*\n" +
+	"\x10allowedProviders\x18\f \x03(\tR\x10allowedProviders\x12\x1a\n" +
+	"\bprovider\x18\r \x01(\tR\bprovider\"y\n" +
 	"\x19LoginWithEmailCodeRequest\x12\x14\n" +
 	"\x05email\x18\x01 \x01(\tR\x05email\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12 \n" +
