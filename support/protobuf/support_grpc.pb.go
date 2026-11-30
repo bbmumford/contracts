@@ -53,6 +53,7 @@ const (
 	SupportService_GetTicketByDiscordChannel_FullMethodName       = "/contracts.support.v1.SupportService/GetTicketByDiscordChannel"
 	SupportService_ReceiveControlInteraction_FullMethodName       = "/contracts.support.v1.SupportService/ReceiveControlInteraction"
 	SupportService_BeginControlLink_FullMethodName                = "/contracts.support.v1.SupportService/BeginControlLink"
+	SupportService_GetControlLink_FullMethodName                  = "/contracts.support.v1.SupportService/GetControlLink"
 	SupportService_CheckHealth_FullMethodName                     = "/contracts.support.v1.SupportService/CheckHealth"
 )
 
@@ -141,6 +142,9 @@ type SupportServiceClient interface {
 	// Mint a one-time code the calling staff member redeems in the chat platform
 	// to link their chat account to their ORBTR account (operator).
 	BeginControlLink(ctx context.Context, in *BeginControlLinkRequest, opts ...grpc.CallOption) (*BeginControlLinkResponse, error)
+	// List the calling staff member's own chat accounts linked to their ORBTR
+	// account (operator): the link status the app shows beside "Link chat account".
+	GetControlLink(ctx context.Context, in *GetControlLinkRequest, opts ...grpc.CallOption) (*GetControlLinkResponse, error)
 	// Verify support service health
 	CheckHealth(ctx context.Context, in *CheckHealthRequest, opts ...grpc.CallOption) (*CheckHealthResponse, error)
 }
@@ -493,6 +497,16 @@ func (c *supportServiceClient) BeginControlLink(ctx context.Context, in *BeginCo
 	return out, nil
 }
 
+func (c *supportServiceClient) GetControlLink(ctx context.Context, in *GetControlLinkRequest, opts ...grpc.CallOption) (*GetControlLinkResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetControlLinkResponse)
+	err := c.cc.Invoke(ctx, SupportService_GetControlLink_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *supportServiceClient) CheckHealth(ctx context.Context, in *CheckHealthRequest, opts ...grpc.CallOption) (*CheckHealthResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CheckHealthResponse)
@@ -588,6 +602,9 @@ type SupportServiceServer interface {
 	// Mint a one-time code the calling staff member redeems in the chat platform
 	// to link their chat account to their ORBTR account (operator).
 	BeginControlLink(context.Context, *BeginControlLinkRequest) (*BeginControlLinkResponse, error)
+	// List the calling staff member's own chat accounts linked to their ORBTR
+	// account (operator): the link status the app shows beside "Link chat account".
+	GetControlLink(context.Context, *GetControlLinkRequest) (*GetControlLinkResponse, error)
 	// Verify support service health
 	CheckHealth(context.Context, *CheckHealthRequest) (*CheckHealthResponse, error)
 	mustEmbedUnimplementedSupportServiceServer()
@@ -701,6 +718,9 @@ func (UnimplementedSupportServiceServer) ReceiveControlInteraction(context.Conte
 }
 func (UnimplementedSupportServiceServer) BeginControlLink(context.Context, *BeginControlLinkRequest) (*BeginControlLinkResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method BeginControlLink not implemented")
+}
+func (UnimplementedSupportServiceServer) GetControlLink(context.Context, *GetControlLinkRequest) (*GetControlLinkResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetControlLink not implemented")
 }
 func (UnimplementedSupportServiceServer) CheckHealth(context.Context, *CheckHealthRequest) (*CheckHealthResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CheckHealth not implemented")
@@ -1338,6 +1358,24 @@ func _SupportService_BeginControlLink_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SupportService_GetControlLink_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetControlLinkRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SupportServiceServer).GetControlLink(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SupportService_GetControlLink_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SupportServiceServer).GetControlLink(ctx, req.(*GetControlLinkRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SupportService_CheckHealth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CheckHealthRequest)
 	if err := dec(in); err != nil {
@@ -1498,6 +1536,10 @@ var SupportService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "BeginControlLink",
 			Handler:    _SupportService_BeginControlLink_Handler,
+		},
+		{
+			MethodName: "GetControlLink",
+			Handler:    _SupportService_GetControlLink_Handler,
 		},
 		{
 			MethodName: "CheckHealth",

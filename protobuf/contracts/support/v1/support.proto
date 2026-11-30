@@ -265,6 +265,11 @@ service SupportService {
   rpc BeginControlLink(BeginControlLinkRequest) returns (BeginControlLinkResponse) {
   }
 
+  // List the calling staff member's own chat accounts linked to their ORBTR
+  // account (operator): the link status the app shows beside "Link chat account".
+  rpc GetControlLink(GetControlLinkRequest) returns (GetControlLinkResponse) {
+  }
+
   // ========== Health ==========
 
   // Verify support service health
@@ -694,6 +699,19 @@ message BeginControlLinkRequest {}
 message BeginControlLinkResponse {
   string code      = 1; // shown once to the person; the server keeps only its hash
   string expiresAt = 2; // RFC 3339; the code is refused after it
+}
+
+// The person is the sealed caller; the request names no account.
+message GetControlLinkRequest {}
+message GetControlLinkResponse {
+  repeated ControlLink links = 1; // the caller's links, by platform, workspace and chat account
+}
+// One chat account linked to the caller's ORBTR account.
+message ControlLink {
+  string platform     = 1; // the chat platform, "discord"
+  string workspace    = 2; // the platform's server (Discord guild) id
+  string externalUser = 3; // the chat account's id on the platform
+  string linkedAt     = 4; // RFC 3339
 }
 
 // ----- Health -----
