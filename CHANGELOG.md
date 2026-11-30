@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/bbmumford/contracts/compare/v0.3.0...v0.3.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* a partition switch names its target in targetPartitionId, which no bridge stamps ([c43ece8](https://github.com/bbmumford/contracts/commit/c43ece8729228551517486f1e3e6840ff8a4cef9))
+
 ## [0.3.0](https://github.com/bbmumford/contracts/compare/v0.2.0...v0.3.0) (2026-11-30)
 
 
