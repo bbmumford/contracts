@@ -1207,11 +1207,13 @@ message ConfirmSecondFactorEnrolmentResponse {
 
 
 // SwitchPartitionRequest names the caller's session, the id a surface's credential
-// reader proved for this request, and the partition to switch it to. client_ip and
-// app are LoginWithEmailCodeRequest's.
+// reader proved for this request, and the partition to switch it to,
+// targetPartitionId: the request's own choice, never the caller's partition, so it
+// carries no caller option and no bridge stamps it. client_ip and app are
+// LoginWithEmailCodeRequest's.
 message SwitchPartitionRequest {
   string sessionId = 1 [(contracts.options.v1.caller) = CALLER_SESSION];
-  string partitionId = 2 [(contracts.options.v1.caller) = CALLER_PARTITION];
+  string targetPartitionId = 2;
   string clientIp = 3 [(contracts.options.v1.caller) = CALLER_ADDRESS];
   string app = 4;
 }

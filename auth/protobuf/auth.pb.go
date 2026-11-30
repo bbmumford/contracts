@@ -4152,16 +4152,18 @@ func (x *ConfirmSecondFactorEnrolmentResponse) GetBackupCodes() []string {
 }
 
 // SwitchPartitionRequest names the caller's session, the id a surface's credential
-// reader proved for this request, and the partition to switch it to. client_ip and
-// app are LoginWithEmailCodeRequest's.
+// reader proved for this request, and the partition to switch it to,
+// targetPartitionId: the request's own choice, never the caller's partition, so it
+// carries no caller option and no bridge stamps it. client_ip and app are
+// LoginWithEmailCodeRequest's.
 type SwitchPartitionRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	SessionId     string                 `protobuf:"bytes,1,opt,name=sessionId,proto3" json:"sessionId,omitempty"`
-	PartitionId   string                 `protobuf:"bytes,2,opt,name=partitionId,proto3" json:"partitionId,omitempty"`
-	ClientIp      string                 `protobuf:"bytes,3,opt,name=clientIp,proto3" json:"clientIp,omitempty"`
-	App           string                 `protobuf:"bytes,4,opt,name=app,proto3" json:"app,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	SessionId         string                 `protobuf:"bytes,1,opt,name=sessionId,proto3" json:"sessionId,omitempty"`
+	TargetPartitionId string                 `protobuf:"bytes,2,opt,name=targetPartitionId,proto3" json:"targetPartitionId,omitempty"`
+	ClientIp          string                 `protobuf:"bytes,3,opt,name=clientIp,proto3" json:"clientIp,omitempty"`
+	App               string                 `protobuf:"bytes,4,opt,name=app,proto3" json:"app,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *SwitchPartitionRequest) Reset() {
@@ -4201,9 +4203,9 @@ func (x *SwitchPartitionRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *SwitchPartitionRequest) GetPartitionId() string {
+func (x *SwitchPartitionRequest) GetTargetPartitionId() string {
 	if x != nil {
-		return x.PartitionId
+		return x.TargetPartitionId
 	}
 	return ""
 }
@@ -9581,10 +9583,10 @@ const file_contracts_auth_v1_auth_proto_rawDesc = "" +
 	"\fnativeReturn\x18\n" +
 	" \x01(\tR\fnativeReturn\x12\"\n" +
 	"\faccessDenied\x18\v \x01(\tR\faccessDenied\x12 \n" +
-	"\vbackupCodes\x18\f \x03(\tR\vbackupCodes\"\x98\x01\n" +
+	"\vbackupCodes\x18\f \x03(\tR\vbackupCodes\"\x9e\x01\n" +
 	"\x16SwitchPartitionRequest\x12\"\n" +
-	"\tsessionId\x18\x01 \x01(\tB\x04ػ\x18\x03R\tsessionId\x12&\n" +
-	"\vpartitionId\x18\x02 \x01(\tB\x04ػ\x18\x01R\vpartitionId\x12 \n" +
+	"\tsessionId\x18\x01 \x01(\tB\x04ػ\x18\x03R\tsessionId\x12,\n" +
+	"\x11targetPartitionId\x18\x02 \x01(\tR\x11targetPartitionId\x12 \n" +
 	"\bclientIp\x18\x03 \x01(\tB\x04ػ\x18\x04R\bclientIp\x12\x10\n" +
 	"\x03app\x18\x04 \x01(\tR\x03app\"\xbd\x03\n" +
 	"\x17SwitchPartitionResponse\x12\x1c\n" +
