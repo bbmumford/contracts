@@ -251,6 +251,20 @@ service SupportService {
   rpc GetTicketByDiscordChannel(GetTicketByDiscordChannelRequest) returns (GetTicketByDiscordChannelResponse) {
   }
 
+  // ========== Chat control channel ==========
+
+  // Answer one interaction the chat platform signed (a staff press, form or
+  // command in the control channel). The server checks the platform's
+  // signature over the raw body itself, so the caller carries no credential of
+  // its own; the answer is the body to return to the platform.
+  rpc ReceiveControlInteraction(ReceiveControlInteractionRequest) returns (ReceiveControlInteractionResponse) {
+  }
+
+  // Mint a one-time code the calling staff member redeems in the chat platform
+  // to link their chat account to their ORBTR account (operator).
+  rpc BeginControlLink(BeginControlLinkRequest) returns (BeginControlLinkResponse) {
+  }
+
   // ========== Health ==========
 
   // Verify support service health
@@ -659,6 +673,28 @@ message SetDiscordThreadResponse { bool success = 1; }
 
 message GetTicketByDiscordChannelRequest { string channelId = 1; }
 message GetTicketByDiscordChannelResponse { Ticket ticket = 1; }
+
+// ----- Chat control channel -----
+
+// One interaction exactly as the platform delivered it: the server verifies
+// signature over the timestamp followed by the body, so neither may be re-encoded.
+message ReceiveControlInteractionRequest {
+  string platform  = 1; // the chat platform, "discord"
+  bytes  body      = 2; // the request body as received, byte for byte
+  string signature = 3; // the platform's signature header, as sent
+  string timestamp = 4; // the platform's signature timestamp header, as sent
+}
+message ReceiveControlInteractionResponse {
+  bytes  body        = 1; // the response body to return to the platform
+  string contentType = 2; // its media type
+}
+
+// The person is the sealed caller; the request names no account.
+message BeginControlLinkRequest {}
+message BeginControlLinkResponse {
+  string code      = 1; // shown once to the person; the server keeps only its hash
+  string expiresAt = 2; // RFC 3339; the code is refused after it
+}
 
 // ----- Health -----
 

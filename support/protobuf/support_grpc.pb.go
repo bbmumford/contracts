@@ -51,6 +51,8 @@ const (
 	SupportService_UpdateTicketAdmin_FullMethodName               = "/contracts.support.v1.SupportService/UpdateTicketAdmin"
 	SupportService_SetDiscordThread_FullMethodName                = "/contracts.support.v1.SupportService/SetDiscordThread"
 	SupportService_GetTicketByDiscordChannel_FullMethodName       = "/contracts.support.v1.SupportService/GetTicketByDiscordChannel"
+	SupportService_ReceiveControlInteraction_FullMethodName       = "/contracts.support.v1.SupportService/ReceiveControlInteraction"
+	SupportService_BeginControlLink_FullMethodName                = "/contracts.support.v1.SupportService/BeginControlLink"
 	SupportService_CheckHealth_FullMethodName                     = "/contracts.support.v1.SupportService/CheckHealth"
 )
 
@@ -131,6 +133,14 @@ type SupportServiceClient interface {
 	SetDiscordThread(ctx context.Context, in *SetDiscordThreadRequest, opts ...grpc.CallOption) (*SetDiscordThreadResponse, error)
 	// Find ticket by Discord thread channel ID (admin)
 	GetTicketByDiscordChannel(ctx context.Context, in *GetTicketByDiscordChannelRequest, opts ...grpc.CallOption) (*GetTicketByDiscordChannelResponse, error)
+	// Answer one interaction the chat platform signed (a staff press, form or
+	// command in the control channel). The server checks the platform's
+	// signature over the raw body itself, so the caller carries no credential of
+	// its own; the answer is the body to return to the platform.
+	ReceiveControlInteraction(ctx context.Context, in *ReceiveControlInteractionRequest, opts ...grpc.CallOption) (*ReceiveControlInteractionResponse, error)
+	// Mint a one-time code the calling staff member redeems in the chat platform
+	// to link their chat account to their ORBTR account (operator).
+	BeginControlLink(ctx context.Context, in *BeginControlLinkRequest, opts ...grpc.CallOption) (*BeginControlLinkResponse, error)
 	// Verify support service health
 	CheckHealth(ctx context.Context, in *CheckHealthRequest, opts ...grpc.CallOption) (*CheckHealthResponse, error)
 }
@@ -463,6 +473,26 @@ func (c *supportServiceClient) GetTicketByDiscordChannel(ctx context.Context, in
 	return out, nil
 }
 
+func (c *supportServiceClient) ReceiveControlInteraction(ctx context.Context, in *ReceiveControlInteractionRequest, opts ...grpc.CallOption) (*ReceiveControlInteractionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReceiveControlInteractionResponse)
+	err := c.cc.Invoke(ctx, SupportService_ReceiveControlInteraction_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *supportServiceClient) BeginControlLink(ctx context.Context, in *BeginControlLinkRequest, opts ...grpc.CallOption) (*BeginControlLinkResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BeginControlLinkResponse)
+	err := c.cc.Invoke(ctx, SupportService_BeginControlLink_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *supportServiceClient) CheckHealth(ctx context.Context, in *CheckHealthRequest, opts ...grpc.CallOption) (*CheckHealthResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CheckHealthResponse)
@@ -550,6 +580,14 @@ type SupportServiceServer interface {
 	SetDiscordThread(context.Context, *SetDiscordThreadRequest) (*SetDiscordThreadResponse, error)
 	// Find ticket by Discord thread channel ID (admin)
 	GetTicketByDiscordChannel(context.Context, *GetTicketByDiscordChannelRequest) (*GetTicketByDiscordChannelResponse, error)
+	// Answer one interaction the chat platform signed (a staff press, form or
+	// command in the control channel). The server checks the platform's
+	// signature over the raw body itself, so the caller carries no credential of
+	// its own; the answer is the body to return to the platform.
+	ReceiveControlInteraction(context.Context, *ReceiveControlInteractionRequest) (*ReceiveControlInteractionResponse, error)
+	// Mint a one-time code the calling staff member redeems in the chat platform
+	// to link their chat account to their ORBTR account (operator).
+	BeginControlLink(context.Context, *BeginControlLinkRequest) (*BeginControlLinkResponse, error)
 	// Verify support service health
 	CheckHealth(context.Context, *CheckHealthRequest) (*CheckHealthResponse, error)
 	mustEmbedUnimplementedSupportServiceServer()
@@ -657,6 +695,12 @@ func (UnimplementedSupportServiceServer) SetDiscordThread(context.Context, *SetD
 }
 func (UnimplementedSupportServiceServer) GetTicketByDiscordChannel(context.Context, *GetTicketByDiscordChannelRequest) (*GetTicketByDiscordChannelResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetTicketByDiscordChannel not implemented")
+}
+func (UnimplementedSupportServiceServer) ReceiveControlInteraction(context.Context, *ReceiveControlInteractionRequest) (*ReceiveControlInteractionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReceiveControlInteraction not implemented")
+}
+func (UnimplementedSupportServiceServer) BeginControlLink(context.Context, *BeginControlLinkRequest) (*BeginControlLinkResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method BeginControlLink not implemented")
 }
 func (UnimplementedSupportServiceServer) CheckHealth(context.Context, *CheckHealthRequest) (*CheckHealthResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CheckHealth not implemented")
@@ -1258,6 +1302,42 @@ func _SupportService_GetTicketByDiscordChannel_Handler(srv interface{}, ctx cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SupportService_ReceiveControlInteraction_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReceiveControlInteractionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SupportServiceServer).ReceiveControlInteraction(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SupportService_ReceiveControlInteraction_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SupportServiceServer).ReceiveControlInteraction(ctx, req.(*ReceiveControlInteractionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SupportService_BeginControlLink_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BeginControlLinkRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SupportServiceServer).BeginControlLink(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SupportService_BeginControlLink_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SupportServiceServer).BeginControlLink(ctx, req.(*BeginControlLinkRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SupportService_CheckHealth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CheckHealthRequest)
 	if err := dec(in); err != nil {
@@ -1410,6 +1490,14 @@ var SupportService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetTicketByDiscordChannel",
 			Handler:    _SupportService_GetTicketByDiscordChannel_Handler,
+		},
+		{
+			MethodName: "ReceiveControlInteraction",
+			Handler:    _SupportService_ReceiveControlInteraction_Handler,
+		},
+		{
+			MethodName: "BeginControlLink",
+			Handler:    _SupportService_BeginControlLink_Handler,
 		},
 		{
 			MethodName: "CheckHealth",
