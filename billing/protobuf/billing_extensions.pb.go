@@ -112,12 +112,12 @@ type ApplyDiscountResponse struct {
 	// True when the (customer / subscription, discount) pair was already
 	// applied. The handler treats this as success (idempotent retry).
 	AlreadyApplied bool `protobuf:"varint,4,opt,name=alreadyApplied,proto3" json:"alreadyApplied,omitempty"`
-	// Subtotal-cents diff that this discount produces against the active
-	// subscription. Zero for customer-wide discounts whose effect is
-	// computed at the next invoice rendering.
+	// The cents this discount takes off the provider's preview of the next
+	// invoice, read once the discount is attached, customer-wide discounts
+	// included. Zero when the preview fails or its amount does not fit an int32.
 	AppliedAmountCents int32 `protobuf:"varint,5,opt,name=appliedAmountCents,proto3" json:"appliedAmountCents,omitempty"`
-	// Subtotal-cents of the affected subscription after the discount is
-	// applied. Zero for customer-wide discounts (see appliedAmountCents).
+	// The subtotal-cents of that next-invoice preview after every discount on
+	// it. Zero when the preview fails (see appliedAmountCents).
 	NewSubtotalCents int32 `protobuf:"varint,6,opt,name=newSubtotalCents,proto3" json:"newSubtotalCents,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache

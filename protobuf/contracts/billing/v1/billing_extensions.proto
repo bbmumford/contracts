@@ -38,12 +38,12 @@ message ApplyDiscountResponse {
   // True when the (customer / subscription, discount) pair was already
   // applied. The handler treats this as success (idempotent retry).
   bool alreadyApplied = 4;
-  // Subtotal-cents diff that this discount produces against the active
-  // subscription. Zero for customer-wide discounts whose effect is
-  // computed at the next invoice rendering.
+  // The cents this discount takes off the provider's preview of the next
+  // invoice, read once the discount is attached, customer-wide discounts
+  // included. Zero when the preview fails or its amount does not fit an int32.
   int32 appliedAmountCents = 5;
-  // Subtotal-cents of the affected subscription after the discount is
-  // applied. Zero for customer-wide discounts (see appliedAmountCents).
+  // The subtotal-cents of that next-invoice preview after every discount on
+  // it. Zero when the preview fails (see appliedAmountCents).
   int32 newSubtotalCents = 6;
 }
 
