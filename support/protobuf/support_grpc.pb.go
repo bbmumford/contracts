@@ -55,6 +55,13 @@ const (
 	SupportService_BeginControlLink_FullMethodName                = "/contracts.support.v1.SupportService/BeginControlLink"
 	SupportService_GetControlLink_FullMethodName                  = "/contracts.support.v1.SupportService/GetControlLink"
 	SupportService_ReceiveSupportEmail_FullMethodName             = "/contracts.support.v1.SupportService/ReceiveSupportEmail"
+	SupportService_StartVisitorSession_FullMethodName             = "/contracts.support.v1.SupportService/StartVisitorSession"
+	SupportService_AskVisitorAssistant_FullMethodName             = "/contracts.support.v1.SupportService/AskVisitorAssistant"
+	SupportService_SendVisitorCode_FullMethodName                 = "/contracts.support.v1.SupportService/SendVisitorCode"
+	SupportService_ConfirmVisitorCode_FullMethodName              = "/contracts.support.v1.SupportService/ConfirmVisitorCode"
+	SupportService_OpenVisitorTicket_FullMethodName               = "/contracts.support.v1.SupportService/OpenVisitorTicket"
+	SupportService_PostVisitorMessage_FullMethodName              = "/contracts.support.v1.SupportService/PostVisitorMessage"
+	SupportService_GetVisitorMessages_FullMethodName              = "/contracts.support.v1.SupportService/GetVisitorMessages"
 	SupportService_CheckHealth_FullMethodName                     = "/contracts.support.v1.SupportService/CheckHealth"
 )
 
@@ -151,6 +158,24 @@ type SupportServiceClient interface {
 	// otherwise opens a ticket; a message whose Message-ID is already filed
 	// writes nothing. Internal: the mail edge dials it over the mesh.
 	ReceiveSupportEmail(ctx context.Context, in *ReceiveSupportEmailRequest, opts ...grpc.CallOption) (*ReceiveSupportEmailResponse, error)
+	// Open an anonymous visitor session: a signed token naming a visitor id and
+	// its expiry.
+	StartVisitorSession(ctx context.Context, in *StartVisitorSessionRequest, opts ...grpc.CallOption) (*StartVisitorSessionResponse, error)
+	// Answer the visitor's conversation so far with the assistant.
+	AskVisitorAssistant(ctx context.Context, in *AskVisitorAssistantRequest, opts ...grpc.CallOption) (*AskVisitorAssistantResponse, error)
+	// Mail a one-time code to the address the visitor gives, which they confirm
+	// before a file or a ticket.
+	SendVisitorCode(ctx context.Context, in *SendVisitorCodeRequest, opts ...grpc.CallOption) (*SendVisitorCodeResponse, error)
+	// Confirm the mailed code: the answer is the session's token naming the
+	// confirmed address.
+	ConfirmVisitorCode(ctx context.Context, in *ConfirmVisitorCodeRequest, opts ...grpc.CallOption) (*ConfirmVisitorCodeResponse, error)
+	// File a ticket for a confirmed visitor with the conversation so far: the
+	// answer is the session's token naming the ticket.
+	OpenVisitorTicket(ctx context.Context, in *OpenVisitorTicketRequest, opts ...grpc.CallOption) (*OpenVisitorTicketResponse, error)
+	// Add the visitor's message to their ticket.
+	PostVisitorMessage(ctx context.Context, in *PostVisitorMessageRequest, opts ...grpc.CallOption) (*PostVisitorMessageResponse, error)
+	// List the ticket's messages the visitor sees, since a time.
+	GetVisitorMessages(ctx context.Context, in *GetVisitorMessagesRequest, opts ...grpc.CallOption) (*GetVisitorMessagesResponse, error)
 	// Verify support service health
 	CheckHealth(ctx context.Context, in *CheckHealthRequest, opts ...grpc.CallOption) (*CheckHealthResponse, error)
 }
@@ -523,6 +548,76 @@ func (c *supportServiceClient) ReceiveSupportEmail(ctx context.Context, in *Rece
 	return out, nil
 }
 
+func (c *supportServiceClient) StartVisitorSession(ctx context.Context, in *StartVisitorSessionRequest, opts ...grpc.CallOption) (*StartVisitorSessionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StartVisitorSessionResponse)
+	err := c.cc.Invoke(ctx, SupportService_StartVisitorSession_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *supportServiceClient) AskVisitorAssistant(ctx context.Context, in *AskVisitorAssistantRequest, opts ...grpc.CallOption) (*AskVisitorAssistantResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AskVisitorAssistantResponse)
+	err := c.cc.Invoke(ctx, SupportService_AskVisitorAssistant_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *supportServiceClient) SendVisitorCode(ctx context.Context, in *SendVisitorCodeRequest, opts ...grpc.CallOption) (*SendVisitorCodeResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SendVisitorCodeResponse)
+	err := c.cc.Invoke(ctx, SupportService_SendVisitorCode_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *supportServiceClient) ConfirmVisitorCode(ctx context.Context, in *ConfirmVisitorCodeRequest, opts ...grpc.CallOption) (*ConfirmVisitorCodeResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ConfirmVisitorCodeResponse)
+	err := c.cc.Invoke(ctx, SupportService_ConfirmVisitorCode_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *supportServiceClient) OpenVisitorTicket(ctx context.Context, in *OpenVisitorTicketRequest, opts ...grpc.CallOption) (*OpenVisitorTicketResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OpenVisitorTicketResponse)
+	err := c.cc.Invoke(ctx, SupportService_OpenVisitorTicket_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *supportServiceClient) PostVisitorMessage(ctx context.Context, in *PostVisitorMessageRequest, opts ...grpc.CallOption) (*PostVisitorMessageResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PostVisitorMessageResponse)
+	err := c.cc.Invoke(ctx, SupportService_PostVisitorMessage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *supportServiceClient) GetVisitorMessages(ctx context.Context, in *GetVisitorMessagesRequest, opts ...grpc.CallOption) (*GetVisitorMessagesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetVisitorMessagesResponse)
+	err := c.cc.Invoke(ctx, SupportService_GetVisitorMessages_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *supportServiceClient) CheckHealth(ctx context.Context, in *CheckHealthRequest, opts ...grpc.CallOption) (*CheckHealthResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CheckHealthResponse)
@@ -626,6 +721,24 @@ type SupportServiceServer interface {
 	// otherwise opens a ticket; a message whose Message-ID is already filed
 	// writes nothing. Internal: the mail edge dials it over the mesh.
 	ReceiveSupportEmail(context.Context, *ReceiveSupportEmailRequest) (*ReceiveSupportEmailResponse, error)
+	// Open an anonymous visitor session: a signed token naming a visitor id and
+	// its expiry.
+	StartVisitorSession(context.Context, *StartVisitorSessionRequest) (*StartVisitorSessionResponse, error)
+	// Answer the visitor's conversation so far with the assistant.
+	AskVisitorAssistant(context.Context, *AskVisitorAssistantRequest) (*AskVisitorAssistantResponse, error)
+	// Mail a one-time code to the address the visitor gives, which they confirm
+	// before a file or a ticket.
+	SendVisitorCode(context.Context, *SendVisitorCodeRequest) (*SendVisitorCodeResponse, error)
+	// Confirm the mailed code: the answer is the session's token naming the
+	// confirmed address.
+	ConfirmVisitorCode(context.Context, *ConfirmVisitorCodeRequest) (*ConfirmVisitorCodeResponse, error)
+	// File a ticket for a confirmed visitor with the conversation so far: the
+	// answer is the session's token naming the ticket.
+	OpenVisitorTicket(context.Context, *OpenVisitorTicketRequest) (*OpenVisitorTicketResponse, error)
+	// Add the visitor's message to their ticket.
+	PostVisitorMessage(context.Context, *PostVisitorMessageRequest) (*PostVisitorMessageResponse, error)
+	// List the ticket's messages the visitor sees, since a time.
+	GetVisitorMessages(context.Context, *GetVisitorMessagesRequest) (*GetVisitorMessagesResponse, error)
 	// Verify support service health
 	CheckHealth(context.Context, *CheckHealthRequest) (*CheckHealthResponse, error)
 	mustEmbedUnimplementedSupportServiceServer()
@@ -745,6 +858,27 @@ func (UnimplementedSupportServiceServer) GetControlLink(context.Context, *GetCon
 }
 func (UnimplementedSupportServiceServer) ReceiveSupportEmail(context.Context, *ReceiveSupportEmailRequest) (*ReceiveSupportEmailResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReceiveSupportEmail not implemented")
+}
+func (UnimplementedSupportServiceServer) StartVisitorSession(context.Context, *StartVisitorSessionRequest) (*StartVisitorSessionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method StartVisitorSession not implemented")
+}
+func (UnimplementedSupportServiceServer) AskVisitorAssistant(context.Context, *AskVisitorAssistantRequest) (*AskVisitorAssistantResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AskVisitorAssistant not implemented")
+}
+func (UnimplementedSupportServiceServer) SendVisitorCode(context.Context, *SendVisitorCodeRequest) (*SendVisitorCodeResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SendVisitorCode not implemented")
+}
+func (UnimplementedSupportServiceServer) ConfirmVisitorCode(context.Context, *ConfirmVisitorCodeRequest) (*ConfirmVisitorCodeResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ConfirmVisitorCode not implemented")
+}
+func (UnimplementedSupportServiceServer) OpenVisitorTicket(context.Context, *OpenVisitorTicketRequest) (*OpenVisitorTicketResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method OpenVisitorTicket not implemented")
+}
+func (UnimplementedSupportServiceServer) PostVisitorMessage(context.Context, *PostVisitorMessageRequest) (*PostVisitorMessageResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method PostVisitorMessage not implemented")
+}
+func (UnimplementedSupportServiceServer) GetVisitorMessages(context.Context, *GetVisitorMessagesRequest) (*GetVisitorMessagesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetVisitorMessages not implemented")
 }
 func (UnimplementedSupportServiceServer) CheckHealth(context.Context, *CheckHealthRequest) (*CheckHealthResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CheckHealth not implemented")
@@ -1418,6 +1552,132 @@ func _SupportService_ReceiveSupportEmail_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SupportService_StartVisitorSession_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartVisitorSessionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SupportServiceServer).StartVisitorSession(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SupportService_StartVisitorSession_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SupportServiceServer).StartVisitorSession(ctx, req.(*StartVisitorSessionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SupportService_AskVisitorAssistant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AskVisitorAssistantRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SupportServiceServer).AskVisitorAssistant(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SupportService_AskVisitorAssistant_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SupportServiceServer).AskVisitorAssistant(ctx, req.(*AskVisitorAssistantRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SupportService_SendVisitorCode_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SendVisitorCodeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SupportServiceServer).SendVisitorCode(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SupportService_SendVisitorCode_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SupportServiceServer).SendVisitorCode(ctx, req.(*SendVisitorCodeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SupportService_ConfirmVisitorCode_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ConfirmVisitorCodeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SupportServiceServer).ConfirmVisitorCode(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SupportService_ConfirmVisitorCode_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SupportServiceServer).ConfirmVisitorCode(ctx, req.(*ConfirmVisitorCodeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SupportService_OpenVisitorTicket_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OpenVisitorTicketRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SupportServiceServer).OpenVisitorTicket(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SupportService_OpenVisitorTicket_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SupportServiceServer).OpenVisitorTicket(ctx, req.(*OpenVisitorTicketRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SupportService_PostVisitorMessage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PostVisitorMessageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SupportServiceServer).PostVisitorMessage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SupportService_PostVisitorMessage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SupportServiceServer).PostVisitorMessage(ctx, req.(*PostVisitorMessageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SupportService_GetVisitorMessages_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetVisitorMessagesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SupportServiceServer).GetVisitorMessages(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SupportService_GetVisitorMessages_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SupportServiceServer).GetVisitorMessages(ctx, req.(*GetVisitorMessagesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SupportService_CheckHealth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CheckHealthRequest)
 	if err := dec(in); err != nil {
@@ -1586,6 +1846,34 @@ var SupportService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ReceiveSupportEmail",
 			Handler:    _SupportService_ReceiveSupportEmail_Handler,
+		},
+		{
+			MethodName: "StartVisitorSession",
+			Handler:    _SupportService_StartVisitorSession_Handler,
+		},
+		{
+			MethodName: "AskVisitorAssistant",
+			Handler:    _SupportService_AskVisitorAssistant_Handler,
+		},
+		{
+			MethodName: "SendVisitorCode",
+			Handler:    _SupportService_SendVisitorCode_Handler,
+		},
+		{
+			MethodName: "ConfirmVisitorCode",
+			Handler:    _SupportService_ConfirmVisitorCode_Handler,
+		},
+		{
+			MethodName: "OpenVisitorTicket",
+			Handler:    _SupportService_OpenVisitorTicket_Handler,
+		},
+		{
+			MethodName: "PostVisitorMessage",
+			Handler:    _SupportService_PostVisitorMessage_Handler,
+		},
+		{
+			MethodName: "GetVisitorMessages",
+			Handler:    _SupportService_GetVisitorMessages_Handler,
 		},
 		{
 			MethodName: "CheckHealth",

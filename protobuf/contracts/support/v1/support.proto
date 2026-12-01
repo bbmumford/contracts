@@ -279,6 +279,44 @@ service SupportService {
   rpc ReceiveSupportEmail(ReceiveSupportEmailRequest) returns (ReceiveSupportEmailResponse) {
   }
 
+  // ========== The help widget's visitor session ==========
+  //
+  // Each takes the visitor token StartVisitorSession minted as its credential;
+  // the caller is the endpoint serving the widget, whose partition a ticket
+  // files under.
+
+  // Open an anonymous visitor session: a signed token naming a visitor id and
+  // its expiry.
+  rpc StartVisitorSession(StartVisitorSessionRequest) returns (StartVisitorSessionResponse) {
+  }
+
+  // Answer the visitor's conversation so far with the assistant.
+  rpc AskVisitorAssistant(AskVisitorAssistantRequest) returns (AskVisitorAssistantResponse) {
+  }
+
+  // Mail a one-time code to the address the visitor gives, which they confirm
+  // before a file or a ticket.
+  rpc SendVisitorCode(SendVisitorCodeRequest) returns (SendVisitorCodeResponse) {
+  }
+
+  // Confirm the mailed code: the answer is the session's token naming the
+  // confirmed address.
+  rpc ConfirmVisitorCode(ConfirmVisitorCodeRequest) returns (ConfirmVisitorCodeResponse) {
+  }
+
+  // File a ticket for a confirmed visitor with the conversation so far: the
+  // answer is the session's token naming the ticket.
+  rpc OpenVisitorTicket(OpenVisitorTicketRequest) returns (OpenVisitorTicketResponse) {
+  }
+
+  // Add the visitor's message to their ticket.
+  rpc PostVisitorMessage(PostVisitorMessageRequest) returns (PostVisitorMessageResponse) {
+  }
+
+  // List the ticket's messages the visitor sees, since a time.
+  rpc GetVisitorMessages(GetVisitorMessagesRequest) returns (GetVisitorMessagesResponse) {
+  }
+
   // ========== Health ==========
 
   // Verify support service health
@@ -756,4 +794,75 @@ message ReceiveSupportEmailResponse {
   string ticketNumber = 2;
   bool   created      = 3; // the message opened a ticket
   bool   duplicate    = 4; // its Message-ID was already filed; nothing was written
+}
+
+// One line of a visitor's conversation: role "user" or "assistant".
+message VisitorTurn {
+  string role = 1;
+  string text = 2;
+}
+
+// A help-centre page an assistant answer drew on.
+message VisitorSource {
+  string title = 1;
+  string url   = 2;
+}
+
+message StartVisitorSessionRequest {}
+message StartVisitorSessionResponse {
+  string token     = 1;
+  string expiresAt = 2; // RFC 3339
+}
+
+message AskVisitorAssistantRequest {
+  string token               = 1;
+  repeated VisitorTurn turns = 2; // the conversation so far, the visitor's question last
+}
+message AskVisitorAssistantResponse {
+  string text                    = 1;
+  bool   handOff                 = 2; // the assistant cannot finish: offer a person
+  repeated VisitorSource sources = 3;
+}
+
+message SendVisitorCodeRequest {
+  string token = 1;
+  string email = 2;
+}
+message SendVisitorCodeResponse {
+  string expiresAt = 1; // when the code stops being accepted
+}
+
+message ConfirmVisitorCodeRequest {
+  string token = 1;
+  string code  = 2;
+}
+message ConfirmVisitorCodeResponse {
+  string token = 1; // the session's token naming the confirmed address
+}
+
+message OpenVisitorTicketRequest {
+  string token                          = 1;
+  string subject                        = 2;
+  repeated VisitorTurn turns            = 3; // the conversation so far, filed as the ticket's first messages
+  repeated StagedAttachment attachments = 4;
+}
+message OpenVisitorTicketResponse {
+  string token        = 1; // the session's token naming the ticket
+  string ticketNumber = 2;
+}
+
+message PostVisitorMessageRequest {
+  string token                          = 1;
+  string text                           = 2;
+  repeated StagedAttachment attachments = 3;
+}
+message PostVisitorMessageResponse {}
+
+message GetVisitorMessagesRequest {
+  string token = 1;
+  string since = 2; // RFC 3339; empty lists every message
+}
+message GetVisitorMessagesResponse {
+  repeated TicketMessage messages = 1;
+  string now                      = 2; // the next call's since
 }
