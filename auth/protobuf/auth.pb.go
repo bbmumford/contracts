@@ -9226,14 +9226,22 @@ func (x *DescribeCallerResponse) GetPartitionLabelPlural() string {
 	return ""
 }
 
-// SpendIDRequest names the id to spend, the namespace it is spent in (the
-// asking endpoint's lower-case host name) and the instant after which it may
-// be spent again, at most an hour past the host's clock.
+// SpendIDRequest names the id to spend, the kind of single-use id it is, the
+// namespace it is spent in (the asking endpoint's lower-case host name) and
+// the instant after which it may be spent again, at most an hour past the
+// host's clock.
 type SpendIDRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Namespace     string                 `protobuf:"bytes,1,opt,name=namespace,proto3" json:"namespace,omitempty"`
-	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
-	ExpiresAt     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Namespace string                 `protobuf:"bytes,1,opt,name=namespace,proto3" json:"namespace,omitempty"`
+	// The id as the asking endpoint minted it, with no kind or namespace
+	// prefix: the host builds the stored key from kind and namespace.
+	Id        string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	ExpiresAt *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	// The single-use kind the id is spent under, a kind the host declares on
+	// its spent list (requestProof for a request proof's nonce); the host
+	// refuses an empty or undeclared kind, so no id lands under a key no kind
+	// keeps apart from the others.
+	Kind          string `protobuf:"bytes,4,opt,name=kind,proto3" json:"kind,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -9287,6 +9295,13 @@ func (x *SpendIDRequest) GetExpiresAt() *timestamppb.Timestamp {
 		return x.ExpiresAt
 	}
 	return nil
+}
+
+func (x *SpendIDRequest) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
 }
 
 // SpendIDResponse answers first true when no unexpired spend of the id in its
@@ -10019,11 +10034,12 @@ const file_contracts_auth_v1_auth_proto_rawDesc = "" +
 	"\x04plan\x18\n" +
 	" \x01(\tR\x04plan\x12&\n" +
 	"\x0epartitionLabel\x18\v \x01(\tR\x0epartitionLabel\x122\n" +
-	"\x14partitionLabelPlural\x18\f \x01(\tR\x14partitionLabelPlural\"x\n" +
+	"\x14partitionLabelPlural\x18\f \x01(\tR\x14partitionLabelPlural\"\x8c\x01\n" +
 	"\x0eSpendIDRequest\x12\x1c\n" +
 	"\tnamespace\x18\x01 \x01(\tR\tnamespace\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x128\n" +
-	"\texpiresAt\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"'\n" +
+	"\texpiresAt\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12\x12\n" +
+	"\x04kind\x18\x04 \x01(\tR\x04kind\"'\n" +
 	"\x0fSpendIDResponse\x12\x14\n" +
 	"\x05first\x18\x01 \x01(\bR\x05first2\xbe=\n" +
 	"\vAuthService\x12~\n" +

@@ -1892,13 +1892,21 @@ message DescribeCallerResponse {
   string partitionLabelPlural = 12;
 }
 
-// SpendIDRequest names the id to spend, the namespace it is spent in (the
-// asking endpoint's lower-case host name) and the instant after which it may
-// be spent again, at most an hour past the host's clock.
+// SpendIDRequest names the id to spend, the kind of single-use id it is, the
+// namespace it is spent in (the asking endpoint's lower-case host name) and
+// the instant after which it may be spent again, at most an hour past the
+// host's clock.
 message SpendIDRequest {
   string namespace = 1;
+  // The id as the asking endpoint minted it, with no kind or namespace
+  // prefix: the host builds the stored key from kind and namespace.
   string id = 2;
   google.protobuf.Timestamp expiresAt = 3;
+  // The single-use kind the id is spent under, a kind the host declares on
+  // its spent list (requestProof for a request proof's nonce); the host
+  // refuses an empty or undeclared kind, so no id lands under a key no kind
+  // keeps apart from the others.
+  string kind = 4;
 }
 
 // SpendIDResponse answers first true when no unexpired spend of the id in its
