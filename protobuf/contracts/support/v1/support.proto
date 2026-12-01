@@ -270,6 +270,15 @@ service SupportService {
   rpc GetControlLink(GetControlLinkRequest) returns (GetControlLinkResponse) {
   }
 
+  // ========== support@ email ==========
+
+  // File one message the mail edge accepted for a support address: it joins
+  // the ticket its verified plus-address, In-Reply-To or References name, and
+  // otherwise opens a ticket; a message whose Message-ID is already filed
+  // writes nothing. Internal: the mail edge dials it over the mesh.
+  rpc ReceiveSupportEmail(ReceiveSupportEmailRequest) returns (ReceiveSupportEmailResponse) {
+  }
+
   // ========== Health ==========
 
   // Verify support service health
@@ -720,4 +729,31 @@ message CheckHealthRequest {}
 message CheckHealthResponse {
   bool   healthy = 1;
   string message = 2;
+}
+
+// One file attached to an inbound support email.
+message SupportEmailAttachment {
+  string filename    = 1;
+  string contentType = 2;
+  bytes  data        = 3;
+}
+
+message ReceiveSupportEmailRequest {
+  string recipient            = 1;  // the envelope recipient the edge accepted: the support address, or support+<key>.<tag>@ on a reply
+  string from                 = 2;  // the From mailbox's address
+  string fromName             = 3;  // its display name
+  string subject              = 4;
+  string messageId            = 5;  // the message's Message-ID, "<left@right>"; empty when it carried none
+  string inReplyTo            = 6;  // its In-Reply-To msg-id
+  repeated string references  = 7;  // its References msg-ids, oldest first
+  string text                 = 8;  // the plain-text body
+  repeated SupportEmailAttachment attachments = 9;
+  bool   quarantined          = 10; // the edge's sender policy did not trust the sender: no assistant answers it
+}
+
+message ReceiveSupportEmailResponse {
+  string ticketId     = 1;
+  string ticketNumber = 2;
+  bool   created      = 3; // the message opened a ticket
+  bool   duplicate    = 4; // its Message-ID was already filed; nothing was written
 }

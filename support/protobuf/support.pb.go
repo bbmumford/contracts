@@ -5049,6 +5049,251 @@ func (x *CheckHealthResponse) GetMessage() string {
 	return ""
 }
 
+// One file attached to an inbound support email.
+type SupportEmailAttachment struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Filename      string                 `protobuf:"bytes,1,opt,name=filename,proto3" json:"filename,omitempty"`
+	ContentType   string                 `protobuf:"bytes,2,opt,name=contentType,proto3" json:"contentType,omitempty"`
+	Data          []byte                 `protobuf:"bytes,3,opt,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SupportEmailAttachment) Reset() {
+	*x = SupportEmailAttachment{}
+	mi := &file_contracts_support_v1_support_proto_msgTypes[81]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SupportEmailAttachment) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SupportEmailAttachment) ProtoMessage() {}
+
+func (x *SupportEmailAttachment) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_support_v1_support_proto_msgTypes[81]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SupportEmailAttachment.ProtoReflect.Descriptor instead.
+func (*SupportEmailAttachment) Descriptor() ([]byte, []int) {
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{81}
+}
+
+func (x *SupportEmailAttachment) GetFilename() string {
+	if x != nil {
+		return x.Filename
+	}
+	return ""
+}
+
+func (x *SupportEmailAttachment) GetContentType() string {
+	if x != nil {
+		return x.ContentType
+	}
+	return ""
+}
+
+func (x *SupportEmailAttachment) GetData() []byte {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ReceiveSupportEmailRequest struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	Recipient     string                    `protobuf:"bytes,1,opt,name=recipient,proto3" json:"recipient,omitempty"` // the envelope recipient the edge accepted: the support address, or support+<key>.<tag>@ on a reply
+	From          string                    `protobuf:"bytes,2,opt,name=from,proto3" json:"from,omitempty"`           // the From mailbox's address
+	FromName      string                    `protobuf:"bytes,3,opt,name=fromName,proto3" json:"fromName,omitempty"`   // its display name
+	Subject       string                    `protobuf:"bytes,4,opt,name=subject,proto3" json:"subject,omitempty"`
+	MessageId     string                    `protobuf:"bytes,5,opt,name=messageId,proto3" json:"messageId,omitempty"`   // the message's Message-ID, "<left@right>"; empty when it carried none
+	InReplyTo     string                    `protobuf:"bytes,6,opt,name=inReplyTo,proto3" json:"inReplyTo,omitempty"`   // its In-Reply-To msg-id
+	References    []string                  `protobuf:"bytes,7,rep,name=references,proto3" json:"references,omitempty"` // its References msg-ids, oldest first
+	Text          string                    `protobuf:"bytes,8,opt,name=text,proto3" json:"text,omitempty"`             // the plain-text body
+	Attachments   []*SupportEmailAttachment `protobuf:"bytes,9,rep,name=attachments,proto3" json:"attachments,omitempty"`
+	Quarantined   bool                      `protobuf:"varint,10,opt,name=quarantined,proto3" json:"quarantined,omitempty"` // the edge's sender policy did not trust the sender: no assistant answers it
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReceiveSupportEmailRequest) Reset() {
+	*x = ReceiveSupportEmailRequest{}
+	mi := &file_contracts_support_v1_support_proto_msgTypes[82]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReceiveSupportEmailRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReceiveSupportEmailRequest) ProtoMessage() {}
+
+func (x *ReceiveSupportEmailRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_support_v1_support_proto_msgTypes[82]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReceiveSupportEmailRequest.ProtoReflect.Descriptor instead.
+func (*ReceiveSupportEmailRequest) Descriptor() ([]byte, []int) {
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{82}
+}
+
+func (x *ReceiveSupportEmailRequest) GetRecipient() string {
+	if x != nil {
+		return x.Recipient
+	}
+	return ""
+}
+
+func (x *ReceiveSupportEmailRequest) GetFrom() string {
+	if x != nil {
+		return x.From
+	}
+	return ""
+}
+
+func (x *ReceiveSupportEmailRequest) GetFromName() string {
+	if x != nil {
+		return x.FromName
+	}
+	return ""
+}
+
+func (x *ReceiveSupportEmailRequest) GetSubject() string {
+	if x != nil {
+		return x.Subject
+	}
+	return ""
+}
+
+func (x *ReceiveSupportEmailRequest) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
+	}
+	return ""
+}
+
+func (x *ReceiveSupportEmailRequest) GetInReplyTo() string {
+	if x != nil {
+		return x.InReplyTo
+	}
+	return ""
+}
+
+func (x *ReceiveSupportEmailRequest) GetReferences() []string {
+	if x != nil {
+		return x.References
+	}
+	return nil
+}
+
+func (x *ReceiveSupportEmailRequest) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
+func (x *ReceiveSupportEmailRequest) GetAttachments() []*SupportEmailAttachment {
+	if x != nil {
+		return x.Attachments
+	}
+	return nil
+}
+
+func (x *ReceiveSupportEmailRequest) GetQuarantined() bool {
+	if x != nil {
+		return x.Quarantined
+	}
+	return false
+}
+
+type ReceiveSupportEmailResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TicketId      string                 `protobuf:"bytes,1,opt,name=ticketId,proto3" json:"ticketId,omitempty"`
+	TicketNumber  string                 `protobuf:"bytes,2,opt,name=ticketNumber,proto3" json:"ticketNumber,omitempty"`
+	Created       bool                   `protobuf:"varint,3,opt,name=created,proto3" json:"created,omitempty"`     // the message opened a ticket
+	Duplicate     bool                   `protobuf:"varint,4,opt,name=duplicate,proto3" json:"duplicate,omitempty"` // its Message-ID was already filed; nothing was written
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReceiveSupportEmailResponse) Reset() {
+	*x = ReceiveSupportEmailResponse{}
+	mi := &file_contracts_support_v1_support_proto_msgTypes[83]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReceiveSupportEmailResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReceiveSupportEmailResponse) ProtoMessage() {}
+
+func (x *ReceiveSupportEmailResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_support_v1_support_proto_msgTypes[83]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReceiveSupportEmailResponse.ProtoReflect.Descriptor instead.
+func (*ReceiveSupportEmailResponse) Descriptor() ([]byte, []int) {
+	return file_contracts_support_v1_support_proto_rawDescGZIP(), []int{83}
+}
+
+func (x *ReceiveSupportEmailResponse) GetTicketId() string {
+	if x != nil {
+		return x.TicketId
+	}
+	return ""
+}
+
+func (x *ReceiveSupportEmailResponse) GetTicketNumber() string {
+	if x != nil {
+		return x.TicketNumber
+	}
+	return ""
+}
+
+func (x *ReceiveSupportEmailResponse) GetCreated() bool {
+	if x != nil {
+		return x.Created
+	}
+	return false
+}
+
+func (x *ReceiveSupportEmailResponse) GetDuplicate() bool {
+	if x != nil {
+		return x.Duplicate
+	}
+	return false
+}
+
 var File_contracts_support_v1_support_proto protoreflect.FileDescriptor
 
 const file_contracts_support_v1_support_proto_rawDesc = "" +
@@ -5448,7 +5693,30 @@ const file_contracts_support_v1_support_proto_rawDesc = "" +
 	"\x12CheckHealthRequest\"I\n" +
 	"\x13CheckHealthResponse\x12\x18\n" +
 	"\ahealthy\x18\x01 \x01(\bR\ahealthy\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage2\x83+\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\"j\n" +
+	"\x16SupportEmailAttachment\x12\x1a\n" +
+	"\bfilename\x18\x01 \x01(\tR\bfilename\x12 \n" +
+	"\vcontentType\x18\x02 \x01(\tR\vcontentType\x12\x12\n" +
+	"\x04data\x18\x03 \x01(\fR\x04data\"\xe6\x02\n" +
+	"\x1aReceiveSupportEmailRequest\x12\x1c\n" +
+	"\trecipient\x18\x01 \x01(\tR\trecipient\x12\x12\n" +
+	"\x04from\x18\x02 \x01(\tR\x04from\x12\x1a\n" +
+	"\bfromName\x18\x03 \x01(\tR\bfromName\x12\x18\n" +
+	"\asubject\x18\x04 \x01(\tR\asubject\x12\x1c\n" +
+	"\tmessageId\x18\x05 \x01(\tR\tmessageId\x12\x1c\n" +
+	"\tinReplyTo\x18\x06 \x01(\tR\tinReplyTo\x12\x1e\n" +
+	"\n" +
+	"references\x18\a \x03(\tR\n" +
+	"references\x12\x12\n" +
+	"\x04text\x18\b \x01(\tR\x04text\x12N\n" +
+	"\vattachments\x18\t \x03(\v2,.contracts.support.v1.SupportEmailAttachmentR\vattachments\x12 \n" +
+	"\vquarantined\x18\n" +
+	" \x01(\bR\vquarantined\"\x95\x01\n" +
+	"\x1bReceiveSupportEmailResponse\x12\x1a\n" +
+	"\bticketId\x18\x01 \x01(\tR\bticketId\x12\"\n" +
+	"\fticketNumber\x18\x02 \x01(\tR\fticketNumber\x12\x18\n" +
+	"\acreated\x18\x03 \x01(\bR\acreated\x12\x1c\n" +
+	"\tduplicate\x18\x04 \x01(\bR\tduplicate2\x81,\n" +
 	"\x0eSupportService\x12\x8a\x01\n" +
 	"\fCreateTicket\x12).contracts.support.v1.CreateTicketRequest\x1a*.contracts.support.v1.CreateTicketResponse\"#\xc0\xbb\x18\x06\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/api/support/tickets\x12\x89\x01\n" +
 	"\tGetTicket\x12&.contracts.support.v1.GetTicketRequest\x1a'.contracts.support.v1.GetTicketResponse\"+\xc0\xbb\x18\x06\x82\xd3\xe4\x93\x02!\x12\x1f/api/support/tickets/{ticketId}\x12\x84\x01\n" +
@@ -5485,7 +5753,8 @@ const file_contracts_support_v1_support_proto_rawDesc = "" +
 	"\x19GetTicketByDiscordChannel\x126.contracts.support.v1.GetTicketByDiscordChannelRequest\x1a7.contracts.support.v1.GetTicketByDiscordChannelResponse\"\x00\x12\x8e\x01\n" +
 	"\x19ReceiveControlInteraction\x126.contracts.support.v1.ReceiveControlInteractionRequest\x1a7.contracts.support.v1.ReceiveControlInteractionResponse\"\x00\x12s\n" +
 	"\x10BeginControlLink\x12-.contracts.support.v1.BeginControlLinkRequest\x1a..contracts.support.v1.BeginControlLinkResponse\"\x00\x12m\n" +
-	"\x0eGetControlLink\x12+.contracts.support.v1.GetControlLinkRequest\x1a,.contracts.support.v1.GetControlLinkResponse\"\x00\x12d\n" +
+	"\x0eGetControlLink\x12+.contracts.support.v1.GetControlLinkRequest\x1a,.contracts.support.v1.GetControlLinkResponse\"\x00\x12|\n" +
+	"\x13ReceiveSupportEmail\x120.contracts.support.v1.ReceiveSupportEmailRequest\x1a1.contracts.support.v1.ReceiveSupportEmailResponse\"\x00\x12d\n" +
 	"\vCheckHealth\x12(.contracts.support.v1.CheckHealthRequest\x1a).contracts.support.v1.CheckHealthResponse\"\x00B:Z8github.com/bbmumford/contracts/support/protobuf;protobufb\x06proto3"
 
 var (
@@ -5500,7 +5769,7 @@ func file_contracts_support_v1_support_proto_rawDescGZIP() []byte {
 	return file_contracts_support_v1_support_proto_rawDescData
 }
 
-var file_contracts_support_v1_support_proto_msgTypes = make([]protoimpl.MessageInfo, 81)
+var file_contracts_support_v1_support_proto_msgTypes = make([]protoimpl.MessageInfo, 84)
 var file_contracts_support_v1_support_proto_goTypes = []any{
 	(*Ticket)(nil),                                  // 0: contracts.support.v1.Ticket
 	(*TicketMessage)(nil),                           // 1: contracts.support.v1.TicketMessage
@@ -5583,6 +5852,9 @@ var file_contracts_support_v1_support_proto_goTypes = []any{
 	(*ControlLink)(nil),                             // 78: contracts.support.v1.ControlLink
 	(*CheckHealthRequest)(nil),                      // 79: contracts.support.v1.CheckHealthRequest
 	(*CheckHealthResponse)(nil),                     // 80: contracts.support.v1.CheckHealthResponse
+	(*SupportEmailAttachment)(nil),                  // 81: contracts.support.v1.SupportEmailAttachment
+	(*ReceiveSupportEmailRequest)(nil),              // 82: contracts.support.v1.ReceiveSupportEmailRequest
+	(*ReceiveSupportEmailResponse)(nil),             // 83: contracts.support.v1.ReceiveSupportEmailResponse
 }
 var file_contracts_support_v1_support_proto_depIdxs = []int32{
 	0,  // 0: contracts.support.v1.CreateTicketResponse.ticket:type_name -> contracts.support.v1.Ticket
@@ -5614,83 +5886,86 @@ var file_contracts_support_v1_support_proto_depIdxs = []int32{
 	0,  // 26: contracts.support.v1.UpdateTicketAdminResponse.ticket:type_name -> contracts.support.v1.Ticket
 	0,  // 27: contracts.support.v1.GetTicketByDiscordChannelResponse.ticket:type_name -> contracts.support.v1.Ticket
 	78, // 28: contracts.support.v1.GetControlLinkResponse.links:type_name -> contracts.support.v1.ControlLink
-	6,  // 29: contracts.support.v1.SupportService.CreateTicket:input_type -> contracts.support.v1.CreateTicketRequest
-	8,  // 30: contracts.support.v1.SupportService.GetTicket:input_type -> contracts.support.v1.GetTicketRequest
-	10, // 31: contracts.support.v1.SupportService.ListTickets:input_type -> contracts.support.v1.ListTicketsRequest
-	12, // 32: contracts.support.v1.SupportService.UpdateTicketStatus:input_type -> contracts.support.v1.UpdateTicketStatusRequest
-	14, // 33: contracts.support.v1.SupportService.UpdateTicketPriority:input_type -> contracts.support.v1.UpdateTicketPriorityRequest
-	16, // 34: contracts.support.v1.SupportService.CloseTicket:input_type -> contracts.support.v1.CloseTicketRequest
-	18, // 35: contracts.support.v1.SupportService.GenerateConfirmationToken:input_type -> contracts.support.v1.GenerateConfirmationTokenRequest
-	32, // 36: contracts.support.v1.SupportService.ValidateConfirmationToken:input_type -> contracts.support.v1.ValidateConfirmationTokenRequest
-	21, // 37: contracts.support.v1.SupportService.StageConfirmationAttachment:input_type -> contracts.support.v1.StageConfirmationAttachmentRequest
-	24, // 38: contracts.support.v1.SupportService.BeginConfirmationAttachment:input_type -> contracts.support.v1.BeginConfirmationAttachmentRequest
-	26, // 39: contracts.support.v1.SupportService.PutConfirmationAttachmentPart:input_type -> contracts.support.v1.PutConfirmationAttachmentPartRequest
-	28, // 40: contracts.support.v1.SupportService.GetConfirmationAttachmentUpload:input_type -> contracts.support.v1.GetConfirmationAttachmentUploadRequest
-	30, // 41: contracts.support.v1.SupportService.CompleteConfirmationAttachment:input_type -> contracts.support.v1.CompleteConfirmationAttachmentRequest
-	34, // 42: contracts.support.v1.SupportService.AddMessage:input_type -> contracts.support.v1.AddMessageRequest
-	36, // 43: contracts.support.v1.SupportService.ListMessages:input_type -> contracts.support.v1.ListMessagesRequest
-	38, // 44: contracts.support.v1.SupportService.GetMessagesSince:input_type -> contracts.support.v1.GetMessagesSinceRequest
-	40, // 45: contracts.support.v1.SupportService.ListTicketEvents:input_type -> contracts.support.v1.ListTicketEventsRequest
-	42, // 46: contracts.support.v1.SupportService.AddAttachmentMeta:input_type -> contracts.support.v1.AddAttachmentMetaRequest
-	44, // 47: contracts.support.v1.SupportService.ListAttachments:input_type -> contracts.support.v1.ListAttachmentsRequest
-	46, // 48: contracts.support.v1.SupportService.ListKBCategories:input_type -> contracts.support.v1.ListKBCategoriesRequest
-	48, // 49: contracts.support.v1.SupportService.GetKBCategory:input_type -> contracts.support.v1.GetKBCategoryRequest
-	50, // 50: contracts.support.v1.SupportService.ListKBArticles:input_type -> contracts.support.v1.ListKBArticlesRequest
-	52, // 51: contracts.support.v1.SupportService.GetKBArticle:input_type -> contracts.support.v1.GetKBArticleRequest
-	54, // 52: contracts.support.v1.SupportService.SearchKBArticles:input_type -> contracts.support.v1.SearchKBArticlesRequest
-	56, // 53: contracts.support.v1.SupportService.ListAllTickets:input_type -> contracts.support.v1.ListAllTicketsRequest
-	58, // 54: contracts.support.v1.SupportService.GetTicketAdmin:input_type -> contracts.support.v1.GetTicketAdminRequest
-	60, // 55: contracts.support.v1.SupportService.AddInternalNote:input_type -> contracts.support.v1.AddInternalNoteRequest
-	62, // 56: contracts.support.v1.SupportService.SetFirstResponse:input_type -> contracts.support.v1.SetFirstResponseRequest
-	64, // 57: contracts.support.v1.SupportService.ListBreachedTickets:input_type -> contracts.support.v1.ListBreachedTicketsRequest
-	66, // 58: contracts.support.v1.SupportService.UpdateTicketAdmin:input_type -> contracts.support.v1.UpdateTicketAdminRequest
-	68, // 59: contracts.support.v1.SupportService.SetDiscordThread:input_type -> contracts.support.v1.SetDiscordThreadRequest
-	70, // 60: contracts.support.v1.SupportService.GetTicketByDiscordChannel:input_type -> contracts.support.v1.GetTicketByDiscordChannelRequest
-	72, // 61: contracts.support.v1.SupportService.ReceiveControlInteraction:input_type -> contracts.support.v1.ReceiveControlInteractionRequest
-	74, // 62: contracts.support.v1.SupportService.BeginControlLink:input_type -> contracts.support.v1.BeginControlLinkRequest
-	76, // 63: contracts.support.v1.SupportService.GetControlLink:input_type -> contracts.support.v1.GetControlLinkRequest
-	79, // 64: contracts.support.v1.SupportService.CheckHealth:input_type -> contracts.support.v1.CheckHealthRequest
-	7,  // 65: contracts.support.v1.SupportService.CreateTicket:output_type -> contracts.support.v1.CreateTicketResponse
-	9,  // 66: contracts.support.v1.SupportService.GetTicket:output_type -> contracts.support.v1.GetTicketResponse
-	11, // 67: contracts.support.v1.SupportService.ListTickets:output_type -> contracts.support.v1.ListTicketsResponse
-	13, // 68: contracts.support.v1.SupportService.UpdateTicketStatus:output_type -> contracts.support.v1.UpdateTicketStatusResponse
-	15, // 69: contracts.support.v1.SupportService.UpdateTicketPriority:output_type -> contracts.support.v1.UpdateTicketPriorityResponse
-	17, // 70: contracts.support.v1.SupportService.CloseTicket:output_type -> contracts.support.v1.CloseTicketResponse
-	19, // 71: contracts.support.v1.SupportService.GenerateConfirmationToken:output_type -> contracts.support.v1.GenerateConfirmationTokenResponse
-	33, // 72: contracts.support.v1.SupportService.ValidateConfirmationToken:output_type -> contracts.support.v1.ValidateConfirmationTokenResponse
-	22, // 73: contracts.support.v1.SupportService.StageConfirmationAttachment:output_type -> contracts.support.v1.StageConfirmationAttachmentResponse
-	25, // 74: contracts.support.v1.SupportService.BeginConfirmationAttachment:output_type -> contracts.support.v1.BeginConfirmationAttachmentResponse
-	27, // 75: contracts.support.v1.SupportService.PutConfirmationAttachmentPart:output_type -> contracts.support.v1.PutConfirmationAttachmentPartResponse
-	29, // 76: contracts.support.v1.SupportService.GetConfirmationAttachmentUpload:output_type -> contracts.support.v1.GetConfirmationAttachmentUploadResponse
-	31, // 77: contracts.support.v1.SupportService.CompleteConfirmationAttachment:output_type -> contracts.support.v1.CompleteConfirmationAttachmentResponse
-	35, // 78: contracts.support.v1.SupportService.AddMessage:output_type -> contracts.support.v1.AddMessageResponse
-	37, // 79: contracts.support.v1.SupportService.ListMessages:output_type -> contracts.support.v1.ListMessagesResponse
-	39, // 80: contracts.support.v1.SupportService.GetMessagesSince:output_type -> contracts.support.v1.GetMessagesSinceResponse
-	41, // 81: contracts.support.v1.SupportService.ListTicketEvents:output_type -> contracts.support.v1.ListTicketEventsResponse
-	43, // 82: contracts.support.v1.SupportService.AddAttachmentMeta:output_type -> contracts.support.v1.AddAttachmentMetaResponse
-	45, // 83: contracts.support.v1.SupportService.ListAttachments:output_type -> contracts.support.v1.ListAttachmentsResponse
-	47, // 84: contracts.support.v1.SupportService.ListKBCategories:output_type -> contracts.support.v1.ListKBCategoriesResponse
-	49, // 85: contracts.support.v1.SupportService.GetKBCategory:output_type -> contracts.support.v1.GetKBCategoryResponse
-	51, // 86: contracts.support.v1.SupportService.ListKBArticles:output_type -> contracts.support.v1.ListKBArticlesResponse
-	53, // 87: contracts.support.v1.SupportService.GetKBArticle:output_type -> contracts.support.v1.GetKBArticleResponse
-	55, // 88: contracts.support.v1.SupportService.SearchKBArticles:output_type -> contracts.support.v1.SearchKBArticlesResponse
-	57, // 89: contracts.support.v1.SupportService.ListAllTickets:output_type -> contracts.support.v1.ListAllTicketsResponse
-	59, // 90: contracts.support.v1.SupportService.GetTicketAdmin:output_type -> contracts.support.v1.GetTicketAdminResponse
-	61, // 91: contracts.support.v1.SupportService.AddInternalNote:output_type -> contracts.support.v1.AddInternalNoteResponse
-	63, // 92: contracts.support.v1.SupportService.SetFirstResponse:output_type -> contracts.support.v1.SetFirstResponseResponse
-	65, // 93: contracts.support.v1.SupportService.ListBreachedTickets:output_type -> contracts.support.v1.ListBreachedTicketsResponse
-	67, // 94: contracts.support.v1.SupportService.UpdateTicketAdmin:output_type -> contracts.support.v1.UpdateTicketAdminResponse
-	69, // 95: contracts.support.v1.SupportService.SetDiscordThread:output_type -> contracts.support.v1.SetDiscordThreadResponse
-	71, // 96: contracts.support.v1.SupportService.GetTicketByDiscordChannel:output_type -> contracts.support.v1.GetTicketByDiscordChannelResponse
-	73, // 97: contracts.support.v1.SupportService.ReceiveControlInteraction:output_type -> contracts.support.v1.ReceiveControlInteractionResponse
-	75, // 98: contracts.support.v1.SupportService.BeginControlLink:output_type -> contracts.support.v1.BeginControlLinkResponse
-	77, // 99: contracts.support.v1.SupportService.GetControlLink:output_type -> contracts.support.v1.GetControlLinkResponse
-	80, // 100: contracts.support.v1.SupportService.CheckHealth:output_type -> contracts.support.v1.CheckHealthResponse
-	65, // [65:101] is the sub-list for method output_type
-	29, // [29:65] is the sub-list for method input_type
-	29, // [29:29] is the sub-list for extension type_name
-	29, // [29:29] is the sub-list for extension extendee
-	0,  // [0:29] is the sub-list for field type_name
+	81, // 29: contracts.support.v1.ReceiveSupportEmailRequest.attachments:type_name -> contracts.support.v1.SupportEmailAttachment
+	6,  // 30: contracts.support.v1.SupportService.CreateTicket:input_type -> contracts.support.v1.CreateTicketRequest
+	8,  // 31: contracts.support.v1.SupportService.GetTicket:input_type -> contracts.support.v1.GetTicketRequest
+	10, // 32: contracts.support.v1.SupportService.ListTickets:input_type -> contracts.support.v1.ListTicketsRequest
+	12, // 33: contracts.support.v1.SupportService.UpdateTicketStatus:input_type -> contracts.support.v1.UpdateTicketStatusRequest
+	14, // 34: contracts.support.v1.SupportService.UpdateTicketPriority:input_type -> contracts.support.v1.UpdateTicketPriorityRequest
+	16, // 35: contracts.support.v1.SupportService.CloseTicket:input_type -> contracts.support.v1.CloseTicketRequest
+	18, // 36: contracts.support.v1.SupportService.GenerateConfirmationToken:input_type -> contracts.support.v1.GenerateConfirmationTokenRequest
+	32, // 37: contracts.support.v1.SupportService.ValidateConfirmationToken:input_type -> contracts.support.v1.ValidateConfirmationTokenRequest
+	21, // 38: contracts.support.v1.SupportService.StageConfirmationAttachment:input_type -> contracts.support.v1.StageConfirmationAttachmentRequest
+	24, // 39: contracts.support.v1.SupportService.BeginConfirmationAttachment:input_type -> contracts.support.v1.BeginConfirmationAttachmentRequest
+	26, // 40: contracts.support.v1.SupportService.PutConfirmationAttachmentPart:input_type -> contracts.support.v1.PutConfirmationAttachmentPartRequest
+	28, // 41: contracts.support.v1.SupportService.GetConfirmationAttachmentUpload:input_type -> contracts.support.v1.GetConfirmationAttachmentUploadRequest
+	30, // 42: contracts.support.v1.SupportService.CompleteConfirmationAttachment:input_type -> contracts.support.v1.CompleteConfirmationAttachmentRequest
+	34, // 43: contracts.support.v1.SupportService.AddMessage:input_type -> contracts.support.v1.AddMessageRequest
+	36, // 44: contracts.support.v1.SupportService.ListMessages:input_type -> contracts.support.v1.ListMessagesRequest
+	38, // 45: contracts.support.v1.SupportService.GetMessagesSince:input_type -> contracts.support.v1.GetMessagesSinceRequest
+	40, // 46: contracts.support.v1.SupportService.ListTicketEvents:input_type -> contracts.support.v1.ListTicketEventsRequest
+	42, // 47: contracts.support.v1.SupportService.AddAttachmentMeta:input_type -> contracts.support.v1.AddAttachmentMetaRequest
+	44, // 48: contracts.support.v1.SupportService.ListAttachments:input_type -> contracts.support.v1.ListAttachmentsRequest
+	46, // 49: contracts.support.v1.SupportService.ListKBCategories:input_type -> contracts.support.v1.ListKBCategoriesRequest
+	48, // 50: contracts.support.v1.SupportService.GetKBCategory:input_type -> contracts.support.v1.GetKBCategoryRequest
+	50, // 51: contracts.support.v1.SupportService.ListKBArticles:input_type -> contracts.support.v1.ListKBArticlesRequest
+	52, // 52: contracts.support.v1.SupportService.GetKBArticle:input_type -> contracts.support.v1.GetKBArticleRequest
+	54, // 53: contracts.support.v1.SupportService.SearchKBArticles:input_type -> contracts.support.v1.SearchKBArticlesRequest
+	56, // 54: contracts.support.v1.SupportService.ListAllTickets:input_type -> contracts.support.v1.ListAllTicketsRequest
+	58, // 55: contracts.support.v1.SupportService.GetTicketAdmin:input_type -> contracts.support.v1.GetTicketAdminRequest
+	60, // 56: contracts.support.v1.SupportService.AddInternalNote:input_type -> contracts.support.v1.AddInternalNoteRequest
+	62, // 57: contracts.support.v1.SupportService.SetFirstResponse:input_type -> contracts.support.v1.SetFirstResponseRequest
+	64, // 58: contracts.support.v1.SupportService.ListBreachedTickets:input_type -> contracts.support.v1.ListBreachedTicketsRequest
+	66, // 59: contracts.support.v1.SupportService.UpdateTicketAdmin:input_type -> contracts.support.v1.UpdateTicketAdminRequest
+	68, // 60: contracts.support.v1.SupportService.SetDiscordThread:input_type -> contracts.support.v1.SetDiscordThreadRequest
+	70, // 61: contracts.support.v1.SupportService.GetTicketByDiscordChannel:input_type -> contracts.support.v1.GetTicketByDiscordChannelRequest
+	72, // 62: contracts.support.v1.SupportService.ReceiveControlInteraction:input_type -> contracts.support.v1.ReceiveControlInteractionRequest
+	74, // 63: contracts.support.v1.SupportService.BeginControlLink:input_type -> contracts.support.v1.BeginControlLinkRequest
+	76, // 64: contracts.support.v1.SupportService.GetControlLink:input_type -> contracts.support.v1.GetControlLinkRequest
+	82, // 65: contracts.support.v1.SupportService.ReceiveSupportEmail:input_type -> contracts.support.v1.ReceiveSupportEmailRequest
+	79, // 66: contracts.support.v1.SupportService.CheckHealth:input_type -> contracts.support.v1.CheckHealthRequest
+	7,  // 67: contracts.support.v1.SupportService.CreateTicket:output_type -> contracts.support.v1.CreateTicketResponse
+	9,  // 68: contracts.support.v1.SupportService.GetTicket:output_type -> contracts.support.v1.GetTicketResponse
+	11, // 69: contracts.support.v1.SupportService.ListTickets:output_type -> contracts.support.v1.ListTicketsResponse
+	13, // 70: contracts.support.v1.SupportService.UpdateTicketStatus:output_type -> contracts.support.v1.UpdateTicketStatusResponse
+	15, // 71: contracts.support.v1.SupportService.UpdateTicketPriority:output_type -> contracts.support.v1.UpdateTicketPriorityResponse
+	17, // 72: contracts.support.v1.SupportService.CloseTicket:output_type -> contracts.support.v1.CloseTicketResponse
+	19, // 73: contracts.support.v1.SupportService.GenerateConfirmationToken:output_type -> contracts.support.v1.GenerateConfirmationTokenResponse
+	33, // 74: contracts.support.v1.SupportService.ValidateConfirmationToken:output_type -> contracts.support.v1.ValidateConfirmationTokenResponse
+	22, // 75: contracts.support.v1.SupportService.StageConfirmationAttachment:output_type -> contracts.support.v1.StageConfirmationAttachmentResponse
+	25, // 76: contracts.support.v1.SupportService.BeginConfirmationAttachment:output_type -> contracts.support.v1.BeginConfirmationAttachmentResponse
+	27, // 77: contracts.support.v1.SupportService.PutConfirmationAttachmentPart:output_type -> contracts.support.v1.PutConfirmationAttachmentPartResponse
+	29, // 78: contracts.support.v1.SupportService.GetConfirmationAttachmentUpload:output_type -> contracts.support.v1.GetConfirmationAttachmentUploadResponse
+	31, // 79: contracts.support.v1.SupportService.CompleteConfirmationAttachment:output_type -> contracts.support.v1.CompleteConfirmationAttachmentResponse
+	35, // 80: contracts.support.v1.SupportService.AddMessage:output_type -> contracts.support.v1.AddMessageResponse
+	37, // 81: contracts.support.v1.SupportService.ListMessages:output_type -> contracts.support.v1.ListMessagesResponse
+	39, // 82: contracts.support.v1.SupportService.GetMessagesSince:output_type -> contracts.support.v1.GetMessagesSinceResponse
+	41, // 83: contracts.support.v1.SupportService.ListTicketEvents:output_type -> contracts.support.v1.ListTicketEventsResponse
+	43, // 84: contracts.support.v1.SupportService.AddAttachmentMeta:output_type -> contracts.support.v1.AddAttachmentMetaResponse
+	45, // 85: contracts.support.v1.SupportService.ListAttachments:output_type -> contracts.support.v1.ListAttachmentsResponse
+	47, // 86: contracts.support.v1.SupportService.ListKBCategories:output_type -> contracts.support.v1.ListKBCategoriesResponse
+	49, // 87: contracts.support.v1.SupportService.GetKBCategory:output_type -> contracts.support.v1.GetKBCategoryResponse
+	51, // 88: contracts.support.v1.SupportService.ListKBArticles:output_type -> contracts.support.v1.ListKBArticlesResponse
+	53, // 89: contracts.support.v1.SupportService.GetKBArticle:output_type -> contracts.support.v1.GetKBArticleResponse
+	55, // 90: contracts.support.v1.SupportService.SearchKBArticles:output_type -> contracts.support.v1.SearchKBArticlesResponse
+	57, // 91: contracts.support.v1.SupportService.ListAllTickets:output_type -> contracts.support.v1.ListAllTicketsResponse
+	59, // 92: contracts.support.v1.SupportService.GetTicketAdmin:output_type -> contracts.support.v1.GetTicketAdminResponse
+	61, // 93: contracts.support.v1.SupportService.AddInternalNote:output_type -> contracts.support.v1.AddInternalNoteResponse
+	63, // 94: contracts.support.v1.SupportService.SetFirstResponse:output_type -> contracts.support.v1.SetFirstResponseResponse
+	65, // 95: contracts.support.v1.SupportService.ListBreachedTickets:output_type -> contracts.support.v1.ListBreachedTicketsResponse
+	67, // 96: contracts.support.v1.SupportService.UpdateTicketAdmin:output_type -> contracts.support.v1.UpdateTicketAdminResponse
+	69, // 97: contracts.support.v1.SupportService.SetDiscordThread:output_type -> contracts.support.v1.SetDiscordThreadResponse
+	71, // 98: contracts.support.v1.SupportService.GetTicketByDiscordChannel:output_type -> contracts.support.v1.GetTicketByDiscordChannelResponse
+	73, // 99: contracts.support.v1.SupportService.ReceiveControlInteraction:output_type -> contracts.support.v1.ReceiveControlInteractionResponse
+	75, // 100: contracts.support.v1.SupportService.BeginControlLink:output_type -> contracts.support.v1.BeginControlLinkResponse
+	77, // 101: contracts.support.v1.SupportService.GetControlLink:output_type -> contracts.support.v1.GetControlLinkResponse
+	83, // 102: contracts.support.v1.SupportService.ReceiveSupportEmail:output_type -> contracts.support.v1.ReceiveSupportEmailResponse
+	80, // 103: contracts.support.v1.SupportService.CheckHealth:output_type -> contracts.support.v1.CheckHealthResponse
+	67, // [67:104] is the sub-list for method output_type
+	30, // [30:67] is the sub-list for method input_type
+	30, // [30:30] is the sub-list for extension type_name
+	30, // [30:30] is the sub-list for extension extendee
+	0,  // [0:30] is the sub-list for field type_name
 }
 
 func init() { file_contracts_support_v1_support_proto_init() }
@@ -5704,7 +5979,7 @@ func file_contracts_support_v1_support_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_contracts_support_v1_support_proto_rawDesc), len(file_contracts_support_v1_support_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   81,
+			NumMessages:   84,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

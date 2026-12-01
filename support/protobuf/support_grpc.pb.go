@@ -54,6 +54,7 @@ const (
 	SupportService_ReceiveControlInteraction_FullMethodName       = "/contracts.support.v1.SupportService/ReceiveControlInteraction"
 	SupportService_BeginControlLink_FullMethodName                = "/contracts.support.v1.SupportService/BeginControlLink"
 	SupportService_GetControlLink_FullMethodName                  = "/contracts.support.v1.SupportService/GetControlLink"
+	SupportService_ReceiveSupportEmail_FullMethodName             = "/contracts.support.v1.SupportService/ReceiveSupportEmail"
 	SupportService_CheckHealth_FullMethodName                     = "/contracts.support.v1.SupportService/CheckHealth"
 )
 
@@ -145,6 +146,11 @@ type SupportServiceClient interface {
 	// List the calling staff member's own chat accounts linked to their ORBTR
 	// account (operator): the link status the app shows beside "Link chat account".
 	GetControlLink(ctx context.Context, in *GetControlLinkRequest, opts ...grpc.CallOption) (*GetControlLinkResponse, error)
+	// File one message the mail edge accepted for a support address: it joins
+	// the ticket its verified plus-address, In-Reply-To or References name, and
+	// otherwise opens a ticket; a message whose Message-ID is already filed
+	// writes nothing. Internal: the mail edge dials it over the mesh.
+	ReceiveSupportEmail(ctx context.Context, in *ReceiveSupportEmailRequest, opts ...grpc.CallOption) (*ReceiveSupportEmailResponse, error)
 	// Verify support service health
 	CheckHealth(ctx context.Context, in *CheckHealthRequest, opts ...grpc.CallOption) (*CheckHealthResponse, error)
 }
@@ -507,6 +513,16 @@ func (c *supportServiceClient) GetControlLink(ctx context.Context, in *GetContro
 	return out, nil
 }
 
+func (c *supportServiceClient) ReceiveSupportEmail(ctx context.Context, in *ReceiveSupportEmailRequest, opts ...grpc.CallOption) (*ReceiveSupportEmailResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReceiveSupportEmailResponse)
+	err := c.cc.Invoke(ctx, SupportService_ReceiveSupportEmail_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *supportServiceClient) CheckHealth(ctx context.Context, in *CheckHealthRequest, opts ...grpc.CallOption) (*CheckHealthResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CheckHealthResponse)
@@ -605,6 +621,11 @@ type SupportServiceServer interface {
 	// List the calling staff member's own chat accounts linked to their ORBTR
 	// account (operator): the link status the app shows beside "Link chat account".
 	GetControlLink(context.Context, *GetControlLinkRequest) (*GetControlLinkResponse, error)
+	// File one message the mail edge accepted for a support address: it joins
+	// the ticket its verified plus-address, In-Reply-To or References name, and
+	// otherwise opens a ticket; a message whose Message-ID is already filed
+	// writes nothing. Internal: the mail edge dials it over the mesh.
+	ReceiveSupportEmail(context.Context, *ReceiveSupportEmailRequest) (*ReceiveSupportEmailResponse, error)
 	// Verify support service health
 	CheckHealth(context.Context, *CheckHealthRequest) (*CheckHealthResponse, error)
 	mustEmbedUnimplementedSupportServiceServer()
@@ -721,6 +742,9 @@ func (UnimplementedSupportServiceServer) BeginControlLink(context.Context, *Begi
 }
 func (UnimplementedSupportServiceServer) GetControlLink(context.Context, *GetControlLinkRequest) (*GetControlLinkResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetControlLink not implemented")
+}
+func (UnimplementedSupportServiceServer) ReceiveSupportEmail(context.Context, *ReceiveSupportEmailRequest) (*ReceiveSupportEmailResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReceiveSupportEmail not implemented")
 }
 func (UnimplementedSupportServiceServer) CheckHealth(context.Context, *CheckHealthRequest) (*CheckHealthResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CheckHealth not implemented")
@@ -1376,6 +1400,24 @@ func _SupportService_GetControlLink_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SupportService_ReceiveSupportEmail_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReceiveSupportEmailRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SupportServiceServer).ReceiveSupportEmail(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SupportService_ReceiveSupportEmail_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SupportServiceServer).ReceiveSupportEmail(ctx, req.(*ReceiveSupportEmailRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SupportService_CheckHealth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CheckHealthRequest)
 	if err := dec(in); err != nil {
@@ -1540,6 +1582,10 @@ var SupportService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetControlLink",
 			Handler:    _SupportService_GetControlLink_Handler,
+		},
+		{
+			MethodName: "ReceiveSupportEmail",
+			Handler:    _SupportService_ReceiveSupportEmail_Handler,
 		},
 		{
 			MethodName: "CheckHealth",
