@@ -157,9 +157,15 @@ type CheckDeviceAccessRequest struct {
 	// (orbtr.<domain>.<Operation>); empty when the call names no one operation.
 	// The serving endpoint reads the capability the call needs from this
 	// operation's declared effect, never from its name.
-	Operation     string `protobuf:"bytes,2,opt,name=operation,proto3" json:"operation,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Operation string `protobuf:"bytes,2,opt,name=operation,proto3" json:"operation,omitempty"`
+	// The target expressions the tool call names (a job's or a schedule's
+	// targetExpression: a device id, a group or a query), in the order it names
+	// them. Only the job service reads one into devices, so the serving endpoint
+	// resolves each through it as the caller and holds the devices it resolves
+	// to as it holds deviceIds.
+	TargetExpressions []string `protobuf:"bytes,3,rep,name=targetExpressions,proto3" json:"targetExpressions,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *CheckDeviceAccessRequest) Reset() {
@@ -204,6 +210,13 @@ func (x *CheckDeviceAccessRequest) GetOperation() string {
 		return x.Operation
 	}
 	return ""
+}
+
+func (x *CheckDeviceAccessRequest) GetTargetExpressions() []string {
+	if x != nil {
+		return x.TargetExpressions
+	}
+	return nil
 }
 
 // CheckDeviceAccessResponse is empty: an answer admits every device the
@@ -254,10 +267,11 @@ const file_contracts_device_v1_device_proto_rawDesc = "" +
 	"\vpartitionId\x18\x02 \x01(\tB\x04ػ\x18\x01R\vpartitionId\"J\n" +
 	"\x18ApplyBillingHoldResponse\x12\x12\n" +
 	"\x04held\x18\x01 \x01(\x05R\x04held\x12\x1a\n" +
-	"\breleased\x18\x02 \x01(\x05R\breleased\"V\n" +
+	"\breleased\x18\x02 \x01(\x05R\breleased\"\x84\x01\n" +
 	"\x18CheckDeviceAccessRequest\x12\x1c\n" +
 	"\tdeviceIds\x18\x01 \x03(\tR\tdeviceIds\x12\x1c\n" +
-	"\toperation\x18\x02 \x01(\tR\toperation\"\x1b\n" +
+	"\toperation\x18\x02 \x01(\tR\toperation\x12,\n" +
+	"\x11targetExpressions\x18\x03 \x03(\tR\x11targetExpressions\"\x1b\n" +
 	"\x19CheckDeviceAccessResponse2\xe8\x01\n" +
 	"\rDeviceService\x12i\n" +
 	"\x10ApplyBillingHold\x12(.orbtr.device.v1.ApplyBillingHoldRequest\x1a).orbtr.device.v1.ApplyBillingHoldResponse\"\x00\x12l\n" +

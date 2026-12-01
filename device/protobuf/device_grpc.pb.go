@@ -44,8 +44,8 @@ const (
 //
 // CheckDeviceAccess is asked inside the caller's own partition: the caller is
 // the person a tool call runs for, sealed into that partition, and the request
-// names devices and the operation the call carries out on them, never a
-// partition. The serving endpoint declares it on its per-partition
+// names devices, the target expressions that resolve to devices, and the
+// operation the call carries out on them, never a partition. The serving endpoint declares it on its per-partition
 // registry, so it answers for the sealed partition and subject alone, and no
 // member-facing proxy or catalogue serves it either.
 type DeviceServiceClient interface {
@@ -85,9 +85,14 @@ type DeviceServiceClient interface {
 	// operation's declaration on the serving registry: orbtr:device.read for an
 	// operation declared read-only, and orbtr:device.write for one declaring any
 	// other effect, for one the registry does not declare and when the request
-	// names none. The first device outside the caller's authority refuses the
-	// whole call with that device's reason, rather than admitting the rest, and
-	// an empty list refuses. An admitted call answers the empty response.
+	// names none. Each target expression the request names is resolved, under
+	// the same seal, through the job service's own resolver,
+	// orbtr.job.ResolveTargets, and every device it resolves to is held the
+	// same way; an expression the resolver refuses, or one that resolves to no
+	// device, refuses the call. The first device outside the caller's authority
+	// refuses the whole call with that device's reason, rather than admitting
+	// the rest, and an empty list refuses. An admitted call answers the empty
+	// response.
 	CheckDeviceAccess(ctx context.Context, in *CheckDeviceAccessRequest, opts ...grpc.CallOption) (*CheckDeviceAccessResponse, error)
 }
 
@@ -140,8 +145,8 @@ func (c *deviceServiceClient) CheckDeviceAccess(ctx context.Context, in *CheckDe
 //
 // CheckDeviceAccess is asked inside the caller's own partition: the caller is
 // the person a tool call runs for, sealed into that partition, and the request
-// names devices and the operation the call carries out on them, never a
-// partition. The serving endpoint declares it on its per-partition
+// names devices, the target expressions that resolve to devices, and the
+// operation the call carries out on them, never a partition. The serving endpoint declares it on its per-partition
 // registry, so it answers for the sealed partition and subject alone, and no
 // member-facing proxy or catalogue serves it either.
 type DeviceServiceServer interface {
@@ -181,9 +186,14 @@ type DeviceServiceServer interface {
 	// operation's declaration on the serving registry: orbtr:device.read for an
 	// operation declared read-only, and orbtr:device.write for one declaring any
 	// other effect, for one the registry does not declare and when the request
-	// names none. The first device outside the caller's authority refuses the
-	// whole call with that device's reason, rather than admitting the rest, and
-	// an empty list refuses. An admitted call answers the empty response.
+	// names none. Each target expression the request names is resolved, under
+	// the same seal, through the job service's own resolver,
+	// orbtr.job.ResolveTargets, and every device it resolves to is held the
+	// same way; an expression the resolver refuses, or one that resolves to no
+	// device, refuses the call. The first device outside the caller's authority
+	// refuses the whole call with that device's reason, rather than admitting
+	// the rest, and an empty list refuses. An admitted call answers the empty
+	// response.
 	CheckDeviceAccess(context.Context, *CheckDeviceAccessRequest) (*CheckDeviceAccessResponse, error)
 	mustEmbedUnimplementedDeviceServiceServer()
 }

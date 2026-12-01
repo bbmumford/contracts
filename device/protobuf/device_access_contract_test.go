@@ -16,13 +16,13 @@ import (
 // this package generates on its per-partition registry, and the tool router's
 // composition dials the operation with them under the caller's own seal.
 
-func TestTheAccessRequestNamesDevicesTheOperationAndNoPartition(t *testing.T) {
+func TestTheAccessRequestNamesDevicesTargetsTheOperationAndNoPartition(t *testing.T) {
 	md := (&CheckDeviceAccessRequest{}).ProtoReflect().Descriptor()
 	if md.FullName() != "orbtr.device.v1.CheckDeviceAccessRequest" {
 		t.Fatalf("request is %s, want orbtr.device.v1.CheckDeviceAccessRequest", md.FullName())
 	}
-	if md.Fields().Len() != 2 {
-		t.Fatalf("the request has %d fields, want deviceIds and operation: the caller's seal is its partition", md.Fields().Len())
+	if md.Fields().Len() != 3 {
+		t.Fatalf("the request has %d fields, want deviceIds, operation and targetExpressions: the caller's seal is its partition", md.Fields().Len())
 	}
 	f := md.Fields().ByName("deviceIds")
 	if f == nil || f.Number() != 1 || f.Kind() != protoreflect.StringKind || f.Cardinality() != protoreflect.Repeated {
@@ -38,6 +38,13 @@ func TestTheAccessRequestNamesDevicesTheOperationAndNoPartition(t *testing.T) {
 	if op.JSONName() != "operation" {
 		t.Fatalf("operation travels as %q in JSON, want its own name", op.JSONName())
 	}
+	te := md.Fields().ByName("targetExpressions")
+	if te == nil || te.Number() != 3 || te.Kind() != protoreflect.StringKind || te.Cardinality() != protoreflect.Repeated {
+		t.Fatalf("targetExpressions = %v, want repeated string targetExpressions = 3", te)
+	}
+	if te.JSONName() != "targetExpressions" {
+		t.Fatalf("targetExpressions travels as %q in JSON, want its own name", te.JSONName())
+	}
 	for i := 0; i < md.Fields().Len(); i++ {
 		if name := string(md.Fields().Get(i).Name()); axisField.MatchString(name) || strings.Contains(strings.ToLower(name), "partition") {
 			t.Fatalf("the request carries %s, an axis the caller's seal already answers", name)
@@ -50,6 +57,10 @@ func TestTheAccessRequestNamesDevicesTheOperationAndNoPartition(t *testing.T) {
 	}
 	if req.GetOperation() != "orbtr.device.GetDevice" {
 		t.Fatalf("GetOperation = %q, want the operation the call carries out", req.GetOperation())
+	}
+	req.TargetExpressions = []string{"group:designers", "dev_c"}
+	if te := req.GetTargetExpressions(); len(te) != 2 || te[0] != "group:designers" || te[1] != "dev_c" {
+		t.Fatalf("GetTargetExpressions = %v, want the expressions in order", te)
 	}
 }
 
@@ -91,10 +102,12 @@ func TestTheAccessCommentsStateWhoAsksAndWhatIsHeld(t *testing.T) {
 		{"service DeviceService {", `^rpc CheckDeviceAccess\(`, []string{
 			"composes the tool router", "before a tool call", "sealed principal", "orbtr:device.read",
 			"the capability the named operation needs", "declared read-only", "orbtr:device.write",
-			"does not declare", "device group scope", "refuses the whole call", "an empty list refuses"}},
+			"does not declare", "orbtr.job.ResolveTargets", "resolves to no device", "device group scope",
+			"refuses the whole call", "an empty list refuses"}},
 		{"", `^message CheckDeviceAccessRequest \{`, []string{"carries no partition"}},
 		{"message CheckDeviceAccessRequest {", `^repeated string deviceIds = 1;`, []string{"sealed partition"}},
 		{"message CheckDeviceAccessRequest {", `^string operation = 2;`, []string{"FQN", "declared effect", "never from its name"}},
+		{"message CheckDeviceAccessRequest {", `^repeated string targetExpressions = 3;`, []string{"targetExpression", "job service", "as the caller"}},
 		{"", `^message CheckDeviceAccessResponse \{\}`, []string{"empty", "refusal is the call's error"}},
 	} {
 		got := commentAbove(t, src, c.open, c.decl)

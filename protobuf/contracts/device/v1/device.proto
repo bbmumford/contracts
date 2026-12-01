@@ -23,8 +23,8 @@ option go_package = "github.com/bbmumford/contracts/device/protobuf;protobuf";
 //
 // CheckDeviceAccess is asked inside the caller's own partition: the caller is
 // the person a tool call runs for, sealed into that partition, and the request
-// names devices and the operation the call carries out on them, never a
-// partition. The serving endpoint declares it on its per-partition
+// names devices, the target expressions that resolve to devices, and the
+// operation the call carries out on them, never a partition. The serving endpoint declares it on its per-partition
 // registry, so it answers for the sealed partition and subject alone, and no
 // member-facing proxy or catalogue serves it either.
 service DeviceService {
@@ -66,9 +66,14 @@ service DeviceService {
   // operation's declaration on the serving registry: orbtr:device.read for an
   // operation declared read-only, and orbtr:device.write for one declaring any
   // other effect, for one the registry does not declare and when the request
-  // names none. The first device outside the caller's authority refuses the
-  // whole call with that device's reason, rather than admitting the rest, and
-  // an empty list refuses. An admitted call answers the empty response.
+  // names none. Each target expression the request names is resolved, under
+  // the same seal, through the job service's own resolver,
+  // orbtr.job.ResolveTargets, and every device it resolves to is held the
+  // same way; an expression the resolver refuses, or one that resolves to no
+  // device, refuses the call. The first device outside the caller's authority
+  // refuses the whole call with that device's reason, rather than admitting
+  // the rest, and an empty list refuses. An admitted call answers the empty
+  // response.
   rpc CheckDeviceAccess(CheckDeviceAccessRequest) returns (CheckDeviceAccessResponse) {
   }
 }
@@ -114,6 +119,12 @@ message CheckDeviceAccessRequest {
   // The serving endpoint reads the capability the call needs from this
   // operation's declared effect, never from its name.
   string operation = 2;
+  // The target expressions the tool call names (a job's or a schedule's
+  // targetExpression: a device id, a group or a query), in the order it names
+  // them. Only the job service reads one into devices, so the serving endpoint
+  // resolves each through it as the caller and holds the devices it resolves
+  // to as it holds deviceIds.
+  repeated string targetExpressions = 3;
 }
 
 // CheckDeviceAccessResponse is empty: an answer admits every device the
