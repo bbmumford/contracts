@@ -44,8 +44,9 @@ const (
 //
 // CheckDeviceAccess is asked inside the caller's own partition: the caller is
 // the person a tool call runs for, sealed into that partition, and the request
-// names devices, the target expressions that resolve to devices, and the
-// operation the call carries out on them, never a partition. The serving endpoint declares it on its per-partition
+// names devices, the target expressions that resolve to devices, the
+// operation the call carries out on them and that operation's binary request
+// body, never a partition. The serving endpoint declares it on its per-partition
 // registry, so it answers for the sealed partition and subject alone, and no
 // member-facing proxy or catalogue serves it either.
 type DeviceServiceClient interface {
@@ -89,7 +90,13 @@ type DeviceServiceClient interface {
 	// the same seal, through the job service's own resolver,
 	// orbtr.job.ResolveTargets, and every device it resolves to is held the
 	// same way; an expression the resolver refuses, or one that resolves to no
-	// device, refuses the call. The first device outside the caller's authority
+	// device, refuses the call. A binary body is decoded by the request message
+	// the named operation declares on the serving registry, and the devices and
+	// target expressions its fields name are held the same way; a body sent with
+	// no operation that registry declares, one that does not decode as that
+	// message, or one holding a field the message does not declare, refuses the
+	// call, and a body that decodes and names neither, beside a request naming
+	// nothing else, is admitted. The first device outside the caller's authority
 	// refuses the whole call with that device's reason, rather than admitting
 	// the rest, and an empty list refuses. An admitted call answers the empty
 	// response.
@@ -145,8 +152,9 @@ func (c *deviceServiceClient) CheckDeviceAccess(ctx context.Context, in *CheckDe
 //
 // CheckDeviceAccess is asked inside the caller's own partition: the caller is
 // the person a tool call runs for, sealed into that partition, and the request
-// names devices, the target expressions that resolve to devices, and the
-// operation the call carries out on them, never a partition. The serving endpoint declares it on its per-partition
+// names devices, the target expressions that resolve to devices, the
+// operation the call carries out on them and that operation's binary request
+// body, never a partition. The serving endpoint declares it on its per-partition
 // registry, so it answers for the sealed partition and subject alone, and no
 // member-facing proxy or catalogue serves it either.
 type DeviceServiceServer interface {
@@ -190,7 +198,13 @@ type DeviceServiceServer interface {
 	// the same seal, through the job service's own resolver,
 	// orbtr.job.ResolveTargets, and every device it resolves to is held the
 	// same way; an expression the resolver refuses, or one that resolves to no
-	// device, refuses the call. The first device outside the caller's authority
+	// device, refuses the call. A binary body is decoded by the request message
+	// the named operation declares on the serving registry, and the devices and
+	// target expressions its fields name are held the same way; a body sent with
+	// no operation that registry declares, one that does not decode as that
+	// message, or one holding a field the message does not declare, refuses the
+	// call, and a body that decodes and names neither, beside a request naming
+	// nothing else, is admitted. The first device outside the caller's authority
 	// refuses the whole call with that device's reason, rather than admitting
 	// the rest, and an empty list refuses. An admitted call answers the empty
 	// response.

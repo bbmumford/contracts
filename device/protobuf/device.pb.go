@@ -164,8 +164,13 @@ type CheckDeviceAccessRequest struct {
 	// resolves each through it as the caller and holds the devices it resolves
 	// to as it holds deviceIds.
 	TargetExpressions []string `protobuf:"bytes,3,rep,name=targetExpressions,proto3" json:"targetExpressions,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	// The operation's request as the binary (protobuf) body the tool call
+	// sends, which the tool router cannot read, empty when the call sends none.
+	// Only the serving endpoint holds the operation's request message, so it
+	// decodes the body by that message and holds the devices it names.
+	Body          []byte `protobuf:"bytes,4,opt,name=body,proto3" json:"body,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CheckDeviceAccessRequest) Reset() {
@@ -219,6 +224,13 @@ func (x *CheckDeviceAccessRequest) GetTargetExpressions() []string {
 	return nil
 }
 
+func (x *CheckDeviceAccessRequest) GetBody() []byte {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
 // CheckDeviceAccessResponse is empty: an answer admits every device the
 // request named, and a refusal is the call's error.
 type CheckDeviceAccessResponse struct {
@@ -267,11 +279,12 @@ const file_contracts_device_v1_device_proto_rawDesc = "" +
 	"\vpartitionId\x18\x02 \x01(\tB\x04ػ\x18\x01R\vpartitionId\"J\n" +
 	"\x18ApplyBillingHoldResponse\x12\x12\n" +
 	"\x04held\x18\x01 \x01(\x05R\x04held\x12\x1a\n" +
-	"\breleased\x18\x02 \x01(\x05R\breleased\"\x84\x01\n" +
+	"\breleased\x18\x02 \x01(\x05R\breleased\"\x98\x01\n" +
 	"\x18CheckDeviceAccessRequest\x12\x1c\n" +
 	"\tdeviceIds\x18\x01 \x03(\tR\tdeviceIds\x12\x1c\n" +
 	"\toperation\x18\x02 \x01(\tR\toperation\x12,\n" +
-	"\x11targetExpressions\x18\x03 \x03(\tR\x11targetExpressions\"\x1b\n" +
+	"\x11targetExpressions\x18\x03 \x03(\tR\x11targetExpressions\x12\x12\n" +
+	"\x04body\x18\x04 \x01(\fR\x04body\"\x1b\n" +
 	"\x19CheckDeviceAccessResponse2\xe8\x01\n" +
 	"\rDeviceService\x12i\n" +
 	"\x10ApplyBillingHold\x12(.orbtr.device.v1.ApplyBillingHoldRequest\x1a).orbtr.device.v1.ApplyBillingHoldResponse\"\x00\x12l\n" +
