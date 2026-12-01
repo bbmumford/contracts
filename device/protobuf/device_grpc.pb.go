@@ -44,7 +44,8 @@ const (
 //
 // CheckDeviceAccess is asked inside the caller's own partition: the caller is
 // the person a tool call runs for, sealed into that partition, and the request
-// names devices only. The serving endpoint declares it on its per-partition
+// names devices and the operation the call carries out on them, never a
+// partition. The serving endpoint declares it on its per-partition
 // registry, so it answers for the sealed partition and subject alone, and no
 // member-facing proxy or catalogue serves it either.
 type DeviceServiceClient interface {
@@ -76,11 +77,15 @@ type DeviceServiceClient interface {
 	//
 	// Dialled by the endpoint that composes the tool router, before a tool call
 	// whose arguments name devices dispatches, with the sealed principal of the
-	// turn or run the call belongs to. Admitted only for a caller holding the
-	// device write capability, orbtr:device.write. Each device is then held to
+	// turn or run the call belongs to. Admitted for a caller holding the
+	// device read capability, orbtr:device.read. Each device is then held to
 	// the sealed partition (its row must be one of that partition's devices),
-	// to that capability, and to the subject's device group scope where one
-	// applies. The first device outside the caller's authority refuses the
+	// to the capability the named operation needs, and to the subject's device
+	// group scope where one applies. The capability is read from the
+	// operation's declaration on the serving registry: orbtr:device.read for an
+	// operation declared read-only, and orbtr:device.write for one declaring any
+	// other effect, for one the registry does not declare and when the request
+	// names none. The first device outside the caller's authority refuses the
 	// whole call with that device's reason, rather than admitting the rest, and
 	// an empty list refuses. An admitted call answers the empty response.
 	CheckDeviceAccess(ctx context.Context, in *CheckDeviceAccessRequest, opts ...grpc.CallOption) (*CheckDeviceAccessResponse, error)
@@ -135,7 +140,8 @@ func (c *deviceServiceClient) CheckDeviceAccess(ctx context.Context, in *CheckDe
 //
 // CheckDeviceAccess is asked inside the caller's own partition: the caller is
 // the person a tool call runs for, sealed into that partition, and the request
-// names devices only. The serving endpoint declares it on its per-partition
+// names devices and the operation the call carries out on them, never a
+// partition. The serving endpoint declares it on its per-partition
 // registry, so it answers for the sealed partition and subject alone, and no
 // member-facing proxy or catalogue serves it either.
 type DeviceServiceServer interface {
@@ -167,11 +173,15 @@ type DeviceServiceServer interface {
 	//
 	// Dialled by the endpoint that composes the tool router, before a tool call
 	// whose arguments name devices dispatches, with the sealed principal of the
-	// turn or run the call belongs to. Admitted only for a caller holding the
-	// device write capability, orbtr:device.write. Each device is then held to
+	// turn or run the call belongs to. Admitted for a caller holding the
+	// device read capability, orbtr:device.read. Each device is then held to
 	// the sealed partition (its row must be one of that partition's devices),
-	// to that capability, and to the subject's device group scope where one
-	// applies. The first device outside the caller's authority refuses the
+	// to the capability the named operation needs, and to the subject's device
+	// group scope where one applies. The capability is read from the
+	// operation's declaration on the serving registry: orbtr:device.read for an
+	// operation declared read-only, and orbtr:device.write for one declaring any
+	// other effect, for one the registry does not declare and when the request
+	// names none. The first device outside the caller's authority refuses the
 	// whole call with that device's reason, rather than admitting the rest, and
 	// an empty list refuses. An admitted call answers the empty response.
 	CheckDeviceAccess(context.Context, *CheckDeviceAccessRequest) (*CheckDeviceAccessResponse, error)

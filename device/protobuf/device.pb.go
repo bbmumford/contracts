@@ -152,7 +152,12 @@ type CheckDeviceAccessRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The devices the tool call names, in the order it names them, each a
 	// device id of the sealed partition.
-	DeviceIds     []string `protobuf:"bytes,1,rep,name=deviceIds,proto3" json:"deviceIds,omitempty"`
+	DeviceIds []string `protobuf:"bytes,1,rep,name=deviceIds,proto3" json:"deviceIds,omitempty"`
+	// The operation the tool call carries out on the devices, by its FQN
+	// (orbtr.<domain>.<Operation>); empty when the call names no one operation.
+	// The serving endpoint reads the capability the call needs from this
+	// operation's declared effect, never from its name.
+	Operation     string `protobuf:"bytes,2,opt,name=operation,proto3" json:"operation,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -192,6 +197,13 @@ func (x *CheckDeviceAccessRequest) GetDeviceIds() []string {
 		return x.DeviceIds
 	}
 	return nil
+}
+
+func (x *CheckDeviceAccessRequest) GetOperation() string {
+	if x != nil {
+		return x.Operation
+	}
+	return ""
 }
 
 // CheckDeviceAccessResponse is empty: an answer admits every device the
@@ -242,9 +254,10 @@ const file_contracts_device_v1_device_proto_rawDesc = "" +
 	"\vpartitionId\x18\x02 \x01(\tB\x04ػ\x18\x01R\vpartitionId\"J\n" +
 	"\x18ApplyBillingHoldResponse\x12\x12\n" +
 	"\x04held\x18\x01 \x01(\x05R\x04held\x12\x1a\n" +
-	"\breleased\x18\x02 \x01(\x05R\breleased\"8\n" +
+	"\breleased\x18\x02 \x01(\x05R\breleased\"V\n" +
 	"\x18CheckDeviceAccessRequest\x12\x1c\n" +
-	"\tdeviceIds\x18\x01 \x03(\tR\tdeviceIds\"\x1b\n" +
+	"\tdeviceIds\x18\x01 \x03(\tR\tdeviceIds\x12\x1c\n" +
+	"\toperation\x18\x02 \x01(\tR\toperation\"\x1b\n" +
 	"\x19CheckDeviceAccessResponse2\xe8\x01\n" +
 	"\rDeviceService\x12i\n" +
 	"\x10ApplyBillingHold\x12(.orbtr.device.v1.ApplyBillingHoldRequest\x1a).orbtr.device.v1.ApplyBillingHoldResponse\"\x00\x12l\n" +
