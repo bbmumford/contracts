@@ -317,6 +317,19 @@ service SupportService {
   rpc GetVisitorMessages(GetVisitorMessagesRequest) returns (GetVisitorMessagesResponse) {
   }
 
+  // ========== The control channel's outbox ==========
+  //
+  // Internal: the poster on the holder that keeps the chat platform's
+  // credential dials them over the mesh; the holder is the sealed caller.
+
+  // Lease the next rows of thread work to the calling holder, oldest first.
+  rpc LeaseControlOutbox(LeaseControlOutboxRequest) returns (LeaseControlOutboxResponse) {
+  }
+
+  // Report one leased row's outcome.
+  rpc CompleteControlOutbox(CompleteControlOutboxRequest) returns (CompleteControlOutboxResponse) {
+  }
+
   // ========== Health ==========
 
   // Verify support service health
@@ -866,3 +879,19 @@ message GetVisitorMessagesResponse {
   repeated TicketMessage messages = 1;
   string now                      = 2; // the next call's since
 }
+
+message LeaseControlOutboxRequest {
+  int32 max = 1; // at most this many rows; zero is the server's batch
+}
+message LeaseControlOutboxResponse {
+  repeated bytes rows    = 1; // each one row of thread work, JSON
+  string stoppedBecause  = 2; // set while delivery is stopped by a refused credential: nothing is leased
+}
+
+message CompleteControlOutboxRequest {
+  int64  seq       = 1; // the leased row
+  string outcome   = 2; // "delivered", "refused" (the platform's 401 or 403), "gone" (its 404) or "failed"
+  bytes  delivered = 3; // JSON: the thread an open made and the messages written, for "delivered"
+  string error     = 4; // the failure, for any other outcome
+}
+message CompleteControlOutboxResponse {}

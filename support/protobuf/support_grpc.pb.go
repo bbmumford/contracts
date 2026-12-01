@@ -62,6 +62,8 @@ const (
 	SupportService_OpenVisitorTicket_FullMethodName               = "/contracts.support.v1.SupportService/OpenVisitorTicket"
 	SupportService_PostVisitorMessage_FullMethodName              = "/contracts.support.v1.SupportService/PostVisitorMessage"
 	SupportService_GetVisitorMessages_FullMethodName              = "/contracts.support.v1.SupportService/GetVisitorMessages"
+	SupportService_LeaseControlOutbox_FullMethodName              = "/contracts.support.v1.SupportService/LeaseControlOutbox"
+	SupportService_CompleteControlOutbox_FullMethodName           = "/contracts.support.v1.SupportService/CompleteControlOutbox"
 	SupportService_CheckHealth_FullMethodName                     = "/contracts.support.v1.SupportService/CheckHealth"
 )
 
@@ -176,6 +178,10 @@ type SupportServiceClient interface {
 	PostVisitorMessage(ctx context.Context, in *PostVisitorMessageRequest, opts ...grpc.CallOption) (*PostVisitorMessageResponse, error)
 	// List the ticket's messages the visitor sees, since a time.
 	GetVisitorMessages(ctx context.Context, in *GetVisitorMessagesRequest, opts ...grpc.CallOption) (*GetVisitorMessagesResponse, error)
+	// Lease the next rows of thread work to the calling holder, oldest first.
+	LeaseControlOutbox(ctx context.Context, in *LeaseControlOutboxRequest, opts ...grpc.CallOption) (*LeaseControlOutboxResponse, error)
+	// Report one leased row's outcome.
+	CompleteControlOutbox(ctx context.Context, in *CompleteControlOutboxRequest, opts ...grpc.CallOption) (*CompleteControlOutboxResponse, error)
 	// Verify support service health
 	CheckHealth(ctx context.Context, in *CheckHealthRequest, opts ...grpc.CallOption) (*CheckHealthResponse, error)
 }
@@ -618,6 +624,26 @@ func (c *supportServiceClient) GetVisitorMessages(ctx context.Context, in *GetVi
 	return out, nil
 }
 
+func (c *supportServiceClient) LeaseControlOutbox(ctx context.Context, in *LeaseControlOutboxRequest, opts ...grpc.CallOption) (*LeaseControlOutboxResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LeaseControlOutboxResponse)
+	err := c.cc.Invoke(ctx, SupportService_LeaseControlOutbox_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *supportServiceClient) CompleteControlOutbox(ctx context.Context, in *CompleteControlOutboxRequest, opts ...grpc.CallOption) (*CompleteControlOutboxResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CompleteControlOutboxResponse)
+	err := c.cc.Invoke(ctx, SupportService_CompleteControlOutbox_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *supportServiceClient) CheckHealth(ctx context.Context, in *CheckHealthRequest, opts ...grpc.CallOption) (*CheckHealthResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CheckHealthResponse)
@@ -739,6 +765,10 @@ type SupportServiceServer interface {
 	PostVisitorMessage(context.Context, *PostVisitorMessageRequest) (*PostVisitorMessageResponse, error)
 	// List the ticket's messages the visitor sees, since a time.
 	GetVisitorMessages(context.Context, *GetVisitorMessagesRequest) (*GetVisitorMessagesResponse, error)
+	// Lease the next rows of thread work to the calling holder, oldest first.
+	LeaseControlOutbox(context.Context, *LeaseControlOutboxRequest) (*LeaseControlOutboxResponse, error)
+	// Report one leased row's outcome.
+	CompleteControlOutbox(context.Context, *CompleteControlOutboxRequest) (*CompleteControlOutboxResponse, error)
 	// Verify support service health
 	CheckHealth(context.Context, *CheckHealthRequest) (*CheckHealthResponse, error)
 	mustEmbedUnimplementedSupportServiceServer()
@@ -879,6 +909,12 @@ func (UnimplementedSupportServiceServer) PostVisitorMessage(context.Context, *Po
 }
 func (UnimplementedSupportServiceServer) GetVisitorMessages(context.Context, *GetVisitorMessagesRequest) (*GetVisitorMessagesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetVisitorMessages not implemented")
+}
+func (UnimplementedSupportServiceServer) LeaseControlOutbox(context.Context, *LeaseControlOutboxRequest) (*LeaseControlOutboxResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method LeaseControlOutbox not implemented")
+}
+func (UnimplementedSupportServiceServer) CompleteControlOutbox(context.Context, *CompleteControlOutboxRequest) (*CompleteControlOutboxResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CompleteControlOutbox not implemented")
 }
 func (UnimplementedSupportServiceServer) CheckHealth(context.Context, *CheckHealthRequest) (*CheckHealthResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CheckHealth not implemented")
@@ -1678,6 +1714,42 @@ func _SupportService_GetVisitorMessages_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SupportService_LeaseControlOutbox_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LeaseControlOutboxRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SupportServiceServer).LeaseControlOutbox(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SupportService_LeaseControlOutbox_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SupportServiceServer).LeaseControlOutbox(ctx, req.(*LeaseControlOutboxRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SupportService_CompleteControlOutbox_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CompleteControlOutboxRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SupportServiceServer).CompleteControlOutbox(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SupportService_CompleteControlOutbox_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SupportServiceServer).CompleteControlOutbox(ctx, req.(*CompleteControlOutboxRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SupportService_CheckHealth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CheckHealthRequest)
 	if err := dec(in); err != nil {
@@ -1874,6 +1946,14 @@ var SupportService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetVisitorMessages",
 			Handler:    _SupportService_GetVisitorMessages_Handler,
+		},
+		{
+			MethodName: "LeaseControlOutbox",
+			Handler:    _SupportService_LeaseControlOutbox_Handler,
+		},
+		{
+			MethodName: "CompleteControlOutbox",
+			Handler:    _SupportService_CompleteControlOutbox_Handler,
 		},
 		{
 			MethodName: "CheckHealth",
