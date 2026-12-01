@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.4.0](https://github.com/bbmumford/contracts/compare/v0.3.1...v0.4.0) (2026-12-01)
+
+
+### Features
+
+* ResolveSessionResponse carries the session's audience root, second-factor requirement, allowed applications and providers, and its provider ([29fb5b7](https://github.com/bbmumford/contracts/commit/29fb5b7a5e5569970358c7c837f7d1a04dd015b2))
+* the support contract carries the chat control channel's ReceiveControlInteraction and BeginControlLink ([5677f78](https://github.com/bbmumford/contracts/commit/5677f7815b3d46d493e2c91caecde2a9d93ce83e))
+* the support contract carries the help widget's visitor session ([fe401c0](https://github.com/bbmumford/contracts/commit/fe401c0982da799de15bedf85d2e20ce50905d38))
+* the support contract's GetControlLink lists the calling staff member's own chat links ([9b7f30a](https://github.com/bbmumford/contracts/commit/9b7f30accc7f717f77ec2742f72d79581840af89))
+* the support contract's ReceiveSupportEmail files one message the mail edge accepted for a support address ([ef4b029](https://github.com/bbmumford/contracts/commit/ef4b029aaf06442ef464692dac083efc40d2c115))
+
 ## [0.3.1](https://github.com/bbmumford/contracts/compare/v0.3.0...v0.3.1) (2026-11-30)
 
 
