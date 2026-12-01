@@ -15,6 +15,7 @@ import (
 	// Every contract package, linked so its files are in the registry Contracts
 	// reads; TestEveryContractProtoIsLinked refuses a proto under protobuf/ that
 	// none of these registers.
+	_ "github.com/bbmumford/contracts/accessgrant/protobuf"
 	_ "github.com/bbmumford/contracts/anchor/pb"
 	_ "github.com/bbmumford/contracts/audit/protobuf"
 	_ "github.com/bbmumford/contracts/auth/protobuf"

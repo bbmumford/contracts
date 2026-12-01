@@ -1,6 +1,6 @@
 # contracts
 
-contracts holds the shared wire schemas: protobuf definitions and their generated Go types for the domains a shared host serves, so a caller and the serving host compile against one definition. Domains: anchor, audit, auth, billing, binding, device, domains, enrollment, executive, identity, inference, maintenance, monitoring, notify, options, plugins, provisioning, storage, subject and support.
+contracts holds the shared wire schemas: protobuf definitions and their generated Go types for the domains a shared host serves, so a caller and the serving host compile against one definition. Domains: accessgrant, anchor, audit, auth, billing, binding, device, domains, enrollment, executive, identity, inference, maintenance, monitoring, notify, options, plugins, provisioning, storage, subject and support.
 
 ## Layout
 

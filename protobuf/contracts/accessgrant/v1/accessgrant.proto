@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package orbtr.accessgrant.v1;
+
+import "contracts/options/v1/options.proto";
+
+option go_package = "github.com/bbmumford/contracts/accessgrant/protobuf;protobuf";
+
+// AccessGrantService declares the access-grant domain's one check,
+// orbtr.accessgrant.ResolveAccessGrant: whether a partition is admitted to a
+// surface whose entitlement record is marked invite-only. The host holding the
+// access grants in the control database answers it for a caller in the control
+// partition alone, and a gate host that holds no copy of those grants asks it
+// over the mesh for each request an invite-only gate judges.
+//
+// The service is internal: library endpoint's contract reader stores its
+// handler as mesh-only, so no HTTP mount answers it and no browser or partner
+// key reaches it.
+service AccessGrantService {
+  option (contracts.options.v1.internal) = true;
+
+  // ResolveAccessGrant answers whether partitionId is admitted to surfaceKey.
+  rpc ResolveAccessGrant(ResolveAccessGrantRequest) returns (ResolveAccessGrantResponse);
+}
+
+// ResolveAccessGrantRequest names the partition the gated request acts in and
+// the surface key the gate names. partitionId is never the caller's own: the
+// caller is a control-plane service asking about a customer partition, so the
+// field carries no caller stamp.
+message ResolveAccessGrantRequest {
+  string partitionId = 1;
+  string surfaceKey = 2;
+}
+
+// ResolveAccessGrantResponse is the check's answer. admitted is true only for
+// a granted grant that has not expired; an unset answer admits no one.
+message ResolveAccessGrantResponse {
+  bool admitted = 1;
+}
