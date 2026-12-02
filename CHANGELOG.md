@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.5.0](https://github.com/bbmumford/contracts/compare/v0.4.0...v0.5.0) (2026-12-02)
+
+
+### Features
+
+* CheckDeviceAccessRequest carries a binary request body, which the device domain decodes by the named operation's request message ([5ce04de](https://github.com/bbmumford/contracts/commit/5ce04decc4b1f6694606bcde6055e9e493b221ef))
+* CheckDeviceAccessRequest carries the call's target expressions, which the device domain resolves through the job service as the caller ([3d67546](https://github.com/bbmumford/contracts/commit/3d675468830a283d4ae208980a0893f40ed72c15))
+* CheckDeviceAccessRequest names the operation the tool call carries out, so the device domain asks the capability that operation's declaration needs ([2e50f79](https://github.com/bbmumford/contracts/commit/2e50f79b93d3dd0c1355c2faec4486afe933dce7))
+* SpendIDRequest carries the single-use kind of the id it spends ([23e7e0b](https://github.com/bbmumford/contracts/commit/23e7e0bbc5540a32ce681f3616fdc310cbd71c25))
+* the access-grant contract declares orbtr.accessgrant.ResolveAccessGrant, a mesh-only check of whether a partition is admitted to an invite-only surface ([cf8a717](https://github.com/bbmumford/contracts/commit/cf8a7176947b2e203f994a09526583e0ddcd29de))
+* the support contract's LeaseControlOutbox and CompleteControlOutbox carry the control channel's thread work to the holder's poster ([7ef4815](https://github.com/bbmumford/contracts/commit/7ef48158a799f83633138b2e6760cab5e64e1abc))
+
 ## [0.4.0](https://github.com/bbmumford/contracts/compare/v0.3.1...v0.4.0) (2026-12-01)
 
 
