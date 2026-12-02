@@ -719,6 +719,15 @@ message CreatePartitionRequest {
 
 message CreatePartitionResponse {
   Partition partition = 1;
+  // roleIds is the id of each built-in role the founding stored in the new
+  // partition, keyed by the role's name (viewer, operator, admin), so a caller
+  // whose session still proves another partition grants them without listing
+  // the new partition's roles.
+  map<string, string> roleIds = 2;
+  // defaultProfileId is the billing profile the founding seated the caller on
+  // as their default in the new partition; empty where the founding host
+  // composes no product that founds one.
+  string defaultProfileId = 3;
 }
 
 

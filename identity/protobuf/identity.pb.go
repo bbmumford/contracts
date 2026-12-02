@@ -1308,10 +1308,19 @@ func (x *CreatePartitionRequest) GetName() string {
 }
 
 type CreatePartitionResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Partition     *Partition             `protobuf:"bytes,1,opt,name=partition,proto3" json:"partition,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Partition *Partition             `protobuf:"bytes,1,opt,name=partition,proto3" json:"partition,omitempty"`
+	// roleIds is the id of each built-in role the founding stored in the new
+	// partition, keyed by the role's name (viewer, operator, admin), so a caller
+	// whose session still proves another partition grants them without listing
+	// the new partition's roles.
+	RoleIds map[string]string `protobuf:"bytes,2,rep,name=roleIds,proto3" json:"roleIds,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// defaultProfileId is the billing profile the founding seated the caller on
+	// as their default in the new partition; empty where the founding host
+	// composes no product that founds one.
+	DefaultProfileId string `protobuf:"bytes,3,opt,name=defaultProfileId,proto3" json:"defaultProfileId,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *CreatePartitionResponse) Reset() {
@@ -1349,6 +1358,20 @@ func (x *CreatePartitionResponse) GetPartition() *Partition {
 		return x.Partition
 	}
 	return nil
+}
+
+func (x *CreatePartitionResponse) GetRoleIds() map[string]string {
+	if x != nil {
+		return x.RoleIds
+	}
+	return nil
+}
+
+func (x *CreatePartitionResponse) GetDefaultProfileId() string {
+	if x != nil {
+		return x.DefaultProfileId
+	}
+	return ""
 }
 
 type SuspendPartitionRequest struct {
@@ -11031,9 +11054,14 @@ const file_contracts_identity_v1_identity_proto_rawDesc = "" +
 	"\aservice\x18\x02 \x01(\tR\aservice\x12\x18\n" +
 	"\aversion\x18\x03 \x01(\tR\aversion\",\n" +
 	"\x16CreatePartitionRequest\x12\x12\n" +
-	"\x04name\x18\x01 \x01(\tR\x04name\"Y\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\"\x98\x02\n" +
 	"\x17CreatePartitionResponse\x12>\n" +
-	"\tpartition\x18\x01 \x01(\v2 .contracts.identity.v1.PartitionR\tpartition\"Y\n" +
+	"\tpartition\x18\x01 \x01(\v2 .contracts.identity.v1.PartitionR\tpartition\x12U\n" +
+	"\aroleIds\x18\x02 \x03(\v2;.contracts.identity.v1.CreatePartitionResponse.RoleIdsEntryR\aroleIds\x12*\n" +
+	"\x10defaultProfileId\x18\x03 \x01(\tR\x10defaultProfileId\x1a:\n" +
+	"\fRoleIdsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"Y\n" +
 	"\x17SuspendPartitionRequest\x12&\n" +
 	"\vpartitionId\x18\x01 \x01(\tB\x04ػ\x18\x01R\vpartitionId\x12\x16\n" +
 	"\x06reason\x18\x02 \x01(\tR\x06reason\"W\n" +
@@ -11850,7 +11878,7 @@ func file_contracts_identity_v1_identity_proto_rawDescGZIP() []byte {
 }
 
 var file_contracts_identity_v1_identity_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_contracts_identity_v1_identity_proto_msgTypes = make([]protoimpl.MessageInfo, 178)
+var file_contracts_identity_v1_identity_proto_msgTypes = make([]protoimpl.MessageInfo, 179)
 var file_contracts_identity_v1_identity_proto_goTypes = []any{
 	(PartitionState)(0),                           // 0: contracts.identity.v1.PartitionState
 	(*Membership)(nil),                            // 1: contracts.identity.v1.Membership
@@ -12029,222 +12057,224 @@ var file_contracts_identity_v1_identity_proto_goTypes = []any{
 	(*ListMemberCapabilityOverridesResponse)(nil), // 174: contracts.identity.v1.ListMemberCapabilityOverridesResponse
 	(*ClearMemberCapabilityOverrideRequest)(nil),  // 175: contracts.identity.v1.ClearMemberCapabilityOverrideRequest
 	(*ClearMemberCapabilityOverrideResponse)(nil), // 176: contracts.identity.v1.ClearMemberCapabilityOverrideResponse
-	nil,                               // 177: contracts.identity.v1.GetPreferencesResponse.PreferencesEntry
-	nil,                               // 178: contracts.identity.v1.UpdatePreferencesRequest.PreferencesEntry
-	(*ResolveMembershipRequest)(nil),  // 179: contracts.identity.v1.ResolveMembershipRequest
-	(*ResolveMembershipResponse)(nil), // 180: contracts.identity.v1.ResolveMembershipResponse
+	nil,                               // 177: contracts.identity.v1.CreatePartitionResponse.RoleIdsEntry
+	nil,                               // 178: contracts.identity.v1.GetPreferencesResponse.PreferencesEntry
+	nil,                               // 179: contracts.identity.v1.UpdatePreferencesRequest.PreferencesEntry
+	(*ResolveMembershipRequest)(nil),  // 180: contracts.identity.v1.ResolveMembershipRequest
+	(*ResolveMembershipResponse)(nil), // 181: contracts.identity.v1.ResolveMembershipResponse
 }
 var file_contracts_identity_v1_identity_proto_depIdxs = []int32{
 	5,   // 0: contracts.identity.v1.SyncExternalGroupsRequest.groups:type_name -> contracts.identity.v1.ExternalGroup
 	16,  // 1: contracts.identity.v1.ListOrgGroupsResponse.groups:type_name -> contracts.identity.v1.Group
 	3,   // 2: contracts.identity.v1.CreatePartitionResponse.partition:type_name -> contracts.identity.v1.Partition
-	0,   // 3: contracts.identity.v1.SuspendPartitionResponse.state:type_name -> contracts.identity.v1.PartitionState
-	0,   // 4: contracts.identity.v1.DeletePartitionResponse.state:type_name -> contracts.identity.v1.PartitionState
-	3,   // 5: contracts.identity.v1.ListPartitionsResponse.partitions:type_name -> contracts.identity.v1.Partition
-	3,   // 6: contracts.identity.v1.GetPartitionResponse.partition:type_name -> contracts.identity.v1.Partition
-	0,   // 7: contracts.identity.v1.GetPartitionResponse.state:type_name -> contracts.identity.v1.PartitionState
-	0,   // 8: contracts.identity.v1.GetPartitionStatusResponse.state:type_name -> contracts.identity.v1.PartitionState
-	3,   // 9: contracts.identity.v1.RenamePartitionResponse.partition:type_name -> contracts.identity.v1.Partition
-	74,  // 10: contracts.identity.v1.CreateUserResponse.data:type_name -> contracts.identity.v1.User
-	64,  // 11: contracts.identity.v1.GetOrganizationResponse.data:type_name -> contracts.identity.v1.Organisation
-	74,  // 12: contracts.identity.v1.GetUserByEmailResponse.data:type_name -> contracts.identity.v1.User
-	1,   // 13: contracts.identity.v1.ListSubjectPartitionsResponse.memberships:type_name -> contracts.identity.v1.Membership
-	43,  // 14: contracts.identity.v1.GetUserEventsResponse.data:type_name -> contracts.identity.v1.Event
-	74,  // 15: contracts.identity.v1.GetUserResponse.data:type_name -> contracts.identity.v1.User
-	43,  // 16: contracts.identity.v1.ListEventsResponse.data:type_name -> contracts.identity.v1.Event
-	1,   // 17: contracts.identity.v1.ListSubjectsResponse.members:type_name -> contracts.identity.v1.Membership
-	64,  // 18: contracts.identity.v1.ListOrganizationsResponse.data:type_name -> contracts.identity.v1.Organisation
-	74,  // 19: contracts.identity.v1.ListUsersResponse.data:type_name -> contracts.identity.v1.User
-	74,  // 20: contracts.identity.v1.OrganisationMember.user:type_name -> contracts.identity.v1.User
-	64,  // 21: contracts.identity.v1.UpdateOrganizationResponse.data:type_name -> contracts.identity.v1.Organisation
-	74,  // 22: contracts.identity.v1.UpdateUserResponse.data:type_name -> contracts.identity.v1.User
-	77,  // 23: contracts.identity.v1.AppPolicy.service:type_name -> contracts.identity.v1.GlobalService
-	77,  // 24: contracts.identity.v1.ListGlobalServicesResponse.services:type_name -> contracts.identity.v1.GlobalService
-	78,  // 25: contracts.identity.v1.ListEnabledAppsResponse.apps:type_name -> contracts.identity.v1.AppPolicy
-	78,  // 26: contracts.identity.v1.GetAppPolicyResponse.policy:type_name -> contracts.identity.v1.AppPolicy
-	16,  // 27: contracts.identity.v1.GetAppPolicyResponse.allowedGroups:type_name -> contracts.identity.v1.Group
-	78,  // 28: contracts.identity.v1.EnableAppResponse.app:type_name -> contracts.identity.v1.AppPolicy
-	78,  // 29: contracts.identity.v1.UpdateAppConfigResponse.app:type_name -> contracts.identity.v1.AppPolicy
-	93,  // 30: contracts.identity.v1.GetUserSubscriptionsResponse.data:type_name -> contracts.identity.v1.UserSubscription
-	94,  // 31: contracts.identity.v1.ListRolesResponse.data:type_name -> contracts.identity.v1.Role
-	94,  // 32: contracts.identity.v1.CreateRoleResponse.data:type_name -> contracts.identity.v1.Role
-	94,  // 33: contracts.identity.v1.UpdateRoleResponse.data:type_name -> contracts.identity.v1.Role
-	177, // 34: contracts.identity.v1.GetPreferencesResponse.preferences:type_name -> contracts.identity.v1.GetPreferencesResponse.PreferencesEntry
-	178, // 35: contracts.identity.v1.UpdatePreferencesRequest.preferences:type_name -> contracts.identity.v1.UpdatePreferencesRequest.PreferencesEntry
-	107, // 36: contracts.identity.v1.ListIPAllowlistResponse.data:type_name -> contracts.identity.v1.IPAllowlistEntry
-	107, // 37: contracts.identity.v1.AddIPAllowlistResponse.data:type_name -> contracts.identity.v1.IPAllowlistEntry
-	77,  // 38: contracts.identity.v1.AppAccessRequest.service:type_name -> contracts.identity.v1.GlobalService
-	116, // 39: contracts.identity.v1.RequestAppAccessResponse.data:type_name -> contracts.identity.v1.AppAccessRequest
-	116, // 40: contracts.identity.v1.ListAppAccessRequestsResponse.data:type_name -> contracts.identity.v1.AppAccessRequest
-	116, // 41: contracts.identity.v1.ReviewAppAccessRequestResponse.data:type_name -> contracts.identity.v1.AppAccessRequest
-	123, // 42: contracts.identity.v1.ListAppUsersResponse.users:type_name -> contracts.identity.v1.AppUserGrant
-	138, // 43: contracts.identity.v1.ListDirectoryProvidersResponse.providers:type_name -> contracts.identity.v1.DirectoryProvider
-	143, // 44: contracts.identity.v1.GetDirectorySyncStatusResponse.history:type_name -> contracts.identity.v1.SyncHistoryEntry
-	2,   // 45: contracts.identity.v1.ListInvitationsResponse.invitations:type_name -> contracts.identity.v1.Invitation
-	4,   // 46: contracts.identity.v1.ListSubjectRolesResponse.roles:type_name -> contracts.identity.v1.RoleGrant
-	162, // 47: contracts.identity.v1.ListSubjectRolesResponse.assignments:type_name -> contracts.identity.v1.RoleAssignment
-	165, // 48: contracts.identity.v1.GetOrgSettingsResponse.settings:type_name -> contracts.identity.v1.OrgSetting
-	165, // 49: contracts.identity.v1.PutOrgSettingsRequest.settings:type_name -> contracts.identity.v1.OrgSetting
-	170, // 50: contracts.identity.v1.ListMemberCapabilityOverridesResponse.overrides:type_name -> contracts.identity.v1.CapabilityOverrideEntry
-	37,  // 51: contracts.identity.v1.IdentityService.CreateUser:input_type -> contracts.identity.v1.CreateUserRequest
-	60,  // 52: contracts.identity.v1.IdentityService.ListUsers:input_type -> contracts.identity.v1.ListUsersRequest
-	52,  // 53: contracts.identity.v1.IdentityService.GetUser:input_type -> contracts.identity.v1.GetUserRequest
-	72,  // 54: contracts.identity.v1.IdentityService.UpdateUser:input_type -> contracts.identity.v1.UpdateUserRequest
-	41,  // 55: contracts.identity.v1.IdentityService.DeleteUser:input_type -> contracts.identity.v1.DeleteUserRequest
-	46,  // 56: contracts.identity.v1.IdentityService.GetUserByEmail:input_type -> contracts.identity.v1.GetUserByEmailRequest
-	48,  // 57: contracts.identity.v1.IdentityService.ListSubjectPartitions:input_type -> contracts.identity.v1.ListSubjectPartitionsRequest
-	21,  // 58: contracts.identity.v1.IdentityService.CreatePartition:input_type -> contracts.identity.v1.CreatePartitionRequest
-	58,  // 59: contracts.identity.v1.IdentityService.ListOrganizations:input_type -> contracts.identity.v1.ListOrganizationsRequest
-	44,  // 60: contracts.identity.v1.IdentityService.GetOrganization:input_type -> contracts.identity.v1.GetOrganizationRequest
-	70,  // 61: contracts.identity.v1.IdentityService.UpdateOrganization:input_type -> contracts.identity.v1.UpdateOrganizationRequest
-	6,   // 62: contracts.identity.v1.IdentityService.SyncExternalGroups:input_type -> contracts.identity.v1.SyncExternalGroupsRequest
-	10,  // 63: contracts.identity.v1.IdentityService.ListOrgGroups:input_type -> contracts.identity.v1.ListOrgGroupsRequest
-	11,  // 64: contracts.identity.v1.IdentityService.ListUserGroups:input_type -> contracts.identity.v1.ListUserGroupsRequest
-	8,   // 65: contracts.identity.v1.IdentityService.CheckAppAccess:input_type -> contracts.identity.v1.CheckAppAccessRequest
-	14,  // 66: contracts.identity.v1.IdentityService.UpdateAppAccess:input_type -> contracts.identity.v1.UpdateAppAccessRequest
-	39,  // 67: contracts.identity.v1.IdentityService.DeleteOrganization:input_type -> contracts.identity.v1.DeleteOrganizationRequest
-	79,  // 68: contracts.identity.v1.IdentityService.ListGlobalServices:input_type -> contracts.identity.v1.ListGlobalServicesRequest
-	81,  // 69: contracts.identity.v1.IdentityService.ListEnabledApps:input_type -> contracts.identity.v1.ListEnabledAppsRequest
-	85,  // 70: contracts.identity.v1.IdentityService.EnableApp:input_type -> contracts.identity.v1.EnableAppRequest
-	83,  // 71: contracts.identity.v1.IdentityService.GetAppPolicy:input_type -> contracts.identity.v1.GetAppPolicyRequest
-	87,  // 72: contracts.identity.v1.IdentityService.UpdateAppConfig:input_type -> contracts.identity.v1.UpdateAppConfigRequest
-	89,  // 73: contracts.identity.v1.IdentityService.DisableApp:input_type -> contracts.identity.v1.DisableAppRequest
-	117, // 74: contracts.identity.v1.IdentityService.RequestAppAccess:input_type -> contracts.identity.v1.RequestAppAccessRequest
-	119, // 75: contracts.identity.v1.IdentityService.ListAppAccessRequests:input_type -> contracts.identity.v1.ListAppAccessRequestsRequest
-	121, // 76: contracts.identity.v1.IdentityService.ReviewAppAccessRequest:input_type -> contracts.identity.v1.ReviewAppAccessRequestRequest
-	124, // 77: contracts.identity.v1.IdentityService.InviteUserToApp:input_type -> contracts.identity.v1.InviteUserToAppRequest
-	126, // 78: contracts.identity.v1.IdentityService.RevokeUserAppAccess:input_type -> contracts.identity.v1.RevokeUserAppAccessRequest
-	128, // 79: contracts.identity.v1.IdentityService.ListAppUsers:input_type -> contracts.identity.v1.ListAppUsersRequest
-	17,  // 80: contracts.identity.v1.IdentityService.AddSubject:input_type -> contracts.identity.v1.AddSubjectRequest
-	56,  // 81: contracts.identity.v1.IdentityService.ListSubjects:input_type -> contracts.identity.v1.ListSubjectsRequest
-	66,  // 82: contracts.identity.v1.IdentityService.RemoveSubject:input_type -> contracts.identity.v1.RemoveSubjectRequest
-	68,  // 83: contracts.identity.v1.IdentityService.SetSubjectStatus:input_type -> contracts.identity.v1.SetSubjectStatusRequest
-	144, // 84: contracts.identity.v1.IdentityService.InviteSubject:input_type -> contracts.identity.v1.InviteSubjectRequest
-	146, // 85: contracts.identity.v1.IdentityService.ListInvitations:input_type -> contracts.identity.v1.ListInvitationsRequest
-	149, // 86: contracts.identity.v1.IdentityService.RevokeInvitation:input_type -> contracts.identity.v1.RevokeInvitationRequest
-	151, // 87: contracts.identity.v1.IdentityService.ResendOrgInvitation:input_type -> contracts.identity.v1.ResendOrgInvitationRequest
-	153, // 88: contracts.identity.v1.IdentityService.AcceptInvitation:input_type -> contracts.identity.v1.AcceptInvitationRequest
-	91,  // 89: contracts.identity.v1.IdentityService.GetUserSubscriptions:input_type -> contracts.identity.v1.GetUserSubscriptionsRequest
-	95,  // 90: contracts.identity.v1.IdentityService.ListRoles:input_type -> contracts.identity.v1.ListRolesRequest
-	97,  // 91: contracts.identity.v1.IdentityService.CreateRole:input_type -> contracts.identity.v1.CreateRoleRequest
-	99,  // 92: contracts.identity.v1.IdentityService.UpdateRole:input_type -> contracts.identity.v1.UpdateRoleRequest
-	101, // 93: contracts.identity.v1.IdentityService.DeleteRole:input_type -> contracts.identity.v1.DeleteRoleRequest
-	103, // 94: contracts.identity.v1.IdentityService.GetPreferences:input_type -> contracts.identity.v1.GetPreferencesRequest
-	105, // 95: contracts.identity.v1.IdentityService.UpdatePreferences:input_type -> contracts.identity.v1.UpdatePreferencesRequest
-	108, // 96: contracts.identity.v1.IdentityService.ListIPAllowlist:input_type -> contracts.identity.v1.ListIPAllowlistRequest
-	110, // 97: contracts.identity.v1.IdentityService.AddIPAllowlist:input_type -> contracts.identity.v1.AddIPAllowlistRequest
-	112, // 98: contracts.identity.v1.IdentityService.RemoveIPAllowlist:input_type -> contracts.identity.v1.RemoveIPAllowlistRequest
-	62,  // 99: contracts.identity.v1.IdentityService.LogEvent:input_type -> contracts.identity.v1.LogEventRequest
-	54,  // 100: contracts.identity.v1.IdentityService.ListEvents:input_type -> contracts.identity.v1.ListEventsRequest
-	50,  // 101: contracts.identity.v1.IdentityService.GetUserEvents:input_type -> contracts.identity.v1.GetUserEventsRequest
-	130, // 102: contracts.identity.v1.IdentityService.InitiateAdminConsent:input_type -> contracts.identity.v1.InitiateAdminConsentRequest
-	132, // 103: contracts.identity.v1.IdentityService.CompleteAdminConsent:input_type -> contracts.identity.v1.CompleteAdminConsentRequest
-	134, // 104: contracts.identity.v1.IdentityService.DisconnectProvider:input_type -> contracts.identity.v1.DisconnectProviderRequest
-	136, // 105: contracts.identity.v1.IdentityService.ListDirectoryProviders:input_type -> contracts.identity.v1.ListDirectoryProvidersRequest
-	139, // 106: contracts.identity.v1.IdentityService.TriggerDirectorySync:input_type -> contracts.identity.v1.TriggerDirectorySyncRequest
-	141, // 107: contracts.identity.v1.IdentityService.GetDirectorySyncStatus:input_type -> contracts.identity.v1.GetDirectorySyncStatusRequest
-	19,  // 108: contracts.identity.v1.IdentityService.CheckHealth:input_type -> contracts.identity.v1.CheckHealthRequest
-	75,  // 109: contracts.identity.v1.IdentityService.EnsureSubject:input_type -> contracts.identity.v1.EnsureSubjectRequest
-	114, // 110: contracts.identity.v1.IdentityService.CheckOrgAccessPolicy:input_type -> contracts.identity.v1.CheckOrgAccessPolicyRequest
-	155, // 111: contracts.identity.v1.IdentityService.GrantRole:input_type -> contracts.identity.v1.GrantRoleRequest
-	157, // 112: contracts.identity.v1.IdentityService.RemoveMemberRole:input_type -> contracts.identity.v1.RemoveMemberRoleRequest
-	160, // 113: contracts.identity.v1.IdentityService.ListSubjectRoles:input_type -> contracts.identity.v1.ListSubjectRolesRequest
-	163, // 114: contracts.identity.v1.IdentityService.ResolveMemberScopes:input_type -> contracts.identity.v1.ResolveMemberScopesRequest
-	166, // 115: contracts.identity.v1.IdentityService.GetOrgSettings:input_type -> contracts.identity.v1.GetOrgSettingsRequest
-	168, // 116: contracts.identity.v1.IdentityService.PutOrgSettings:input_type -> contracts.identity.v1.PutOrgSettingsRequest
-	171, // 117: contracts.identity.v1.IdentityService.SetMemberCapabilityOverride:input_type -> contracts.identity.v1.SetMemberCapabilityOverrideRequest
-	173, // 118: contracts.identity.v1.IdentityService.ListMemberCapabilityOverrides:input_type -> contracts.identity.v1.ListMemberCapabilityOverridesRequest
-	175, // 119: contracts.identity.v1.IdentityService.ClearMemberCapabilityOverride:input_type -> contracts.identity.v1.ClearMemberCapabilityOverrideRequest
-	23,  // 120: contracts.identity.v1.IdentityService.SuspendPartition:input_type -> contracts.identity.v1.SuspendPartitionRequest
-	25,  // 121: contracts.identity.v1.IdentityService.DeletePartition:input_type -> contracts.identity.v1.DeletePartitionRequest
-	27,  // 122: contracts.identity.v1.IdentityService.ListPartitions:input_type -> contracts.identity.v1.ListPartitionsRequest
-	29,  // 123: contracts.identity.v1.IdentityService.GetPartition:input_type -> contracts.identity.v1.GetPartitionRequest
-	31,  // 124: contracts.identity.v1.IdentityService.GetPartitionStatus:input_type -> contracts.identity.v1.GetPartitionStatusRequest
-	33,  // 125: contracts.identity.v1.IdentityService.RenamePartition:input_type -> contracts.identity.v1.RenamePartitionRequest
-	35,  // 126: contracts.identity.v1.IdentityService.SetPartitionLabel:input_type -> contracts.identity.v1.SetPartitionLabelRequest
-	179, // 127: contracts.identity.v1.IdentityService.ResolveMembership:input_type -> contracts.identity.v1.ResolveMembershipRequest
-	38,  // 128: contracts.identity.v1.IdentityService.CreateUser:output_type -> contracts.identity.v1.CreateUserResponse
-	61,  // 129: contracts.identity.v1.IdentityService.ListUsers:output_type -> contracts.identity.v1.ListUsersResponse
-	53,  // 130: contracts.identity.v1.IdentityService.GetUser:output_type -> contracts.identity.v1.GetUserResponse
-	73,  // 131: contracts.identity.v1.IdentityService.UpdateUser:output_type -> contracts.identity.v1.UpdateUserResponse
-	42,  // 132: contracts.identity.v1.IdentityService.DeleteUser:output_type -> contracts.identity.v1.DeleteUserResponse
-	47,  // 133: contracts.identity.v1.IdentityService.GetUserByEmail:output_type -> contracts.identity.v1.GetUserByEmailResponse
-	49,  // 134: contracts.identity.v1.IdentityService.ListSubjectPartitions:output_type -> contracts.identity.v1.ListSubjectPartitionsResponse
-	22,  // 135: contracts.identity.v1.IdentityService.CreatePartition:output_type -> contracts.identity.v1.CreatePartitionResponse
-	59,  // 136: contracts.identity.v1.IdentityService.ListOrganizations:output_type -> contracts.identity.v1.ListOrganizationsResponse
-	45,  // 137: contracts.identity.v1.IdentityService.GetOrganization:output_type -> contracts.identity.v1.GetOrganizationResponse
-	71,  // 138: contracts.identity.v1.IdentityService.UpdateOrganization:output_type -> contracts.identity.v1.UpdateOrganizationResponse
-	7,   // 139: contracts.identity.v1.IdentityService.SyncExternalGroups:output_type -> contracts.identity.v1.SyncExternalGroupsResponse
-	13,  // 140: contracts.identity.v1.IdentityService.ListOrgGroups:output_type -> contracts.identity.v1.ListOrgGroupsResponse
-	12,  // 141: contracts.identity.v1.IdentityService.ListUserGroups:output_type -> contracts.identity.v1.ListUserGroupsResponse
-	9,   // 142: contracts.identity.v1.IdentityService.CheckAppAccess:output_type -> contracts.identity.v1.CheckAppAccessResponse
-	15,  // 143: contracts.identity.v1.IdentityService.UpdateAppAccess:output_type -> contracts.identity.v1.UpdateAppAccessResponse
-	40,  // 144: contracts.identity.v1.IdentityService.DeleteOrganization:output_type -> contracts.identity.v1.DeleteOrganizationResponse
-	80,  // 145: contracts.identity.v1.IdentityService.ListGlobalServices:output_type -> contracts.identity.v1.ListGlobalServicesResponse
-	82,  // 146: contracts.identity.v1.IdentityService.ListEnabledApps:output_type -> contracts.identity.v1.ListEnabledAppsResponse
-	86,  // 147: contracts.identity.v1.IdentityService.EnableApp:output_type -> contracts.identity.v1.EnableAppResponse
-	84,  // 148: contracts.identity.v1.IdentityService.GetAppPolicy:output_type -> contracts.identity.v1.GetAppPolicyResponse
-	88,  // 149: contracts.identity.v1.IdentityService.UpdateAppConfig:output_type -> contracts.identity.v1.UpdateAppConfigResponse
-	90,  // 150: contracts.identity.v1.IdentityService.DisableApp:output_type -> contracts.identity.v1.DisableAppResponse
-	118, // 151: contracts.identity.v1.IdentityService.RequestAppAccess:output_type -> contracts.identity.v1.RequestAppAccessResponse
-	120, // 152: contracts.identity.v1.IdentityService.ListAppAccessRequests:output_type -> contracts.identity.v1.ListAppAccessRequestsResponse
-	122, // 153: contracts.identity.v1.IdentityService.ReviewAppAccessRequest:output_type -> contracts.identity.v1.ReviewAppAccessRequestResponse
-	125, // 154: contracts.identity.v1.IdentityService.InviteUserToApp:output_type -> contracts.identity.v1.InviteUserToAppResponse
-	127, // 155: contracts.identity.v1.IdentityService.RevokeUserAppAccess:output_type -> contracts.identity.v1.RevokeUserAppAccessResponse
-	129, // 156: contracts.identity.v1.IdentityService.ListAppUsers:output_type -> contracts.identity.v1.ListAppUsersResponse
-	18,  // 157: contracts.identity.v1.IdentityService.AddSubject:output_type -> contracts.identity.v1.AddSubjectResponse
-	57,  // 158: contracts.identity.v1.IdentityService.ListSubjects:output_type -> contracts.identity.v1.ListSubjectsResponse
-	67,  // 159: contracts.identity.v1.IdentityService.RemoveSubject:output_type -> contracts.identity.v1.RemoveSubjectResponse
-	69,  // 160: contracts.identity.v1.IdentityService.SetSubjectStatus:output_type -> contracts.identity.v1.SetSubjectStatusResponse
-	145, // 161: contracts.identity.v1.IdentityService.InviteSubject:output_type -> contracts.identity.v1.InviteSubjectResponse
-	147, // 162: contracts.identity.v1.IdentityService.ListInvitations:output_type -> contracts.identity.v1.ListInvitationsResponse
-	150, // 163: contracts.identity.v1.IdentityService.RevokeInvitation:output_type -> contracts.identity.v1.RevokeInvitationResponse
-	152, // 164: contracts.identity.v1.IdentityService.ResendOrgInvitation:output_type -> contracts.identity.v1.ResendOrgInvitationResponse
-	154, // 165: contracts.identity.v1.IdentityService.AcceptInvitation:output_type -> contracts.identity.v1.AcceptInvitationResponse
-	92,  // 166: contracts.identity.v1.IdentityService.GetUserSubscriptions:output_type -> contracts.identity.v1.GetUserSubscriptionsResponse
-	96,  // 167: contracts.identity.v1.IdentityService.ListRoles:output_type -> contracts.identity.v1.ListRolesResponse
-	98,  // 168: contracts.identity.v1.IdentityService.CreateRole:output_type -> contracts.identity.v1.CreateRoleResponse
-	100, // 169: contracts.identity.v1.IdentityService.UpdateRole:output_type -> contracts.identity.v1.UpdateRoleResponse
-	102, // 170: contracts.identity.v1.IdentityService.DeleteRole:output_type -> contracts.identity.v1.DeleteRoleResponse
-	104, // 171: contracts.identity.v1.IdentityService.GetPreferences:output_type -> contracts.identity.v1.GetPreferencesResponse
-	106, // 172: contracts.identity.v1.IdentityService.UpdatePreferences:output_type -> contracts.identity.v1.UpdatePreferencesResponse
-	109, // 173: contracts.identity.v1.IdentityService.ListIPAllowlist:output_type -> contracts.identity.v1.ListIPAllowlistResponse
-	111, // 174: contracts.identity.v1.IdentityService.AddIPAllowlist:output_type -> contracts.identity.v1.AddIPAllowlistResponse
-	113, // 175: contracts.identity.v1.IdentityService.RemoveIPAllowlist:output_type -> contracts.identity.v1.RemoveIPAllowlistResponse
-	63,  // 176: contracts.identity.v1.IdentityService.LogEvent:output_type -> contracts.identity.v1.LogEventResponse
-	55,  // 177: contracts.identity.v1.IdentityService.ListEvents:output_type -> contracts.identity.v1.ListEventsResponse
-	51,  // 178: contracts.identity.v1.IdentityService.GetUserEvents:output_type -> contracts.identity.v1.GetUserEventsResponse
-	131, // 179: contracts.identity.v1.IdentityService.InitiateAdminConsent:output_type -> contracts.identity.v1.InitiateAdminConsentResponse
-	133, // 180: contracts.identity.v1.IdentityService.CompleteAdminConsent:output_type -> contracts.identity.v1.CompleteAdminConsentResponse
-	135, // 181: contracts.identity.v1.IdentityService.DisconnectProvider:output_type -> contracts.identity.v1.DisconnectProviderResponse
-	137, // 182: contracts.identity.v1.IdentityService.ListDirectoryProviders:output_type -> contracts.identity.v1.ListDirectoryProvidersResponse
-	140, // 183: contracts.identity.v1.IdentityService.TriggerDirectorySync:output_type -> contracts.identity.v1.TriggerDirectorySyncResponse
-	142, // 184: contracts.identity.v1.IdentityService.GetDirectorySyncStatus:output_type -> contracts.identity.v1.GetDirectorySyncStatusResponse
-	20,  // 185: contracts.identity.v1.IdentityService.CheckHealth:output_type -> contracts.identity.v1.CheckHealthResponse
-	76,  // 186: contracts.identity.v1.IdentityService.EnsureSubject:output_type -> contracts.identity.v1.EnsureSubjectResponse
-	115, // 187: contracts.identity.v1.IdentityService.CheckOrgAccessPolicy:output_type -> contracts.identity.v1.CheckOrgAccessPolicyResponse
-	156, // 188: contracts.identity.v1.IdentityService.GrantRole:output_type -> contracts.identity.v1.GrantRoleResponse
-	158, // 189: contracts.identity.v1.IdentityService.RemoveMemberRole:output_type -> contracts.identity.v1.RemoveMemberRoleResponse
-	161, // 190: contracts.identity.v1.IdentityService.ListSubjectRoles:output_type -> contracts.identity.v1.ListSubjectRolesResponse
-	164, // 191: contracts.identity.v1.IdentityService.ResolveMemberScopes:output_type -> contracts.identity.v1.ResolveMemberScopesResponse
-	167, // 192: contracts.identity.v1.IdentityService.GetOrgSettings:output_type -> contracts.identity.v1.GetOrgSettingsResponse
-	169, // 193: contracts.identity.v1.IdentityService.PutOrgSettings:output_type -> contracts.identity.v1.PutOrgSettingsResponse
-	172, // 194: contracts.identity.v1.IdentityService.SetMemberCapabilityOverride:output_type -> contracts.identity.v1.SetMemberCapabilityOverrideResponse
-	174, // 195: contracts.identity.v1.IdentityService.ListMemberCapabilityOverrides:output_type -> contracts.identity.v1.ListMemberCapabilityOverridesResponse
-	176, // 196: contracts.identity.v1.IdentityService.ClearMemberCapabilityOverride:output_type -> contracts.identity.v1.ClearMemberCapabilityOverrideResponse
-	24,  // 197: contracts.identity.v1.IdentityService.SuspendPartition:output_type -> contracts.identity.v1.SuspendPartitionResponse
-	26,  // 198: contracts.identity.v1.IdentityService.DeletePartition:output_type -> contracts.identity.v1.DeletePartitionResponse
-	28,  // 199: contracts.identity.v1.IdentityService.ListPartitions:output_type -> contracts.identity.v1.ListPartitionsResponse
-	30,  // 200: contracts.identity.v1.IdentityService.GetPartition:output_type -> contracts.identity.v1.GetPartitionResponse
-	32,  // 201: contracts.identity.v1.IdentityService.GetPartitionStatus:output_type -> contracts.identity.v1.GetPartitionStatusResponse
-	34,  // 202: contracts.identity.v1.IdentityService.RenamePartition:output_type -> contracts.identity.v1.RenamePartitionResponse
-	36,  // 203: contracts.identity.v1.IdentityService.SetPartitionLabel:output_type -> contracts.identity.v1.SetPartitionLabelResponse
-	180, // 204: contracts.identity.v1.IdentityService.ResolveMembership:output_type -> contracts.identity.v1.ResolveMembershipResponse
-	128, // [128:205] is the sub-list for method output_type
-	51,  // [51:128] is the sub-list for method input_type
-	51,  // [51:51] is the sub-list for extension type_name
-	51,  // [51:51] is the sub-list for extension extendee
-	0,   // [0:51] is the sub-list for field type_name
+	177, // 3: contracts.identity.v1.CreatePartitionResponse.roleIds:type_name -> contracts.identity.v1.CreatePartitionResponse.RoleIdsEntry
+	0,   // 4: contracts.identity.v1.SuspendPartitionResponse.state:type_name -> contracts.identity.v1.PartitionState
+	0,   // 5: contracts.identity.v1.DeletePartitionResponse.state:type_name -> contracts.identity.v1.PartitionState
+	3,   // 6: contracts.identity.v1.ListPartitionsResponse.partitions:type_name -> contracts.identity.v1.Partition
+	3,   // 7: contracts.identity.v1.GetPartitionResponse.partition:type_name -> contracts.identity.v1.Partition
+	0,   // 8: contracts.identity.v1.GetPartitionResponse.state:type_name -> contracts.identity.v1.PartitionState
+	0,   // 9: contracts.identity.v1.GetPartitionStatusResponse.state:type_name -> contracts.identity.v1.PartitionState
+	3,   // 10: contracts.identity.v1.RenamePartitionResponse.partition:type_name -> contracts.identity.v1.Partition
+	74,  // 11: contracts.identity.v1.CreateUserResponse.data:type_name -> contracts.identity.v1.User
+	64,  // 12: contracts.identity.v1.GetOrganizationResponse.data:type_name -> contracts.identity.v1.Organisation
+	74,  // 13: contracts.identity.v1.GetUserByEmailResponse.data:type_name -> contracts.identity.v1.User
+	1,   // 14: contracts.identity.v1.ListSubjectPartitionsResponse.memberships:type_name -> contracts.identity.v1.Membership
+	43,  // 15: contracts.identity.v1.GetUserEventsResponse.data:type_name -> contracts.identity.v1.Event
+	74,  // 16: contracts.identity.v1.GetUserResponse.data:type_name -> contracts.identity.v1.User
+	43,  // 17: contracts.identity.v1.ListEventsResponse.data:type_name -> contracts.identity.v1.Event
+	1,   // 18: contracts.identity.v1.ListSubjectsResponse.members:type_name -> contracts.identity.v1.Membership
+	64,  // 19: contracts.identity.v1.ListOrganizationsResponse.data:type_name -> contracts.identity.v1.Organisation
+	74,  // 20: contracts.identity.v1.ListUsersResponse.data:type_name -> contracts.identity.v1.User
+	74,  // 21: contracts.identity.v1.OrganisationMember.user:type_name -> contracts.identity.v1.User
+	64,  // 22: contracts.identity.v1.UpdateOrganizationResponse.data:type_name -> contracts.identity.v1.Organisation
+	74,  // 23: contracts.identity.v1.UpdateUserResponse.data:type_name -> contracts.identity.v1.User
+	77,  // 24: contracts.identity.v1.AppPolicy.service:type_name -> contracts.identity.v1.GlobalService
+	77,  // 25: contracts.identity.v1.ListGlobalServicesResponse.services:type_name -> contracts.identity.v1.GlobalService
+	78,  // 26: contracts.identity.v1.ListEnabledAppsResponse.apps:type_name -> contracts.identity.v1.AppPolicy
+	78,  // 27: contracts.identity.v1.GetAppPolicyResponse.policy:type_name -> contracts.identity.v1.AppPolicy
+	16,  // 28: contracts.identity.v1.GetAppPolicyResponse.allowedGroups:type_name -> contracts.identity.v1.Group
+	78,  // 29: contracts.identity.v1.EnableAppResponse.app:type_name -> contracts.identity.v1.AppPolicy
+	78,  // 30: contracts.identity.v1.UpdateAppConfigResponse.app:type_name -> contracts.identity.v1.AppPolicy
+	93,  // 31: contracts.identity.v1.GetUserSubscriptionsResponse.data:type_name -> contracts.identity.v1.UserSubscription
+	94,  // 32: contracts.identity.v1.ListRolesResponse.data:type_name -> contracts.identity.v1.Role
+	94,  // 33: contracts.identity.v1.CreateRoleResponse.data:type_name -> contracts.identity.v1.Role
+	94,  // 34: contracts.identity.v1.UpdateRoleResponse.data:type_name -> contracts.identity.v1.Role
+	178, // 35: contracts.identity.v1.GetPreferencesResponse.preferences:type_name -> contracts.identity.v1.GetPreferencesResponse.PreferencesEntry
+	179, // 36: contracts.identity.v1.UpdatePreferencesRequest.preferences:type_name -> contracts.identity.v1.UpdatePreferencesRequest.PreferencesEntry
+	107, // 37: contracts.identity.v1.ListIPAllowlistResponse.data:type_name -> contracts.identity.v1.IPAllowlistEntry
+	107, // 38: contracts.identity.v1.AddIPAllowlistResponse.data:type_name -> contracts.identity.v1.IPAllowlistEntry
+	77,  // 39: contracts.identity.v1.AppAccessRequest.service:type_name -> contracts.identity.v1.GlobalService
+	116, // 40: contracts.identity.v1.RequestAppAccessResponse.data:type_name -> contracts.identity.v1.AppAccessRequest
+	116, // 41: contracts.identity.v1.ListAppAccessRequestsResponse.data:type_name -> contracts.identity.v1.AppAccessRequest
+	116, // 42: contracts.identity.v1.ReviewAppAccessRequestResponse.data:type_name -> contracts.identity.v1.AppAccessRequest
+	123, // 43: contracts.identity.v1.ListAppUsersResponse.users:type_name -> contracts.identity.v1.AppUserGrant
+	138, // 44: contracts.identity.v1.ListDirectoryProvidersResponse.providers:type_name -> contracts.identity.v1.DirectoryProvider
+	143, // 45: contracts.identity.v1.GetDirectorySyncStatusResponse.history:type_name -> contracts.identity.v1.SyncHistoryEntry
+	2,   // 46: contracts.identity.v1.ListInvitationsResponse.invitations:type_name -> contracts.identity.v1.Invitation
+	4,   // 47: contracts.identity.v1.ListSubjectRolesResponse.roles:type_name -> contracts.identity.v1.RoleGrant
+	162, // 48: contracts.identity.v1.ListSubjectRolesResponse.assignments:type_name -> contracts.identity.v1.RoleAssignment
+	165, // 49: contracts.identity.v1.GetOrgSettingsResponse.settings:type_name -> contracts.identity.v1.OrgSetting
+	165, // 50: contracts.identity.v1.PutOrgSettingsRequest.settings:type_name -> contracts.identity.v1.OrgSetting
+	170, // 51: contracts.identity.v1.ListMemberCapabilityOverridesResponse.overrides:type_name -> contracts.identity.v1.CapabilityOverrideEntry
+	37,  // 52: contracts.identity.v1.IdentityService.CreateUser:input_type -> contracts.identity.v1.CreateUserRequest
+	60,  // 53: contracts.identity.v1.IdentityService.ListUsers:input_type -> contracts.identity.v1.ListUsersRequest
+	52,  // 54: contracts.identity.v1.IdentityService.GetUser:input_type -> contracts.identity.v1.GetUserRequest
+	72,  // 55: contracts.identity.v1.IdentityService.UpdateUser:input_type -> contracts.identity.v1.UpdateUserRequest
+	41,  // 56: contracts.identity.v1.IdentityService.DeleteUser:input_type -> contracts.identity.v1.DeleteUserRequest
+	46,  // 57: contracts.identity.v1.IdentityService.GetUserByEmail:input_type -> contracts.identity.v1.GetUserByEmailRequest
+	48,  // 58: contracts.identity.v1.IdentityService.ListSubjectPartitions:input_type -> contracts.identity.v1.ListSubjectPartitionsRequest
+	21,  // 59: contracts.identity.v1.IdentityService.CreatePartition:input_type -> contracts.identity.v1.CreatePartitionRequest
+	58,  // 60: contracts.identity.v1.IdentityService.ListOrganizations:input_type -> contracts.identity.v1.ListOrganizationsRequest
+	44,  // 61: contracts.identity.v1.IdentityService.GetOrganization:input_type -> contracts.identity.v1.GetOrganizationRequest
+	70,  // 62: contracts.identity.v1.IdentityService.UpdateOrganization:input_type -> contracts.identity.v1.UpdateOrganizationRequest
+	6,   // 63: contracts.identity.v1.IdentityService.SyncExternalGroups:input_type -> contracts.identity.v1.SyncExternalGroupsRequest
+	10,  // 64: contracts.identity.v1.IdentityService.ListOrgGroups:input_type -> contracts.identity.v1.ListOrgGroupsRequest
+	11,  // 65: contracts.identity.v1.IdentityService.ListUserGroups:input_type -> contracts.identity.v1.ListUserGroupsRequest
+	8,   // 66: contracts.identity.v1.IdentityService.CheckAppAccess:input_type -> contracts.identity.v1.CheckAppAccessRequest
+	14,  // 67: contracts.identity.v1.IdentityService.UpdateAppAccess:input_type -> contracts.identity.v1.UpdateAppAccessRequest
+	39,  // 68: contracts.identity.v1.IdentityService.DeleteOrganization:input_type -> contracts.identity.v1.DeleteOrganizationRequest
+	79,  // 69: contracts.identity.v1.IdentityService.ListGlobalServices:input_type -> contracts.identity.v1.ListGlobalServicesRequest
+	81,  // 70: contracts.identity.v1.IdentityService.ListEnabledApps:input_type -> contracts.identity.v1.ListEnabledAppsRequest
+	85,  // 71: contracts.identity.v1.IdentityService.EnableApp:input_type -> contracts.identity.v1.EnableAppRequest
+	83,  // 72: contracts.identity.v1.IdentityService.GetAppPolicy:input_type -> contracts.identity.v1.GetAppPolicyRequest
+	87,  // 73: contracts.identity.v1.IdentityService.UpdateAppConfig:input_type -> contracts.identity.v1.UpdateAppConfigRequest
+	89,  // 74: contracts.identity.v1.IdentityService.DisableApp:input_type -> contracts.identity.v1.DisableAppRequest
+	117, // 75: contracts.identity.v1.IdentityService.RequestAppAccess:input_type -> contracts.identity.v1.RequestAppAccessRequest
+	119, // 76: contracts.identity.v1.IdentityService.ListAppAccessRequests:input_type -> contracts.identity.v1.ListAppAccessRequestsRequest
+	121, // 77: contracts.identity.v1.IdentityService.ReviewAppAccessRequest:input_type -> contracts.identity.v1.ReviewAppAccessRequestRequest
+	124, // 78: contracts.identity.v1.IdentityService.InviteUserToApp:input_type -> contracts.identity.v1.InviteUserToAppRequest
+	126, // 79: contracts.identity.v1.IdentityService.RevokeUserAppAccess:input_type -> contracts.identity.v1.RevokeUserAppAccessRequest
+	128, // 80: contracts.identity.v1.IdentityService.ListAppUsers:input_type -> contracts.identity.v1.ListAppUsersRequest
+	17,  // 81: contracts.identity.v1.IdentityService.AddSubject:input_type -> contracts.identity.v1.AddSubjectRequest
+	56,  // 82: contracts.identity.v1.IdentityService.ListSubjects:input_type -> contracts.identity.v1.ListSubjectsRequest
+	66,  // 83: contracts.identity.v1.IdentityService.RemoveSubject:input_type -> contracts.identity.v1.RemoveSubjectRequest
+	68,  // 84: contracts.identity.v1.IdentityService.SetSubjectStatus:input_type -> contracts.identity.v1.SetSubjectStatusRequest
+	144, // 85: contracts.identity.v1.IdentityService.InviteSubject:input_type -> contracts.identity.v1.InviteSubjectRequest
+	146, // 86: contracts.identity.v1.IdentityService.ListInvitations:input_type -> contracts.identity.v1.ListInvitationsRequest
+	149, // 87: contracts.identity.v1.IdentityService.RevokeInvitation:input_type -> contracts.identity.v1.RevokeInvitationRequest
+	151, // 88: contracts.identity.v1.IdentityService.ResendOrgInvitation:input_type -> contracts.identity.v1.ResendOrgInvitationRequest
+	153, // 89: contracts.identity.v1.IdentityService.AcceptInvitation:input_type -> contracts.identity.v1.AcceptInvitationRequest
+	91,  // 90: contracts.identity.v1.IdentityService.GetUserSubscriptions:input_type -> contracts.identity.v1.GetUserSubscriptionsRequest
+	95,  // 91: contracts.identity.v1.IdentityService.ListRoles:input_type -> contracts.identity.v1.ListRolesRequest
+	97,  // 92: contracts.identity.v1.IdentityService.CreateRole:input_type -> contracts.identity.v1.CreateRoleRequest
+	99,  // 93: contracts.identity.v1.IdentityService.UpdateRole:input_type -> contracts.identity.v1.UpdateRoleRequest
+	101, // 94: contracts.identity.v1.IdentityService.DeleteRole:input_type -> contracts.identity.v1.DeleteRoleRequest
+	103, // 95: contracts.identity.v1.IdentityService.GetPreferences:input_type -> contracts.identity.v1.GetPreferencesRequest
+	105, // 96: contracts.identity.v1.IdentityService.UpdatePreferences:input_type -> contracts.identity.v1.UpdatePreferencesRequest
+	108, // 97: contracts.identity.v1.IdentityService.ListIPAllowlist:input_type -> contracts.identity.v1.ListIPAllowlistRequest
+	110, // 98: contracts.identity.v1.IdentityService.AddIPAllowlist:input_type -> contracts.identity.v1.AddIPAllowlistRequest
+	112, // 99: contracts.identity.v1.IdentityService.RemoveIPAllowlist:input_type -> contracts.identity.v1.RemoveIPAllowlistRequest
+	62,  // 100: contracts.identity.v1.IdentityService.LogEvent:input_type -> contracts.identity.v1.LogEventRequest
+	54,  // 101: contracts.identity.v1.IdentityService.ListEvents:input_type -> contracts.identity.v1.ListEventsRequest
+	50,  // 102: contracts.identity.v1.IdentityService.GetUserEvents:input_type -> contracts.identity.v1.GetUserEventsRequest
+	130, // 103: contracts.identity.v1.IdentityService.InitiateAdminConsent:input_type -> contracts.identity.v1.InitiateAdminConsentRequest
+	132, // 104: contracts.identity.v1.IdentityService.CompleteAdminConsent:input_type -> contracts.identity.v1.CompleteAdminConsentRequest
+	134, // 105: contracts.identity.v1.IdentityService.DisconnectProvider:input_type -> contracts.identity.v1.DisconnectProviderRequest
+	136, // 106: contracts.identity.v1.IdentityService.ListDirectoryProviders:input_type -> contracts.identity.v1.ListDirectoryProvidersRequest
+	139, // 107: contracts.identity.v1.IdentityService.TriggerDirectorySync:input_type -> contracts.identity.v1.TriggerDirectorySyncRequest
+	141, // 108: contracts.identity.v1.IdentityService.GetDirectorySyncStatus:input_type -> contracts.identity.v1.GetDirectorySyncStatusRequest
+	19,  // 109: contracts.identity.v1.IdentityService.CheckHealth:input_type -> contracts.identity.v1.CheckHealthRequest
+	75,  // 110: contracts.identity.v1.IdentityService.EnsureSubject:input_type -> contracts.identity.v1.EnsureSubjectRequest
+	114, // 111: contracts.identity.v1.IdentityService.CheckOrgAccessPolicy:input_type -> contracts.identity.v1.CheckOrgAccessPolicyRequest
+	155, // 112: contracts.identity.v1.IdentityService.GrantRole:input_type -> contracts.identity.v1.GrantRoleRequest
+	157, // 113: contracts.identity.v1.IdentityService.RemoveMemberRole:input_type -> contracts.identity.v1.RemoveMemberRoleRequest
+	160, // 114: contracts.identity.v1.IdentityService.ListSubjectRoles:input_type -> contracts.identity.v1.ListSubjectRolesRequest
+	163, // 115: contracts.identity.v1.IdentityService.ResolveMemberScopes:input_type -> contracts.identity.v1.ResolveMemberScopesRequest
+	166, // 116: contracts.identity.v1.IdentityService.GetOrgSettings:input_type -> contracts.identity.v1.GetOrgSettingsRequest
+	168, // 117: contracts.identity.v1.IdentityService.PutOrgSettings:input_type -> contracts.identity.v1.PutOrgSettingsRequest
+	171, // 118: contracts.identity.v1.IdentityService.SetMemberCapabilityOverride:input_type -> contracts.identity.v1.SetMemberCapabilityOverrideRequest
+	173, // 119: contracts.identity.v1.IdentityService.ListMemberCapabilityOverrides:input_type -> contracts.identity.v1.ListMemberCapabilityOverridesRequest
+	175, // 120: contracts.identity.v1.IdentityService.ClearMemberCapabilityOverride:input_type -> contracts.identity.v1.ClearMemberCapabilityOverrideRequest
+	23,  // 121: contracts.identity.v1.IdentityService.SuspendPartition:input_type -> contracts.identity.v1.SuspendPartitionRequest
+	25,  // 122: contracts.identity.v1.IdentityService.DeletePartition:input_type -> contracts.identity.v1.DeletePartitionRequest
+	27,  // 123: contracts.identity.v1.IdentityService.ListPartitions:input_type -> contracts.identity.v1.ListPartitionsRequest
+	29,  // 124: contracts.identity.v1.IdentityService.GetPartition:input_type -> contracts.identity.v1.GetPartitionRequest
+	31,  // 125: contracts.identity.v1.IdentityService.GetPartitionStatus:input_type -> contracts.identity.v1.GetPartitionStatusRequest
+	33,  // 126: contracts.identity.v1.IdentityService.RenamePartition:input_type -> contracts.identity.v1.RenamePartitionRequest
+	35,  // 127: contracts.identity.v1.IdentityService.SetPartitionLabel:input_type -> contracts.identity.v1.SetPartitionLabelRequest
+	180, // 128: contracts.identity.v1.IdentityService.ResolveMembership:input_type -> contracts.identity.v1.ResolveMembershipRequest
+	38,  // 129: contracts.identity.v1.IdentityService.CreateUser:output_type -> contracts.identity.v1.CreateUserResponse
+	61,  // 130: contracts.identity.v1.IdentityService.ListUsers:output_type -> contracts.identity.v1.ListUsersResponse
+	53,  // 131: contracts.identity.v1.IdentityService.GetUser:output_type -> contracts.identity.v1.GetUserResponse
+	73,  // 132: contracts.identity.v1.IdentityService.UpdateUser:output_type -> contracts.identity.v1.UpdateUserResponse
+	42,  // 133: contracts.identity.v1.IdentityService.DeleteUser:output_type -> contracts.identity.v1.DeleteUserResponse
+	47,  // 134: contracts.identity.v1.IdentityService.GetUserByEmail:output_type -> contracts.identity.v1.GetUserByEmailResponse
+	49,  // 135: contracts.identity.v1.IdentityService.ListSubjectPartitions:output_type -> contracts.identity.v1.ListSubjectPartitionsResponse
+	22,  // 136: contracts.identity.v1.IdentityService.CreatePartition:output_type -> contracts.identity.v1.CreatePartitionResponse
+	59,  // 137: contracts.identity.v1.IdentityService.ListOrganizations:output_type -> contracts.identity.v1.ListOrganizationsResponse
+	45,  // 138: contracts.identity.v1.IdentityService.GetOrganization:output_type -> contracts.identity.v1.GetOrganizationResponse
+	71,  // 139: contracts.identity.v1.IdentityService.UpdateOrganization:output_type -> contracts.identity.v1.UpdateOrganizationResponse
+	7,   // 140: contracts.identity.v1.IdentityService.SyncExternalGroups:output_type -> contracts.identity.v1.SyncExternalGroupsResponse
+	13,  // 141: contracts.identity.v1.IdentityService.ListOrgGroups:output_type -> contracts.identity.v1.ListOrgGroupsResponse
+	12,  // 142: contracts.identity.v1.IdentityService.ListUserGroups:output_type -> contracts.identity.v1.ListUserGroupsResponse
+	9,   // 143: contracts.identity.v1.IdentityService.CheckAppAccess:output_type -> contracts.identity.v1.CheckAppAccessResponse
+	15,  // 144: contracts.identity.v1.IdentityService.UpdateAppAccess:output_type -> contracts.identity.v1.UpdateAppAccessResponse
+	40,  // 145: contracts.identity.v1.IdentityService.DeleteOrganization:output_type -> contracts.identity.v1.DeleteOrganizationResponse
+	80,  // 146: contracts.identity.v1.IdentityService.ListGlobalServices:output_type -> contracts.identity.v1.ListGlobalServicesResponse
+	82,  // 147: contracts.identity.v1.IdentityService.ListEnabledApps:output_type -> contracts.identity.v1.ListEnabledAppsResponse
+	86,  // 148: contracts.identity.v1.IdentityService.EnableApp:output_type -> contracts.identity.v1.EnableAppResponse
+	84,  // 149: contracts.identity.v1.IdentityService.GetAppPolicy:output_type -> contracts.identity.v1.GetAppPolicyResponse
+	88,  // 150: contracts.identity.v1.IdentityService.UpdateAppConfig:output_type -> contracts.identity.v1.UpdateAppConfigResponse
+	90,  // 151: contracts.identity.v1.IdentityService.DisableApp:output_type -> contracts.identity.v1.DisableAppResponse
+	118, // 152: contracts.identity.v1.IdentityService.RequestAppAccess:output_type -> contracts.identity.v1.RequestAppAccessResponse
+	120, // 153: contracts.identity.v1.IdentityService.ListAppAccessRequests:output_type -> contracts.identity.v1.ListAppAccessRequestsResponse
+	122, // 154: contracts.identity.v1.IdentityService.ReviewAppAccessRequest:output_type -> contracts.identity.v1.ReviewAppAccessRequestResponse
+	125, // 155: contracts.identity.v1.IdentityService.InviteUserToApp:output_type -> contracts.identity.v1.InviteUserToAppResponse
+	127, // 156: contracts.identity.v1.IdentityService.RevokeUserAppAccess:output_type -> contracts.identity.v1.RevokeUserAppAccessResponse
+	129, // 157: contracts.identity.v1.IdentityService.ListAppUsers:output_type -> contracts.identity.v1.ListAppUsersResponse
+	18,  // 158: contracts.identity.v1.IdentityService.AddSubject:output_type -> contracts.identity.v1.AddSubjectResponse
+	57,  // 159: contracts.identity.v1.IdentityService.ListSubjects:output_type -> contracts.identity.v1.ListSubjectsResponse
+	67,  // 160: contracts.identity.v1.IdentityService.RemoveSubject:output_type -> contracts.identity.v1.RemoveSubjectResponse
+	69,  // 161: contracts.identity.v1.IdentityService.SetSubjectStatus:output_type -> contracts.identity.v1.SetSubjectStatusResponse
+	145, // 162: contracts.identity.v1.IdentityService.InviteSubject:output_type -> contracts.identity.v1.InviteSubjectResponse
+	147, // 163: contracts.identity.v1.IdentityService.ListInvitations:output_type -> contracts.identity.v1.ListInvitationsResponse
+	150, // 164: contracts.identity.v1.IdentityService.RevokeInvitation:output_type -> contracts.identity.v1.RevokeInvitationResponse
+	152, // 165: contracts.identity.v1.IdentityService.ResendOrgInvitation:output_type -> contracts.identity.v1.ResendOrgInvitationResponse
+	154, // 166: contracts.identity.v1.IdentityService.AcceptInvitation:output_type -> contracts.identity.v1.AcceptInvitationResponse
+	92,  // 167: contracts.identity.v1.IdentityService.GetUserSubscriptions:output_type -> contracts.identity.v1.GetUserSubscriptionsResponse
+	96,  // 168: contracts.identity.v1.IdentityService.ListRoles:output_type -> contracts.identity.v1.ListRolesResponse
+	98,  // 169: contracts.identity.v1.IdentityService.CreateRole:output_type -> contracts.identity.v1.CreateRoleResponse
+	100, // 170: contracts.identity.v1.IdentityService.UpdateRole:output_type -> contracts.identity.v1.UpdateRoleResponse
+	102, // 171: contracts.identity.v1.IdentityService.DeleteRole:output_type -> contracts.identity.v1.DeleteRoleResponse
+	104, // 172: contracts.identity.v1.IdentityService.GetPreferences:output_type -> contracts.identity.v1.GetPreferencesResponse
+	106, // 173: contracts.identity.v1.IdentityService.UpdatePreferences:output_type -> contracts.identity.v1.UpdatePreferencesResponse
+	109, // 174: contracts.identity.v1.IdentityService.ListIPAllowlist:output_type -> contracts.identity.v1.ListIPAllowlistResponse
+	111, // 175: contracts.identity.v1.IdentityService.AddIPAllowlist:output_type -> contracts.identity.v1.AddIPAllowlistResponse
+	113, // 176: contracts.identity.v1.IdentityService.RemoveIPAllowlist:output_type -> contracts.identity.v1.RemoveIPAllowlistResponse
+	63,  // 177: contracts.identity.v1.IdentityService.LogEvent:output_type -> contracts.identity.v1.LogEventResponse
+	55,  // 178: contracts.identity.v1.IdentityService.ListEvents:output_type -> contracts.identity.v1.ListEventsResponse
+	51,  // 179: contracts.identity.v1.IdentityService.GetUserEvents:output_type -> contracts.identity.v1.GetUserEventsResponse
+	131, // 180: contracts.identity.v1.IdentityService.InitiateAdminConsent:output_type -> contracts.identity.v1.InitiateAdminConsentResponse
+	133, // 181: contracts.identity.v1.IdentityService.CompleteAdminConsent:output_type -> contracts.identity.v1.CompleteAdminConsentResponse
+	135, // 182: contracts.identity.v1.IdentityService.DisconnectProvider:output_type -> contracts.identity.v1.DisconnectProviderResponse
+	137, // 183: contracts.identity.v1.IdentityService.ListDirectoryProviders:output_type -> contracts.identity.v1.ListDirectoryProvidersResponse
+	140, // 184: contracts.identity.v1.IdentityService.TriggerDirectorySync:output_type -> contracts.identity.v1.TriggerDirectorySyncResponse
+	142, // 185: contracts.identity.v1.IdentityService.GetDirectorySyncStatus:output_type -> contracts.identity.v1.GetDirectorySyncStatusResponse
+	20,  // 186: contracts.identity.v1.IdentityService.CheckHealth:output_type -> contracts.identity.v1.CheckHealthResponse
+	76,  // 187: contracts.identity.v1.IdentityService.EnsureSubject:output_type -> contracts.identity.v1.EnsureSubjectResponse
+	115, // 188: contracts.identity.v1.IdentityService.CheckOrgAccessPolicy:output_type -> contracts.identity.v1.CheckOrgAccessPolicyResponse
+	156, // 189: contracts.identity.v1.IdentityService.GrantRole:output_type -> contracts.identity.v1.GrantRoleResponse
+	158, // 190: contracts.identity.v1.IdentityService.RemoveMemberRole:output_type -> contracts.identity.v1.RemoveMemberRoleResponse
+	161, // 191: contracts.identity.v1.IdentityService.ListSubjectRoles:output_type -> contracts.identity.v1.ListSubjectRolesResponse
+	164, // 192: contracts.identity.v1.IdentityService.ResolveMemberScopes:output_type -> contracts.identity.v1.ResolveMemberScopesResponse
+	167, // 193: contracts.identity.v1.IdentityService.GetOrgSettings:output_type -> contracts.identity.v1.GetOrgSettingsResponse
+	169, // 194: contracts.identity.v1.IdentityService.PutOrgSettings:output_type -> contracts.identity.v1.PutOrgSettingsResponse
+	172, // 195: contracts.identity.v1.IdentityService.SetMemberCapabilityOverride:output_type -> contracts.identity.v1.SetMemberCapabilityOverrideResponse
+	174, // 196: contracts.identity.v1.IdentityService.ListMemberCapabilityOverrides:output_type -> contracts.identity.v1.ListMemberCapabilityOverridesResponse
+	176, // 197: contracts.identity.v1.IdentityService.ClearMemberCapabilityOverride:output_type -> contracts.identity.v1.ClearMemberCapabilityOverrideResponse
+	24,  // 198: contracts.identity.v1.IdentityService.SuspendPartition:output_type -> contracts.identity.v1.SuspendPartitionResponse
+	26,  // 199: contracts.identity.v1.IdentityService.DeletePartition:output_type -> contracts.identity.v1.DeletePartitionResponse
+	28,  // 200: contracts.identity.v1.IdentityService.ListPartitions:output_type -> contracts.identity.v1.ListPartitionsResponse
+	30,  // 201: contracts.identity.v1.IdentityService.GetPartition:output_type -> contracts.identity.v1.GetPartitionResponse
+	32,  // 202: contracts.identity.v1.IdentityService.GetPartitionStatus:output_type -> contracts.identity.v1.GetPartitionStatusResponse
+	34,  // 203: contracts.identity.v1.IdentityService.RenamePartition:output_type -> contracts.identity.v1.RenamePartitionResponse
+	36,  // 204: contracts.identity.v1.IdentityService.SetPartitionLabel:output_type -> contracts.identity.v1.SetPartitionLabelResponse
+	181, // 205: contracts.identity.v1.IdentityService.ResolveMembership:output_type -> contracts.identity.v1.ResolveMembershipResponse
+	129, // [129:206] is the sub-list for method output_type
+	52,  // [52:129] is the sub-list for method input_type
+	52,  // [52:52] is the sub-list for extension type_name
+	52,  // [52:52] is the sub-list for extension extendee
+	0,   // [0:52] is the sub-list for field type_name
 }
 
 func init() { file_contracts_identity_v1_identity_proto_init() }
@@ -12259,7 +12289,7 @@ func file_contracts_identity_v1_identity_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_contracts_identity_v1_identity_proto_rawDesc), len(file_contracts_identity_v1_identity_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   178,
+			NumMessages:   179,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
