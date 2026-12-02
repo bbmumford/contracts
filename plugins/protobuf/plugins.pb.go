@@ -2586,8 +2586,14 @@ type PullPluginResponse struct {
 	// A native plugin's executable for the request's platform, with its digest
 	// and the author's signature; wasm is then empty.
 	NativeArtifact *NativeArtifact `protobuf:"bytes,6,opt,name=nativeArtifact,proto3" json:"nativeArtifact,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// A body private to the partition (every source but the public catalogue's),
+	// sealed to the pulling device's identity key as an X25519 NaCl anonymous box
+	// over its Ed25519 key: the wasm module, or the native executable whose digest
+	// and signature nativeArtifact carries. wasm and nativeArtifact.body are then
+	// empty; only that device opens it. A public body is never sealed.
+	SealedBody    []byte `protobuf:"bytes,7,opt,name=sealedBody,proto3" json:"sealedBody,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *PullPluginResponse) Reset() {
@@ -2658,6 +2664,13 @@ func (x *PullPluginResponse) GetWithdrawn() bool {
 func (x *PullPluginResponse) GetNativeArtifact() *NativeArtifact {
 	if x != nil {
 		return x.NativeArtifact
+	}
+	return nil
+}
+
+func (x *PullPluginResponse) GetSealedBody() []byte {
+	if x != nil {
+		return x.SealedBody
 	}
 	return nil
 }
@@ -2962,14 +2975,17 @@ const file_contracts_plugins_v1_plugins_proto_rawDesc = "" +
 	"\x11PullPluginRequest\x12\x1a\n" +
 	"\bpluginId\x18\x01 \x01(\tR\bpluginId\x12 \n" +
 	"\vcurrentEtag\x18\x02 \x01(\tR\vcurrentEtag\x12\x1a\n" +
-	"\bplatform\x18\x03 \x01(\tR\bplatform\"\xe6\x01\n" +
+	"\bplatform\x18\x03 \x01(\tR\bplatform\"\x86\x02\n" +
 	"\x12PullPluginResponse\x12 \n" +
 	"\vnotModified\x18\x01 \x01(\bR\vnotModified\x12\x12\n" +
 	"\x04etag\x18\x02 \x01(\tR\x04etag\x12\x1a\n" +
 	"\bmanifest\x18\x03 \x01(\fR\bmanifest\x12\x12\n" +
 	"\x04wasm\x18\x04 \x01(\fR\x04wasm\x12\x1c\n" +
 	"\twithdrawn\x18\x05 \x01(\bR\twithdrawn\x12L\n" +
-	"\x0enativeArtifact\x18\x06 \x01(\v2$.contracts.plugins.v1.NativeArtifactR\x0enativeArtifact\"^\n" +
+	"\x0enativeArtifact\x18\x06 \x01(\v2$.contracts.plugins.v1.NativeArtifactR\x0enativeArtifact\x12\x1e\n" +
+	"\n" +
+	"sealedBody\x18\a \x01(\fR\n" +
+	"sealedBody\"^\n" +
 	"\x18GetForEnforcementRequest\x12&\n" +
 	"\vpartitionId\x18\x01 \x01(\tB\x04ػ\x18\x01R\vpartitionId\x12\x1a\n" +
 	"\bpluginId\x18\x02 \x01(\tR\bpluginId\"Y\n" +
