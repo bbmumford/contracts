@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.6.0](https://github.com/bbmumford/contracts/compare/v0.5.0...v0.6.0) (2026-12-03)
+
+
+### Features
+
+* a device records its plugin receipts with the catalogue, RecordReceipts ([e23c534](https://github.com/bbmumford/contracts/commit/e23c534144d7ae0407e0ac0fee79295849f31d78))
+* a plugin delivery carries a partition-private body sealed to the pulling device ([f0a8b9e](https://github.com/bbmumford/contracts/commit/f0a8b9eb64617f4dfdfb1a75fb1889e12b802c1f))
+* CreatePartitionResponse carries the new partition's built-in role ids and its default billing profile id ([968a8ad](https://github.com/bbmumford/contracts/commit/968a8ad671b19c618044547c2be97793c3be42b7))
+* partition_root.v1 AnchorResponse names its root generation ([adfade4](https://github.com/bbmumford/contracts/commit/adfade4eef61d755ad99c167dcd3570d1c985c8f))
+* the authentication service switches a caller's own native session to another partition ([59811fb](https://github.com/bbmumford/contracts/commit/59811fbfad144597310f3eeaec078d1aa7bb8c34))
+
 ## [0.5.0](https://github.com/bbmumford/contracts/compare/v0.4.0...v0.5.0) (2026-12-02)
 
 
