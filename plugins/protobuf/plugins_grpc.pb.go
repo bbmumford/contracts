@@ -35,6 +35,7 @@ const (
 	PluginsService_PreviewImportFromURL_FullMethodName  = "/contracts.plugins.v1.PluginsService/PreviewImportFromURL"
 	PluginsService_ImportFromURL_FullMethodName         = "/contracts.plugins.v1.PluginsService/ImportFromURL"
 	PluginsService_Pull_FullMethodName                  = "/contracts.plugins.v1.PluginsService/Pull"
+	PluginsService_RecordReceipts_FullMethodName        = "/contracts.plugins.v1.PluginsService/RecordReceipts"
 	PluginsService_GetForEnforcement_FullMethodName     = "/contracts.plugins.v1.PluginsService/GetForEnforcement"
 )
 
@@ -118,6 +119,12 @@ type PluginsServiceClient interface {
 	// buf:lint:ignore RPC_REQUEST_STANDARD_NAME
 	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
 	Pull(ctx context.Context, in *PullPluginRequest, opts ...grpc.CallOption) (*PullPluginResponse, error)
+	// Record a device's plugin receipts on its partition's audit chain: one
+	// plugins.plugin.invoked fact per receipt, keyed by the receipt's id, so a
+	// batch the device sends again after a lost answer records each receipt
+	// once. A device of the partition only; a receipt naming another partition
+	// refuses the whole batch, and the refusal is recorded.
+	RecordReceipts(ctx context.Context, in *RecordReceiptsRequest, opts ...grpc.CallOption) (*RecordReceiptsResponse, error)
 	// The plugin a partition's enforcement judges by: its live artifact, the one
 	// Pull would deliver (a partition-scope enablement in effect, an author the
 	// partition trusts, a manifest not stale), as a policy bundle lists it.
@@ -294,6 +301,16 @@ func (c *pluginsServiceClient) Pull(ctx context.Context, in *PullPluginRequest, 
 	return out, nil
 }
 
+func (c *pluginsServiceClient) RecordReceipts(ctx context.Context, in *RecordReceiptsRequest, opts ...grpc.CallOption) (*RecordReceiptsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordReceiptsResponse)
+	err := c.cc.Invoke(ctx, PluginsService_RecordReceipts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *pluginsServiceClient) GetForEnforcement(ctx context.Context, in *GetForEnforcementRequest, opts ...grpc.CallOption) (*GetForEnforcementResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetForEnforcementResponse)
@@ -384,6 +401,12 @@ type PluginsServiceServer interface {
 	// buf:lint:ignore RPC_REQUEST_STANDARD_NAME
 	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
 	Pull(context.Context, *PullPluginRequest) (*PullPluginResponse, error)
+	// Record a device's plugin receipts on its partition's audit chain: one
+	// plugins.plugin.invoked fact per receipt, keyed by the receipt's id, so a
+	// batch the device sends again after a lost answer records each receipt
+	// once. A device of the partition only; a receipt naming another partition
+	// refuses the whole batch, and the refusal is recorded.
+	RecordReceipts(context.Context, *RecordReceiptsRequest) (*RecordReceiptsResponse, error)
 	// The plugin a partition's enforcement judges by: its live artifact, the one
 	// Pull would deliver (a partition-scope enablement in effect, an author the
 	// partition trusts, a manifest not stale), as a policy bundle lists it.
@@ -447,6 +470,9 @@ func (UnimplementedPluginsServiceServer) ImportFromURL(context.Context, *ImportF
 }
 func (UnimplementedPluginsServiceServer) Pull(context.Context, *PullPluginRequest) (*PullPluginResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Pull not implemented")
+}
+func (UnimplementedPluginsServiceServer) RecordReceipts(context.Context, *RecordReceiptsRequest) (*RecordReceiptsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RecordReceipts not implemented")
 }
 func (UnimplementedPluginsServiceServer) GetForEnforcement(context.Context, *GetForEnforcementRequest) (*GetForEnforcementResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetForEnforcement not implemented")
@@ -760,6 +786,24 @@ func _PluginsService_Pull_Handler(srv interface{}, ctx context.Context, dec func
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PluginsService_RecordReceipts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RecordReceiptsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PluginsServiceServer).RecordReceipts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PluginsService_RecordReceipts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PluginsServiceServer).RecordReceipts(ctx, req.(*RecordReceiptsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _PluginsService_GetForEnforcement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetForEnforcementRequest)
 	if err := dec(in); err != nil {
@@ -848,6 +892,10 @@ var PluginsService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Pull",
 			Handler:    _PluginsService_Pull_Handler,
+		},
+		{
+			MethodName: "RecordReceipts",
+			Handler:    _PluginsService_RecordReceipts_Handler,
 		},
 		{
 			MethodName: "GetForEnforcement",

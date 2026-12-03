@@ -2675,6 +2675,227 @@ func (x *PullPluginResponse) GetSealedBody() []byte {
 	return nil
 }
 
+// PluginReceipt is one plugin invocation on a device: what it ran, the SHA-256
+// of its arguments and of its output, its exit and latency, the policy
+// bundle's epoch, and the partition and Space it ran for.
+type PluginReceipt struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The device's id for this invocation, unique per receipt: the key its fact
+	// is recorded under, so a receipt sent twice is recorded once.
+	ReceiptId string `protobuf:"bytes,1,opt,name=receiptId,proto3" json:"receiptId,omitempty"`
+	// The plugin invoked.
+	PluginId string `protobuf:"bytes,2,opt,name=pluginId,proto3" json:"pluginId,omitempty"`
+	// The device's partition. A receipt naming another refuses its batch.
+	PartitionId string `protobuf:"bytes,3,opt,name=partitionId,proto3" json:"partitionId,omitempty"`
+	// The Space the call was made in; empty for a call made in none.
+	SpaceId string `protobuf:"bytes,4,opt,name=spaceId,proto3" json:"spaceId,omitempty"`
+	// Hex SHA-256 of the invocation's arguments; empty for none.
+	ArgsSha256 string `protobuf:"bytes,5,opt,name=argsSha256,proto3" json:"argsSha256,omitempty"`
+	// Hex SHA-256 of the invocation's output; empty for none.
+	OutputSha256 string `protobuf:"bytes,6,opt,name=outputSha256,proto3" json:"outputSha256,omitempty"`
+	// 0 when the invocation succeeded.
+	ExitCode int32 `protobuf:"varint,7,opt,name=exitCode,proto3" json:"exitCode,omitempty"`
+	// How long the invocation took, in milliseconds.
+	LatencyMs int64 `protobuf:"varint,8,opt,name=latencyMs,proto3" json:"latencyMs,omitempty"`
+	// The policy bundle epoch in force; 0 when unknown.
+	BundleEpoch int64 `protobuf:"varint,9,opt,name=bundleEpoch,proto3" json:"bundleEpoch,omitempty"`
+	// When the invocation started, in Unix milliseconds on the device's clock.
+	InvokedAtMs   int64 `protobuf:"varint,10,opt,name=invokedAtMs,proto3" json:"invokedAtMs,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PluginReceipt) Reset() {
+	*x = PluginReceipt{}
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PluginReceipt) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PluginReceipt) ProtoMessage() {}
+
+func (x *PluginReceipt) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PluginReceipt.ProtoReflect.Descriptor instead.
+func (*PluginReceipt) Descriptor() ([]byte, []int) {
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *PluginReceipt) GetReceiptId() string {
+	if x != nil {
+		return x.ReceiptId
+	}
+	return ""
+}
+
+func (x *PluginReceipt) GetPluginId() string {
+	if x != nil {
+		return x.PluginId
+	}
+	return ""
+}
+
+func (x *PluginReceipt) GetPartitionId() string {
+	if x != nil {
+		return x.PartitionId
+	}
+	return ""
+}
+
+func (x *PluginReceipt) GetSpaceId() string {
+	if x != nil {
+		return x.SpaceId
+	}
+	return ""
+}
+
+func (x *PluginReceipt) GetArgsSha256() string {
+	if x != nil {
+		return x.ArgsSha256
+	}
+	return ""
+}
+
+func (x *PluginReceipt) GetOutputSha256() string {
+	if x != nil {
+		return x.OutputSha256
+	}
+	return ""
+}
+
+func (x *PluginReceipt) GetExitCode() int32 {
+	if x != nil {
+		return x.ExitCode
+	}
+	return 0
+}
+
+func (x *PluginReceipt) GetLatencyMs() int64 {
+	if x != nil {
+		return x.LatencyMs
+	}
+	return 0
+}
+
+func (x *PluginReceipt) GetBundleEpoch() int64 {
+	if x != nil {
+		return x.BundleEpoch
+	}
+	return 0
+}
+
+func (x *PluginReceipt) GetInvokedAtMs() int64 {
+	if x != nil {
+		return x.InvokedAtMs
+	}
+	return 0
+}
+
+type RecordReceiptsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The receipts to record, at most the host's batch bound.
+	Receipts      []*PluginReceipt `protobuf:"bytes,1,rep,name=receipts,proto3" json:"receipts,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordReceiptsRequest) Reset() {
+	*x = RecordReceiptsRequest{}
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordReceiptsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordReceiptsRequest) ProtoMessage() {}
+
+func (x *RecordReceiptsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordReceiptsRequest.ProtoReflect.Descriptor instead.
+func (*RecordReceiptsRequest) Descriptor() ([]byte, []int) {
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *RecordReceiptsRequest) GetReceipts() []*PluginReceipt {
+	if x != nil {
+		return x.Receipts
+	}
+	return nil
+}
+
+type RecordReceiptsResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The id of every receipt of the request, in its order: each is recorded,
+	// now or by an earlier send.
+	ReceiptIds    []string `protobuf:"bytes,1,rep,name=receiptIds,proto3" json:"receiptIds,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordReceiptsResponse) Reset() {
+	*x = RecordReceiptsResponse{}
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordReceiptsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordReceiptsResponse) ProtoMessage() {}
+
+func (x *RecordReceiptsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordReceiptsResponse.ProtoReflect.Descriptor instead.
+func (*RecordReceiptsResponse) Descriptor() ([]byte, []int) {
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *RecordReceiptsResponse) GetReceiptIds() []string {
+	if x != nil {
+		return x.ReceiptIds
+	}
+	return nil
+}
+
 type GetForEnforcementRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. The partition whose catalogue is read; never the control
@@ -2688,7 +2909,7 @@ type GetForEnforcementRequest struct {
 
 func (x *GetForEnforcementRequest) Reset() {
 	*x = GetForEnforcementRequest{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[41]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2700,7 +2921,7 @@ func (x *GetForEnforcementRequest) String() string {
 func (*GetForEnforcementRequest) ProtoMessage() {}
 
 func (x *GetForEnforcementRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[41]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2713,7 +2934,7 @@ func (x *GetForEnforcementRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetForEnforcementRequest.ProtoReflect.Descriptor instead.
 func (*GetForEnforcementRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{41}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *GetForEnforcementRequest) GetPartitionId() string {
@@ -2740,7 +2961,7 @@ type GetForEnforcementResponse struct {
 
 func (x *GetForEnforcementResponse) Reset() {
 	*x = GetForEnforcementResponse{}
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[42]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2752,7 +2973,7 @@ func (x *GetForEnforcementResponse) String() string {
 func (*GetForEnforcementResponse) ProtoMessage() {}
 
 func (x *GetForEnforcementResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[42]
+	mi := &file_contracts_plugins_v1_plugins_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2765,7 +2986,7 @@ func (x *GetForEnforcementResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetForEnforcementResponse.ProtoReflect.Descriptor instead.
 func (*GetForEnforcementResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{42}
+	return file_contracts_plugins_v1_plugins_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *GetForEnforcementResponse) GetPlugin() *ResolvedPlugin {
@@ -2985,12 +3206,32 @@ const file_contracts_plugins_v1_plugins_proto_rawDesc = "" +
 	"\x0enativeArtifact\x18\x06 \x01(\v2$.contracts.plugins.v1.NativeArtifactR\x0enativeArtifact\x12\x1e\n" +
 	"\n" +
 	"sealedBody\x18\a \x01(\fR\n" +
-	"sealedBody\"^\n" +
+	"sealedBody\"\xc7\x02\n" +
+	"\rPluginReceipt\x12\x1c\n" +
+	"\treceiptId\x18\x01 \x01(\tR\treceiptId\x12\x1a\n" +
+	"\bpluginId\x18\x02 \x01(\tR\bpluginId\x12 \n" +
+	"\vpartitionId\x18\x03 \x01(\tR\vpartitionId\x12\x18\n" +
+	"\aspaceId\x18\x04 \x01(\tR\aspaceId\x12\x1e\n" +
+	"\n" +
+	"argsSha256\x18\x05 \x01(\tR\n" +
+	"argsSha256\x12\"\n" +
+	"\foutputSha256\x18\x06 \x01(\tR\foutputSha256\x12\x1a\n" +
+	"\bexitCode\x18\a \x01(\x05R\bexitCode\x12\x1c\n" +
+	"\tlatencyMs\x18\b \x01(\x03R\tlatencyMs\x12 \n" +
+	"\vbundleEpoch\x18\t \x01(\x03R\vbundleEpoch\x12 \n" +
+	"\vinvokedAtMs\x18\n" +
+	" \x01(\x03R\vinvokedAtMs\"X\n" +
+	"\x15RecordReceiptsRequest\x12?\n" +
+	"\breceipts\x18\x01 \x03(\v2#.contracts.plugins.v1.PluginReceiptR\breceipts\"8\n" +
+	"\x16RecordReceiptsResponse\x12\x1e\n" +
+	"\n" +
+	"receiptIds\x18\x01 \x03(\tR\n" +
+	"receiptIds\"^\n" +
 	"\x18GetForEnforcementRequest\x12&\n" +
 	"\vpartitionId\x18\x01 \x01(\tB\x04ػ\x18\x01R\vpartitionId\x12\x1a\n" +
 	"\bpluginId\x18\x02 \x01(\tR\bpluginId\"Y\n" +
 	"\x19GetForEnforcementResponse\x12<\n" +
-	"\x06plugin\x18\x01 \x01(\v2$.contracts.plugins.v1.ResolvedPluginR\x06plugin2\xae\x0e\n" +
+	"\x06plugin\x18\x01 \x01(\v2$.contracts.plugins.v1.ResolvedPluginR\x06plugin2\x9d\x0f\n" +
 	"\x0ePluginsService\x12O\n" +
 	"\x04List\x12!.contracts.plugins.v1.ListRequest\x1a\".contracts.plugins.v1.ListResponse\"\x00\x12L\n" +
 	"\x03Get\x12 .contracts.plugins.v1.GetRequest\x1a!.contracts.plugins.v1.GetResponse\"\x00\x12v\n" +
@@ -3007,7 +3248,8 @@ const file_contracts_plugins_v1_plugins_proto_rawDesc = "" +
 	"\rImportConfirm\x12*.contracts.plugins.v1.ImportConfirmRequest\x1a+.contracts.plugins.v1.ImportConfirmResponse\"\x00\x12\x7f\n" +
 	"\x14PreviewImportFromURL\x121.contracts.plugins.v1.PreviewImportFromURLRequest\x1a2.contracts.plugins.v1.PreviewImportFromURLResponse\"\x00\x12j\n" +
 	"\rImportFromURL\x12*.contracts.plugins.v1.ImportFromURLRequest\x1a+.contracts.plugins.v1.ImportFromURLResponse\"\x00\x12[\n" +
-	"\x04Pull\x12'.contracts.plugins.v1.PullPluginRequest\x1a(.contracts.plugins.v1.PullPluginResponse\"\x00\x12v\n" +
+	"\x04Pull\x12'.contracts.plugins.v1.PullPluginRequest\x1a(.contracts.plugins.v1.PullPluginResponse\"\x00\x12m\n" +
+	"\x0eRecordReceipts\x12+.contracts.plugins.v1.RecordReceiptsRequest\x1a,.contracts.plugins.v1.RecordReceiptsResponse\"\x00\x12v\n" +
 	"\x11GetForEnforcement\x12..contracts.plugins.v1.GetForEnforcementRequest\x1a/.contracts.plugins.v1.GetForEnforcementResponse\"\x00B:Z8github.com/bbmumford/contracts/plugins/protobuf;protobufb\x06proto3"
 
 var (
@@ -3022,7 +3264,7 @@ func file_contracts_plugins_v1_plugins_proto_rawDescGZIP() []byte {
 	return file_contracts_plugins_v1_plugins_proto_rawDescData
 }
 
-var file_contracts_plugins_v1_plugins_proto_msgTypes = make([]protoimpl.MessageInfo, 43)
+var file_contracts_plugins_v1_plugins_proto_msgTypes = make([]protoimpl.MessageInfo, 46)
 var file_contracts_plugins_v1_plugins_proto_goTypes = []any{
 	(*FunctionPluginArtifact)(nil),        // 0: contracts.plugins.v1.FunctionPluginArtifact
 	(*NativeArtifact)(nil),                // 1: contracts.plugins.v1.NativeArtifact
@@ -3065,8 +3307,11 @@ var file_contracts_plugins_v1_plugins_proto_goTypes = []any{
 	(*ImportFromURLResponse)(nil),         // 38: contracts.plugins.v1.ImportFromURLResponse
 	(*PullPluginRequest)(nil),             // 39: contracts.plugins.v1.PullPluginRequest
 	(*PullPluginResponse)(nil),            // 40: contracts.plugins.v1.PullPluginResponse
-	(*GetForEnforcementRequest)(nil),      // 41: contracts.plugins.v1.GetForEnforcementRequest
-	(*GetForEnforcementResponse)(nil),     // 42: contracts.plugins.v1.GetForEnforcementResponse
+	(*PluginReceipt)(nil),                 // 41: contracts.plugins.v1.PluginReceipt
+	(*RecordReceiptsRequest)(nil),         // 42: contracts.plugins.v1.RecordReceiptsRequest
+	(*RecordReceiptsResponse)(nil),        // 43: contracts.plugins.v1.RecordReceiptsResponse
+	(*GetForEnforcementRequest)(nil),      // 44: contracts.plugins.v1.GetForEnforcementRequest
+	(*GetForEnforcementResponse)(nil),     // 45: contracts.plugins.v1.GetForEnforcementResponse
 }
 var file_contracts_plugins_v1_plugins_proto_depIdxs = []int32{
 	2,  // 0: contracts.plugins.v1.FunctionPluginArtifact.provenance:type_name -> contracts.plugins.v1.ImportProvenance
@@ -3097,46 +3342,49 @@ var file_contracts_plugins_v1_plugins_proto_depIdxs = []int32{
 	30, // 25: contracts.plugins.v1.PreviewImportFromURLResponse.preview:type_name -> contracts.plugins.v1.ImportPreview
 	0,  // 26: contracts.plugins.v1.ImportFromURLResponse.artifact:type_name -> contracts.plugins.v1.FunctionPluginArtifact
 	1,  // 27: contracts.plugins.v1.PullPluginResponse.nativeArtifact:type_name -> contracts.plugins.v1.NativeArtifact
-	12, // 28: contracts.plugins.v1.GetForEnforcementResponse.plugin:type_name -> contracts.plugins.v1.ResolvedPlugin
-	7,  // 29: contracts.plugins.v1.PluginsService.List:input_type -> contracts.plugins.v1.ListRequest
-	9,  // 30: contracts.plugins.v1.PluginsService.Get:input_type -> contracts.plugins.v1.GetRequest
-	11, // 31: contracts.plugins.v1.PluginsService.ResolveForProfile:input_type -> contracts.plugins.v1.ResolveForProfileRequest
-	14, // 32: contracts.plugins.v1.PluginsService.AdmitFunctionPlugin:input_type -> contracts.plugins.v1.AdmitFunctionPluginRequest
-	16, // 33: contracts.plugins.v1.PluginsService.EnableFunctionPlugin:input_type -> contracts.plugins.v1.EnableFunctionPluginRequest
-	18, // 34: contracts.plugins.v1.PluginsService.DisableFunctionPlugin:input_type -> contracts.plugins.v1.DisableFunctionPluginRequest
-	20, // 35: contracts.plugins.v1.PluginsService.ListAuthors:input_type -> contracts.plugins.v1.ListAuthorsRequest
-	22, // 36: contracts.plugins.v1.PluginsService.GetAuthor:input_type -> contracts.plugins.v1.GetAuthorRequest
-	24, // 37: contracts.plugins.v1.PluginsService.TrustAuthor:input_type -> contracts.plugins.v1.TrustAuthorRequest
-	26, // 38: contracts.plugins.v1.PluginsService.RevokePluginAuthor:input_type -> contracts.plugins.v1.RevokePluginAuthorRequest
-	28, // 39: contracts.plugins.v1.PluginsService.Export:input_type -> contracts.plugins.v1.ExportRequest
-	31, // 40: contracts.plugins.v1.PluginsService.Import:input_type -> contracts.plugins.v1.ImportRequest
-	33, // 41: contracts.plugins.v1.PluginsService.ImportConfirm:input_type -> contracts.plugins.v1.ImportConfirmRequest
-	35, // 42: contracts.plugins.v1.PluginsService.PreviewImportFromURL:input_type -> contracts.plugins.v1.PreviewImportFromURLRequest
-	37, // 43: contracts.plugins.v1.PluginsService.ImportFromURL:input_type -> contracts.plugins.v1.ImportFromURLRequest
-	39, // 44: contracts.plugins.v1.PluginsService.Pull:input_type -> contracts.plugins.v1.PullPluginRequest
-	41, // 45: contracts.plugins.v1.PluginsService.GetForEnforcement:input_type -> contracts.plugins.v1.GetForEnforcementRequest
-	8,  // 46: contracts.plugins.v1.PluginsService.List:output_type -> contracts.plugins.v1.ListResponse
-	10, // 47: contracts.plugins.v1.PluginsService.Get:output_type -> contracts.plugins.v1.GetResponse
-	13, // 48: contracts.plugins.v1.PluginsService.ResolveForProfile:output_type -> contracts.plugins.v1.ResolveForProfileResponse
-	15, // 49: contracts.plugins.v1.PluginsService.AdmitFunctionPlugin:output_type -> contracts.plugins.v1.AdmitFunctionPluginResponse
-	17, // 50: contracts.plugins.v1.PluginsService.EnableFunctionPlugin:output_type -> contracts.plugins.v1.EnableFunctionPluginResponse
-	19, // 51: contracts.plugins.v1.PluginsService.DisableFunctionPlugin:output_type -> contracts.plugins.v1.DisableFunctionPluginResponse
-	21, // 52: contracts.plugins.v1.PluginsService.ListAuthors:output_type -> contracts.plugins.v1.ListAuthorsResponse
-	23, // 53: contracts.plugins.v1.PluginsService.GetAuthor:output_type -> contracts.plugins.v1.GetAuthorResponse
-	25, // 54: contracts.plugins.v1.PluginsService.TrustAuthor:output_type -> contracts.plugins.v1.TrustAuthorResponse
-	27, // 55: contracts.plugins.v1.PluginsService.RevokePluginAuthor:output_type -> contracts.plugins.v1.RevokePluginAuthorResponse
-	29, // 56: contracts.plugins.v1.PluginsService.Export:output_type -> contracts.plugins.v1.ExportResponse
-	32, // 57: contracts.plugins.v1.PluginsService.Import:output_type -> contracts.plugins.v1.ImportResponse
-	34, // 58: contracts.plugins.v1.PluginsService.ImportConfirm:output_type -> contracts.plugins.v1.ImportConfirmResponse
-	36, // 59: contracts.plugins.v1.PluginsService.PreviewImportFromURL:output_type -> contracts.plugins.v1.PreviewImportFromURLResponse
-	38, // 60: contracts.plugins.v1.PluginsService.ImportFromURL:output_type -> contracts.plugins.v1.ImportFromURLResponse
-	40, // 61: contracts.plugins.v1.PluginsService.Pull:output_type -> contracts.plugins.v1.PullPluginResponse
-	42, // 62: contracts.plugins.v1.PluginsService.GetForEnforcement:output_type -> contracts.plugins.v1.GetForEnforcementResponse
-	46, // [46:63] is the sub-list for method output_type
-	29, // [29:46] is the sub-list for method input_type
-	29, // [29:29] is the sub-list for extension type_name
-	29, // [29:29] is the sub-list for extension extendee
-	0,  // [0:29] is the sub-list for field type_name
+	41, // 28: contracts.plugins.v1.RecordReceiptsRequest.receipts:type_name -> contracts.plugins.v1.PluginReceipt
+	12, // 29: contracts.plugins.v1.GetForEnforcementResponse.plugin:type_name -> contracts.plugins.v1.ResolvedPlugin
+	7,  // 30: contracts.plugins.v1.PluginsService.List:input_type -> contracts.plugins.v1.ListRequest
+	9,  // 31: contracts.plugins.v1.PluginsService.Get:input_type -> contracts.plugins.v1.GetRequest
+	11, // 32: contracts.plugins.v1.PluginsService.ResolveForProfile:input_type -> contracts.plugins.v1.ResolveForProfileRequest
+	14, // 33: contracts.plugins.v1.PluginsService.AdmitFunctionPlugin:input_type -> contracts.plugins.v1.AdmitFunctionPluginRequest
+	16, // 34: contracts.plugins.v1.PluginsService.EnableFunctionPlugin:input_type -> contracts.plugins.v1.EnableFunctionPluginRequest
+	18, // 35: contracts.plugins.v1.PluginsService.DisableFunctionPlugin:input_type -> contracts.plugins.v1.DisableFunctionPluginRequest
+	20, // 36: contracts.plugins.v1.PluginsService.ListAuthors:input_type -> contracts.plugins.v1.ListAuthorsRequest
+	22, // 37: contracts.plugins.v1.PluginsService.GetAuthor:input_type -> contracts.plugins.v1.GetAuthorRequest
+	24, // 38: contracts.plugins.v1.PluginsService.TrustAuthor:input_type -> contracts.plugins.v1.TrustAuthorRequest
+	26, // 39: contracts.plugins.v1.PluginsService.RevokePluginAuthor:input_type -> contracts.plugins.v1.RevokePluginAuthorRequest
+	28, // 40: contracts.plugins.v1.PluginsService.Export:input_type -> contracts.plugins.v1.ExportRequest
+	31, // 41: contracts.plugins.v1.PluginsService.Import:input_type -> contracts.plugins.v1.ImportRequest
+	33, // 42: contracts.plugins.v1.PluginsService.ImportConfirm:input_type -> contracts.plugins.v1.ImportConfirmRequest
+	35, // 43: contracts.plugins.v1.PluginsService.PreviewImportFromURL:input_type -> contracts.plugins.v1.PreviewImportFromURLRequest
+	37, // 44: contracts.plugins.v1.PluginsService.ImportFromURL:input_type -> contracts.plugins.v1.ImportFromURLRequest
+	39, // 45: contracts.plugins.v1.PluginsService.Pull:input_type -> contracts.plugins.v1.PullPluginRequest
+	42, // 46: contracts.plugins.v1.PluginsService.RecordReceipts:input_type -> contracts.plugins.v1.RecordReceiptsRequest
+	44, // 47: contracts.plugins.v1.PluginsService.GetForEnforcement:input_type -> contracts.plugins.v1.GetForEnforcementRequest
+	8,  // 48: contracts.plugins.v1.PluginsService.List:output_type -> contracts.plugins.v1.ListResponse
+	10, // 49: contracts.plugins.v1.PluginsService.Get:output_type -> contracts.plugins.v1.GetResponse
+	13, // 50: contracts.plugins.v1.PluginsService.ResolveForProfile:output_type -> contracts.plugins.v1.ResolveForProfileResponse
+	15, // 51: contracts.plugins.v1.PluginsService.AdmitFunctionPlugin:output_type -> contracts.plugins.v1.AdmitFunctionPluginResponse
+	17, // 52: contracts.plugins.v1.PluginsService.EnableFunctionPlugin:output_type -> contracts.plugins.v1.EnableFunctionPluginResponse
+	19, // 53: contracts.plugins.v1.PluginsService.DisableFunctionPlugin:output_type -> contracts.plugins.v1.DisableFunctionPluginResponse
+	21, // 54: contracts.plugins.v1.PluginsService.ListAuthors:output_type -> contracts.plugins.v1.ListAuthorsResponse
+	23, // 55: contracts.plugins.v1.PluginsService.GetAuthor:output_type -> contracts.plugins.v1.GetAuthorResponse
+	25, // 56: contracts.plugins.v1.PluginsService.TrustAuthor:output_type -> contracts.plugins.v1.TrustAuthorResponse
+	27, // 57: contracts.plugins.v1.PluginsService.RevokePluginAuthor:output_type -> contracts.plugins.v1.RevokePluginAuthorResponse
+	29, // 58: contracts.plugins.v1.PluginsService.Export:output_type -> contracts.plugins.v1.ExportResponse
+	32, // 59: contracts.plugins.v1.PluginsService.Import:output_type -> contracts.plugins.v1.ImportResponse
+	34, // 60: contracts.plugins.v1.PluginsService.ImportConfirm:output_type -> contracts.plugins.v1.ImportConfirmResponse
+	36, // 61: contracts.plugins.v1.PluginsService.PreviewImportFromURL:output_type -> contracts.plugins.v1.PreviewImportFromURLResponse
+	38, // 62: contracts.plugins.v1.PluginsService.ImportFromURL:output_type -> contracts.plugins.v1.ImportFromURLResponse
+	40, // 63: contracts.plugins.v1.PluginsService.Pull:output_type -> contracts.plugins.v1.PullPluginResponse
+	43, // 64: contracts.plugins.v1.PluginsService.RecordReceipts:output_type -> contracts.plugins.v1.RecordReceiptsResponse
+	45, // 65: contracts.plugins.v1.PluginsService.GetForEnforcement:output_type -> contracts.plugins.v1.GetForEnforcementResponse
+	48, // [48:66] is the sub-list for method output_type
+	30, // [30:48] is the sub-list for method input_type
+	30, // [30:30] is the sub-list for extension type_name
+	30, // [30:30] is the sub-list for extension extendee
+	0,  // [0:30] is the sub-list for field type_name
 }
 
 func init() { file_contracts_plugins_v1_plugins_proto_init() }
@@ -3150,7 +3398,7 @@ func file_contracts_plugins_v1_plugins_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_contracts_plugins_v1_plugins_proto_rawDesc), len(file_contracts_plugins_v1_plugins_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   43,
+			NumMessages:   46,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

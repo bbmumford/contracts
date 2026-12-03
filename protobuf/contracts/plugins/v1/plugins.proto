@@ -126,6 +126,16 @@ service PluginsService {
   rpc Pull(PullPluginRequest) returns (PullPluginResponse) {
   }
 
+  // ========== Device receipts ==========
+
+  // Record a device's plugin receipts on its partition's audit chain: one
+  // plugins.plugin.invoked fact per receipt, keyed by the receipt's id, so a
+  // batch the device sends again after a lost answer records each receipt
+  // once. A device of the partition only; a receipt naming another partition
+  // refuses the whole batch, and the refusal is recorded.
+  rpc RecordReceipts(RecordReceiptsRequest) returns (RecordReceiptsResponse) {
+  }
+
   // ========== Enforcement ==========
 
   // The plugin a partition's enforcement judges by: its live artifact, the one
@@ -540,6 +550,46 @@ message PullPluginResponse {
   // and signature nativeArtifact carries. wasm and nativeArtifact.body are then
   // empty; only that device opens it. A public body is never sealed.
   bytes sealedBody = 7;
+}
+
+// ========== Device receipts ==========
+
+// PluginReceipt is one plugin invocation on a device: what it ran, the SHA-256
+// of its arguments and of its output, its exit and latency, the policy
+// bundle's epoch, and the partition and Space it ran for.
+message PluginReceipt {
+  // The device's id for this invocation, unique per receipt: the key its fact
+  // is recorded under, so a receipt sent twice is recorded once.
+  string receiptId = 1;
+  // The plugin invoked.
+  string pluginId = 2;
+  // The device's partition. A receipt naming another refuses its batch.
+  string partitionId = 3;
+  // The Space the call was made in; empty for a call made in none.
+  string spaceId = 4;
+  // Hex SHA-256 of the invocation's arguments; empty for none.
+  string argsSha256 = 5;
+  // Hex SHA-256 of the invocation's output; empty for none.
+  string outputSha256 = 6;
+  // 0 when the invocation succeeded.
+  int32 exitCode = 7;
+  // How long the invocation took, in milliseconds.
+  int64 latencyMs = 8;
+  // The policy bundle epoch in force; 0 when unknown.
+  int64 bundleEpoch = 9;
+  // When the invocation started, in Unix milliseconds on the device's clock.
+  int64 invokedAtMs = 10;
+}
+
+message RecordReceiptsRequest {
+  // The receipts to record, at most the host's batch bound.
+  repeated PluginReceipt receipts = 1;
+}
+
+message RecordReceiptsResponse {
+  // The id of every receipt of the request, in its order: each is recorded,
+  // now or by an earlier send.
+  repeated string receiptIds = 1;
 }
 
 // ========== Enforcement ==========
