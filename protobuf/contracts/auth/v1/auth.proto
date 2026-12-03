@@ -95,6 +95,13 @@ service AuthService {
   rpc DescribeCaller(DescribeCallerRequest) returns (DescribeCallerResponse) {
   }
 
+  // Switch the caller's own native session to another partition its subject
+  // belongs to: the session is ended and a new one minted there, answered as a
+  // token pair for the app to hold. A browser's session switches through its
+  // login surface instead, so the session key never reaches a page script.
+  rpc SwitchSession(SwitchSessionRequest) returns (SwitchSessionResponse) {
+  }
+
   // Process an emailed login code into a session: verify the code, resolve the
   // subject's partition, mint a session into the processing endpoint's own
   // store and sign a token pair bound to it. The asker is a login surface that
@@ -1864,6 +1871,30 @@ message SwitchContextResponse {
 
 // DescribeCallerRequest names nothing: the caller described is the proved one.
 message DescribeCallerRequest {}
+
+// SwitchSessionRequest names the partition the caller's own session moves to;
+// the session is the proved caller's, so the request names no session.
+message SwitchSessionRequest {
+  string targetPartitionId = 1;
+}
+
+// SwitchSessionResponse is the native session minted in the partition: its public
+// handle, its deadline and the token pair the app presents from now on, never the
+// session key. secondFactorRequired and secondFactorEnrolment are set, with no
+// session, for a partition requiring a second factor first (with none enrolled,
+// for the latter); accessDenied names the partition's access policy refusal.
+message SwitchSessionResponse {
+  string partitionId                 = 1;
+  string sessionHandle               = 2;
+  google.protobuf.Timestamp expiresAt = 3;
+  string accessToken                 = 4;
+  string refreshToken                = 5;
+  string tokenType                   = 6;
+  int64  expiresIn                   = 7;
+  bool   secondFactorRequired        = 8;
+  bool   secondFactorEnrolment       = 9;
+  string accessDenied                = 10;
+}
 
 // DescribeCallerResponse is the proved caller as the serving endpoint knows it
 // when it answers.

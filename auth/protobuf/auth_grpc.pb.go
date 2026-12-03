@@ -27,6 +27,7 @@ const (
 	AuthService_ResolveSession_FullMethodName               = "/contracts.auth.v1.AuthService/ResolveSession"
 	AuthService_SpendID_FullMethodName                      = "/contracts.auth.v1.AuthService/SpendID"
 	AuthService_DescribeCaller_FullMethodName               = "/contracts.auth.v1.AuthService/DescribeCaller"
+	AuthService_SwitchSession_FullMethodName                = "/contracts.auth.v1.AuthService/SwitchSession"
 	AuthService_LoginWithEmailCode_FullMethodName           = "/contracts.auth.v1.AuthService/LoginWithEmailCode"
 	AuthService_IssueEmailLoginCode_FullMethodName          = "/contracts.auth.v1.AuthService/IssueEmailLoginCode"
 	AuthService_StartProviderLogin_FullMethodName           = "/contracts.auth.v1.AuthService/StartProviderLogin"
@@ -140,6 +141,11 @@ type AuthServiceClient interface {
 	// request names nothing; every answer is the proved caller's own, so it is for
 	// a client learning who it signed in as.
 	DescribeCaller(ctx context.Context, in *DescribeCallerRequest, opts ...grpc.CallOption) (*DescribeCallerResponse, error)
+	// Switch the caller's own native session to another partition its subject
+	// belongs to: the session is ended and a new one minted there, answered as a
+	// token pair for the app to hold. A browser's session switches through its
+	// login surface instead, so the session key never reaches a page script.
+	SwitchSession(ctx context.Context, in *SwitchSessionRequest, opts ...grpc.CallOption) (*SwitchSessionResponse, error)
 	// Process an emailed login code into a session: verify the code, resolve the
 	// subject's partition, mint a session into the processing endpoint's own
 	// store and sign a token pair bound to it. The asker is a login surface that
@@ -435,6 +441,16 @@ func (c *authServiceClient) DescribeCaller(ctx context.Context, in *DescribeCall
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DescribeCallerResponse)
 	err := c.cc.Invoke(ctx, AuthService_DescribeCaller_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *authServiceClient) SwitchSession(ctx context.Context, in *SwitchSessionRequest, opts ...grpc.CallOption) (*SwitchSessionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SwitchSessionResponse)
+	err := c.cc.Invoke(ctx, AuthService_SwitchSession_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1065,6 +1081,11 @@ type AuthServiceServer interface {
 	// request names nothing; every answer is the proved caller's own, so it is for
 	// a client learning who it signed in as.
 	DescribeCaller(context.Context, *DescribeCallerRequest) (*DescribeCallerResponse, error)
+	// Switch the caller's own native session to another partition its subject
+	// belongs to: the session is ended and a new one minted there, answered as a
+	// token pair for the app to hold. A browser's session switches through its
+	// login surface instead, so the session key never reaches a page script.
+	SwitchSession(context.Context, *SwitchSessionRequest) (*SwitchSessionResponse, error)
 	// Process an emailed login code into a session: verify the code, resolve the
 	// subject's partition, mint a session into the processing endpoint's own
 	// store and sign a token pair bound to it. The asker is a login surface that
@@ -1309,6 +1330,9 @@ func (UnimplementedAuthServiceServer) SpendID(context.Context, *SpendIDRequest) 
 }
 func (UnimplementedAuthServiceServer) DescribeCaller(context.Context, *DescribeCallerRequest) (*DescribeCallerResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DescribeCaller not implemented")
+}
+func (UnimplementedAuthServiceServer) SwitchSession(context.Context, *SwitchSessionRequest) (*SwitchSessionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SwitchSession not implemented")
 }
 func (UnimplementedAuthServiceServer) LoginWithEmailCode(context.Context, *LoginWithEmailCodeRequest) (*LoginWithEmailCodeResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method LoginWithEmailCode not implemented")
@@ -1642,6 +1666,24 @@ func _AuthService_DescribeCaller_Handler(srv interface{}, ctx context.Context, d
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AuthServiceServer).DescribeCaller(ctx, req.(*DescribeCallerRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AuthService_SwitchSession_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SwitchSessionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthServiceServer).SwitchSession(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AuthService_SwitchSession_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthServiceServer).SwitchSession(ctx, req.(*SwitchSessionRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2710,6 +2752,10 @@ var AuthService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DescribeCaller",
 			Handler:    _AuthService_DescribeCaller_Handler,
+		},
+		{
+			MethodName: "SwitchSession",
+			Handler:    _AuthService_SwitchSession_Handler,
 		},
 		{
 			MethodName: "LoginWithEmailCode",

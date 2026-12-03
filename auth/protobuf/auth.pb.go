@@ -9082,6 +9082,173 @@ func (*DescribeCallerRequest) Descriptor() ([]byte, []int) {
 	return file_contracts_auth_v1_auth_proto_rawDescGZIP(), []int{132}
 }
 
+// SwitchSessionRequest names the partition the caller's own session moves to;
+// the session is the proved caller's, so the request names no session.
+type SwitchSessionRequest struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	TargetPartitionId string                 `protobuf:"bytes,1,opt,name=targetPartitionId,proto3" json:"targetPartitionId,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *SwitchSessionRequest) Reset() {
+	*x = SwitchSessionRequest{}
+	mi := &file_contracts_auth_v1_auth_proto_msgTypes[133]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SwitchSessionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SwitchSessionRequest) ProtoMessage() {}
+
+func (x *SwitchSessionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_auth_v1_auth_proto_msgTypes[133]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SwitchSessionRequest.ProtoReflect.Descriptor instead.
+func (*SwitchSessionRequest) Descriptor() ([]byte, []int) {
+	return file_contracts_auth_v1_auth_proto_rawDescGZIP(), []int{133}
+}
+
+func (x *SwitchSessionRequest) GetTargetPartitionId() string {
+	if x != nil {
+		return x.TargetPartitionId
+	}
+	return ""
+}
+
+// SwitchSessionResponse is the native session minted in the partition: its public
+// handle, its deadline and the token pair the app presents from now on, never the
+// session key. secondFactorRequired and secondFactorEnrolment are set, with no
+// session, for a partition requiring a second factor first (with none enrolled,
+// for the latter); accessDenied names the partition's access policy refusal.
+type SwitchSessionResponse struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	PartitionId           string                 `protobuf:"bytes,1,opt,name=partitionId,proto3" json:"partitionId,omitempty"`
+	SessionHandle         string                 `protobuf:"bytes,2,opt,name=sessionHandle,proto3" json:"sessionHandle,omitempty"`
+	ExpiresAt             *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	AccessToken           string                 `protobuf:"bytes,4,opt,name=accessToken,proto3" json:"accessToken,omitempty"`
+	RefreshToken          string                 `protobuf:"bytes,5,opt,name=refreshToken,proto3" json:"refreshToken,omitempty"`
+	TokenType             string                 `protobuf:"bytes,6,opt,name=tokenType,proto3" json:"tokenType,omitempty"`
+	ExpiresIn             int64                  `protobuf:"varint,7,opt,name=expiresIn,proto3" json:"expiresIn,omitempty"`
+	SecondFactorRequired  bool                   `protobuf:"varint,8,opt,name=secondFactorRequired,proto3" json:"secondFactorRequired,omitempty"`
+	SecondFactorEnrolment bool                   `protobuf:"varint,9,opt,name=secondFactorEnrolment,proto3" json:"secondFactorEnrolment,omitempty"`
+	AccessDenied          string                 `protobuf:"bytes,10,opt,name=accessDenied,proto3" json:"accessDenied,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *SwitchSessionResponse) Reset() {
+	*x = SwitchSessionResponse{}
+	mi := &file_contracts_auth_v1_auth_proto_msgTypes[134]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SwitchSessionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SwitchSessionResponse) ProtoMessage() {}
+
+func (x *SwitchSessionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_auth_v1_auth_proto_msgTypes[134]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SwitchSessionResponse.ProtoReflect.Descriptor instead.
+func (*SwitchSessionResponse) Descriptor() ([]byte, []int) {
+	return file_contracts_auth_v1_auth_proto_rawDescGZIP(), []int{134}
+}
+
+func (x *SwitchSessionResponse) GetPartitionId() string {
+	if x != nil {
+		return x.PartitionId
+	}
+	return ""
+}
+
+func (x *SwitchSessionResponse) GetSessionHandle() string {
+	if x != nil {
+		return x.SessionHandle
+	}
+	return ""
+}
+
+func (x *SwitchSessionResponse) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
+func (x *SwitchSessionResponse) GetAccessToken() string {
+	if x != nil {
+		return x.AccessToken
+	}
+	return ""
+}
+
+func (x *SwitchSessionResponse) GetRefreshToken() string {
+	if x != nil {
+		return x.RefreshToken
+	}
+	return ""
+}
+
+func (x *SwitchSessionResponse) GetTokenType() string {
+	if x != nil {
+		return x.TokenType
+	}
+	return ""
+}
+
+func (x *SwitchSessionResponse) GetExpiresIn() int64 {
+	if x != nil {
+		return x.ExpiresIn
+	}
+	return 0
+}
+
+func (x *SwitchSessionResponse) GetSecondFactorRequired() bool {
+	if x != nil {
+		return x.SecondFactorRequired
+	}
+	return false
+}
+
+func (x *SwitchSessionResponse) GetSecondFactorEnrolment() bool {
+	if x != nil {
+		return x.SecondFactorEnrolment
+	}
+	return false
+}
+
+func (x *SwitchSessionResponse) GetAccessDenied() string {
+	if x != nil {
+		return x.AccessDenied
+	}
+	return ""
+}
+
 // DescribeCallerResponse is the proved caller as the serving endpoint knows it
 // when it answers.
 type DescribeCallerResponse struct {
@@ -9114,7 +9281,7 @@ type DescribeCallerResponse struct {
 
 func (x *DescribeCallerResponse) Reset() {
 	*x = DescribeCallerResponse{}
-	mi := &file_contracts_auth_v1_auth_proto_msgTypes[133]
+	mi := &file_contracts_auth_v1_auth_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9126,7 +9293,7 @@ func (x *DescribeCallerResponse) String() string {
 func (*DescribeCallerResponse) ProtoMessage() {}
 
 func (x *DescribeCallerResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_auth_v1_auth_proto_msgTypes[133]
+	mi := &file_contracts_auth_v1_auth_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9139,7 +9306,7 @@ func (x *DescribeCallerResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DescribeCallerResponse.ProtoReflect.Descriptor instead.
 func (*DescribeCallerResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_auth_v1_auth_proto_rawDescGZIP(), []int{133}
+	return file_contracts_auth_v1_auth_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *DescribeCallerResponse) GetSubject() string {
@@ -9248,7 +9415,7 @@ type SpendIDRequest struct {
 
 func (x *SpendIDRequest) Reset() {
 	*x = SpendIDRequest{}
-	mi := &file_contracts_auth_v1_auth_proto_msgTypes[134]
+	mi := &file_contracts_auth_v1_auth_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9260,7 +9427,7 @@ func (x *SpendIDRequest) String() string {
 func (*SpendIDRequest) ProtoMessage() {}
 
 func (x *SpendIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_auth_v1_auth_proto_msgTypes[134]
+	mi := &file_contracts_auth_v1_auth_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9273,7 +9440,7 @@ func (x *SpendIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SpendIDRequest.ProtoReflect.Descriptor instead.
 func (*SpendIDRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_auth_v1_auth_proto_rawDescGZIP(), []int{134}
+	return file_contracts_auth_v1_auth_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *SpendIDRequest) GetNamespace() string {
@@ -9315,7 +9482,7 @@ type SpendIDResponse struct {
 
 func (x *SpendIDResponse) Reset() {
 	*x = SpendIDResponse{}
-	mi := &file_contracts_auth_v1_auth_proto_msgTypes[135]
+	mi := &file_contracts_auth_v1_auth_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9327,7 +9494,7 @@ func (x *SpendIDResponse) String() string {
 func (*SpendIDResponse) ProtoMessage() {}
 
 func (x *SpendIDResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_auth_v1_auth_proto_msgTypes[135]
+	mi := &file_contracts_auth_v1_auth_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9340,7 +9507,7 @@ func (x *SpendIDResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SpendIDResponse.ProtoReflect.Descriptor instead.
 func (*SpendIDResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_auth_v1_auth_proto_rawDescGZIP(), []int{135}
+	return file_contracts_auth_v1_auth_proto_rawDescGZIP(), []int{137}
 }
 
 func (x *SpendIDResponse) GetFirst() bool {
@@ -10020,7 +10187,21 @@ const file_contracts_auth_v1_auth_proto_rawDesc = "" +
 	"\x15SwitchContextResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x14\n" +
 	"\x05error\x18\x02 \x01(\tR\x05error\"\x17\n" +
-	"\x15DescribeCallerRequest\"\xc2\x03\n" +
+	"\x15DescribeCallerRequest\"D\n" +
+	"\x14SwitchSessionRequest\x12,\n" +
+	"\x11targetPartitionId\x18\x01 \x01(\tR\x11targetPartitionId\"\xa9\x03\n" +
+	"\x15SwitchSessionResponse\x12 \n" +
+	"\vpartitionId\x18\x01 \x01(\tR\vpartitionId\x12$\n" +
+	"\rsessionHandle\x18\x02 \x01(\tR\rsessionHandle\x128\n" +
+	"\texpiresAt\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12 \n" +
+	"\vaccessToken\x18\x04 \x01(\tR\vaccessToken\x12\"\n" +
+	"\frefreshToken\x18\x05 \x01(\tR\frefreshToken\x12\x1c\n" +
+	"\ttokenType\x18\x06 \x01(\tR\ttokenType\x12\x1c\n" +
+	"\texpiresIn\x18\a \x01(\x03R\texpiresIn\x122\n" +
+	"\x14secondFactorRequired\x18\b \x01(\bR\x14secondFactorRequired\x124\n" +
+	"\x15secondFactorEnrolment\x18\t \x01(\bR\x15secondFactorEnrolment\x12\"\n" +
+	"\faccessDenied\x18\n" +
+	" \x01(\tR\faccessDenied\"\xc2\x03\n" +
 	"\x16DescribeCallerResponse\x12\x18\n" +
 	"\asubject\x18\x01 \x01(\tR\asubject\x12 \n" +
 	"\vpartitionId\x18\x02 \x01(\tR\vpartitionId\x12\x1c\n" +
@@ -10041,7 +10222,7 @@ const file_contracts_auth_v1_auth_proto_rawDesc = "" +
 	"\texpiresAt\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12\x12\n" +
 	"\x04kind\x18\x04 \x01(\tR\x04kind\"'\n" +
 	"\x0fSpendIDResponse\x12\x14\n" +
-	"\x05first\x18\x01 \x01(\bR\x05first2\xbe=\n" +
+	"\x05first\x18\x01 \x01(\bR\x05first2\xa4>\n" +
 	"\vAuthService\x12~\n" +
 	"\x0fValidateSession\x12).contracts.auth.v1.ValidateSessionRequest\x1a*.contracts.auth.v1.ValidateSessionResponse\"\x14\x82\xd3\xe4\x93\x02\x0e\x12\f/api/session\x12x\n" +
 	"\rDeleteSession\x12'.contracts.auth.v1.DeleteSessionRequest\x1a(.contracts.auth.v1.DeleteSessionResponse\"\x14\x82\xd3\xe4\x93\x02\x0e*\f/api/session\x12\x92\x01\n" +
@@ -10051,7 +10232,8 @@ const file_contracts_auth_v1_auth_proto_rawDesc = "" +
 	"\x11DeleteAllSessions\x12+.contracts.auth.v1.DeleteAllSessionsRequest\x1a,.contracts.auth.v1.DeleteAllSessionsResponse\"\x19\xc0\xbb\x18\a\x82\xd3\xe4\x93\x02\x0f*\r/api/sessions\x12g\n" +
 	"\x0eResolveSession\x12(.contracts.auth.v1.ResolveSessionRequest\x1a).contracts.auth.v1.ResolveSessionResponse\"\x00\x12R\n" +
 	"\aSpendID\x12!.contracts.auth.v1.SpendIDRequest\x1a\".contracts.auth.v1.SpendIDResponse\"\x00\x12g\n" +
-	"\x0eDescribeCaller\x12(.contracts.auth.v1.DescribeCallerRequest\x1a).contracts.auth.v1.DescribeCallerResponse\"\x00\x12s\n" +
+	"\x0eDescribeCaller\x12(.contracts.auth.v1.DescribeCallerRequest\x1a).contracts.auth.v1.DescribeCallerResponse\"\x00\x12d\n" +
+	"\rSwitchSession\x12'.contracts.auth.v1.SwitchSessionRequest\x1a(.contracts.auth.v1.SwitchSessionResponse\"\x00\x12s\n" +
 	"\x12LoginWithEmailCode\x12,.contracts.auth.v1.LoginWithEmailCodeRequest\x1a-.contracts.auth.v1.LoginWithEmailCodeResponse\"\x00\x12v\n" +
 	"\x13IssueEmailLoginCode\x12-.contracts.auth.v1.IssueEmailLoginCodeRequest\x1a..contracts.auth.v1.IssueEmailLoginCodeResponse\"\x00\x12s\n" +
 	"\x12StartProviderLogin\x12,.contracts.auth.v1.StartProviderLoginRequest\x1a-.contracts.auth.v1.StartProviderLoginResponse\"\x00\x12|\n" +
@@ -10124,7 +10306,7 @@ func file_contracts_auth_v1_auth_proto_rawDescGZIP() []byte {
 	return file_contracts_auth_v1_auth_proto_rawDescData
 }
 
-var file_contracts_auth_v1_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 136)
+var file_contracts_auth_v1_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 138)
 var file_contracts_auth_v1_auth_proto_goTypes = []any{
 	(*AuthFlowRequest)(nil),                      // 0: contracts.auth.v1.AuthFlowRequest
 	(*AuthFlowResponse)(nil),                     // 1: contracts.auth.v1.AuthFlowResponse
@@ -10259,24 +10441,26 @@ var file_contracts_auth_v1_auth_proto_goTypes = []any{
 	(*SwitchContextRequest)(nil),                 // 130: contracts.auth.v1.SwitchContextRequest
 	(*SwitchContextResponse)(nil),                // 131: contracts.auth.v1.SwitchContextResponse
 	(*DescribeCallerRequest)(nil),                // 132: contracts.auth.v1.DescribeCallerRequest
-	(*DescribeCallerResponse)(nil),               // 133: contracts.auth.v1.DescribeCallerResponse
-	(*SpendIDRequest)(nil),                       // 134: contracts.auth.v1.SpendIDRequest
-	(*SpendIDResponse)(nil),                      // 135: contracts.auth.v1.SpendIDResponse
-	(*timestamppb.Timestamp)(nil),                // 136: google.protobuf.Timestamp
+	(*SwitchSessionRequest)(nil),                 // 133: contracts.auth.v1.SwitchSessionRequest
+	(*SwitchSessionResponse)(nil),                // 134: contracts.auth.v1.SwitchSessionResponse
+	(*DescribeCallerResponse)(nil),               // 135: contracts.auth.v1.DescribeCallerResponse
+	(*SpendIDRequest)(nil),                       // 136: contracts.auth.v1.SpendIDRequest
+	(*SpendIDResponse)(nil),                      // 137: contracts.auth.v1.SpendIDResponse
+	(*timestamppb.Timestamp)(nil),                // 138: google.protobuf.Timestamp
 }
 var file_contracts_auth_v1_auth_proto_depIdxs = []int32{
 	81,  // 0: contracts.auth.v1.ListSessionsResponse.sessions:type_name -> contracts.auth.v1.Session
-	136, // 1: contracts.auth.v1.ResolveSessionResponse.expiresAt:type_name -> google.protobuf.Timestamp
-	136, // 2: contracts.auth.v1.LoginWithEmailCodeResponse.expiresAt:type_name -> google.protobuf.Timestamp
+	138, // 1: contracts.auth.v1.ResolveSessionResponse.expiresAt:type_name -> google.protobuf.Timestamp
+	138, // 2: contracts.auth.v1.LoginWithEmailCodeResponse.expiresAt:type_name -> google.protobuf.Timestamp
 	38,  // 3: contracts.auth.v1.LoginWithEmailCodeResponse.partitionCandidates:type_name -> contracts.auth.v1.PartitionCandidate
-	136, // 4: contracts.auth.v1.CompleteProviderLoginResponse.expiresAt:type_name -> google.protobuf.Timestamp
+	138, // 4: contracts.auth.v1.CompleteProviderLoginResponse.expiresAt:type_name -> google.protobuf.Timestamp
 	38,  // 5: contracts.auth.v1.CompleteProviderLoginResponse.partitionCandidates:type_name -> contracts.auth.v1.PartitionCandidate
-	136, // 6: contracts.auth.v1.SignUpResponse.expiresAt:type_name -> google.protobuf.Timestamp
-	136, // 7: contracts.auth.v1.RedeemHandoffResponse.expiresAt:type_name -> google.protobuf.Timestamp
-	136, // 8: contracts.auth.v1.VerifySecondFactorResponse.expiresAt:type_name -> google.protobuf.Timestamp
-	136, // 9: contracts.auth.v1.ChoosePartitionResponse.expiresAt:type_name -> google.protobuf.Timestamp
-	136, // 10: contracts.auth.v1.ConfirmSecondFactorEnrolmentResponse.expiresAt:type_name -> google.protobuf.Timestamp
-	136, // 11: contracts.auth.v1.SwitchPartitionResponse.expiresAt:type_name -> google.protobuf.Timestamp
+	138, // 6: contracts.auth.v1.SignUpResponse.expiresAt:type_name -> google.protobuf.Timestamp
+	138, // 7: contracts.auth.v1.RedeemHandoffResponse.expiresAt:type_name -> google.protobuf.Timestamp
+	138, // 8: contracts.auth.v1.VerifySecondFactorResponse.expiresAt:type_name -> google.protobuf.Timestamp
+	138, // 9: contracts.auth.v1.ChoosePartitionResponse.expiresAt:type_name -> google.protobuf.Timestamp
+	138, // 10: contracts.auth.v1.ConfirmSecondFactorEnrolmentResponse.expiresAt:type_name -> google.protobuf.Timestamp
+	138, // 11: contracts.auth.v1.SwitchPartitionResponse.expiresAt:type_name -> google.protobuf.Timestamp
 	64,  // 12: contracts.auth.v1.GetTokenKeysResponse.keys:type_name -> contracts.auth.v1.TokenPublicKey
 	66,  // 13: contracts.auth.v1.GetAccessPolicyResponse.policy:type_name -> contracts.auth.v1.AccessPolicy
 	66,  // 14: contracts.auth.v1.SetAccessPolicyRequest.policy:type_name -> contracts.auth.v1.AccessPolicy
@@ -10285,147 +10469,150 @@ var file_contracts_auth_v1_auth_proto_depIdxs = []int32{
 	74,  // 17: contracts.auth.v1.GetSignInSettingsResponse.settings:type_name -> contracts.auth.v1.SignInSettings
 	74,  // 18: contracts.auth.v1.SetSignInSettingsRequest.settings:type_name -> contracts.auth.v1.SignInSettings
 	74,  // 19: contracts.auth.v1.SetSignInSettingsResponse.settings:type_name -> contracts.auth.v1.SignInSettings
-	136, // 20: contracts.auth.v1.Session.issuedAt:type_name -> google.protobuf.Timestamp
-	136, // 21: contracts.auth.v1.Session.expiresAt:type_name -> google.protobuf.Timestamp
-	136, // 22: contracts.auth.v1.Session.lastUsedAt:type_name -> google.protobuf.Timestamp
+	138, // 20: contracts.auth.v1.Session.issuedAt:type_name -> google.protobuf.Timestamp
+	138, // 21: contracts.auth.v1.Session.expiresAt:type_name -> google.protobuf.Timestamp
+	138, // 22: contracts.auth.v1.Session.lastUsedAt:type_name -> google.protobuf.Timestamp
 	113, // 23: contracts.auth.v1.ListUserProvidersResponse.providers:type_name -> contracts.auth.v1.UserProviderInfo
-	136, // 24: contracts.auth.v1.DescribeCallerResponse.expiresAt:type_name -> google.protobuf.Timestamp
-	136, // 25: contracts.auth.v1.SpendIDRequest.expiresAt:type_name -> google.protobuf.Timestamp
-	85,  // 26: contracts.auth.v1.AuthService.ValidateSession:input_type -> contracts.auth.v1.ValidateSessionRequest
-	16,  // 27: contracts.auth.v1.AuthService.DeleteSession:input_type -> contracts.auth.v1.DeleteSessionRequest
-	83,  // 28: contracts.auth.v1.AuthService.ValidateSessionHead:input_type -> contracts.auth.v1.ValidateSessionHeadRequest
-	28,  // 29: contracts.auth.v1.AuthService.ListSessions:input_type -> contracts.auth.v1.ListSessionsRequest
-	14,  // 30: contracts.auth.v1.AuthService.DeleteAllSessions:input_type -> contracts.auth.v1.DeleteAllSessionsRequest
-	34,  // 31: contracts.auth.v1.AuthService.ResolveSession:input_type -> contracts.auth.v1.ResolveSessionRequest
-	134, // 32: contracts.auth.v1.AuthService.SpendID:input_type -> contracts.auth.v1.SpendIDRequest
-	132, // 33: contracts.auth.v1.AuthService.DescribeCaller:input_type -> contracts.auth.v1.DescribeCallerRequest
-	36,  // 34: contracts.auth.v1.AuthService.LoginWithEmailCode:input_type -> contracts.auth.v1.LoginWithEmailCodeRequest
-	39,  // 35: contracts.auth.v1.AuthService.IssueEmailLoginCode:input_type -> contracts.auth.v1.IssueEmailLoginCodeRequest
-	41,  // 36: contracts.auth.v1.AuthService.StartProviderLogin:input_type -> contracts.auth.v1.StartProviderLoginRequest
-	43,  // 37: contracts.auth.v1.AuthService.CompleteProviderLogin:input_type -> contracts.auth.v1.CompleteProviderLoginRequest
-	45,  // 38: contracts.auth.v1.AuthService.SignUp:input_type -> contracts.auth.v1.SignUpRequest
-	47,  // 39: contracts.auth.v1.AuthService.RedeemHandoff:input_type -> contracts.auth.v1.RedeemHandoffRequest
-	59,  // 40: contracts.auth.v1.AuthService.ExchangeNativeCode:input_type -> contracts.auth.v1.ExchangeNativeCodeRequest
-	61,  // 41: contracts.auth.v1.AuthService.RefreshTokenPair:input_type -> contracts.auth.v1.RefreshTokenPairRequest
-	63,  // 42: contracts.auth.v1.AuthService.GetTokenKeys:input_type -> contracts.auth.v1.GetTokenKeysRequest
-	71,  // 43: contracts.auth.v1.AuthService.GetSecondFactorPolicy:input_type -> contracts.auth.v1.GetSecondFactorPolicyRequest
-	73,  // 44: contracts.auth.v1.AuthService.SetSecondFactorPolicy:input_type -> contracts.auth.v1.SetSecondFactorPolicyRequest
-	49,  // 45: contracts.auth.v1.AuthService.VerifySecondFactor:input_type -> contracts.auth.v1.VerifySecondFactorRequest
-	51,  // 46: contracts.auth.v1.AuthService.ChoosePartition:input_type -> contracts.auth.v1.ChoosePartitionRequest
-	53,  // 47: contracts.auth.v1.AuthService.BeginSecondFactorEnrolment:input_type -> contracts.auth.v1.BeginSecondFactorEnrolmentRequest
-	55,  // 48: contracts.auth.v1.AuthService.ConfirmSecondFactorEnrolment:input_type -> contracts.auth.v1.ConfirmSecondFactorEnrolmentRequest
-	57,  // 49: contracts.auth.v1.AuthService.SwitchPartition:input_type -> contracts.auth.v1.SwitchPartitionRequest
-	67,  // 50: contracts.auth.v1.AuthService.GetAccessPolicy:input_type -> contracts.auth.v1.GetAccessPolicyRequest
-	69,  // 51: contracts.auth.v1.AuthService.SetAccessPolicy:input_type -> contracts.auth.v1.SetAccessPolicyRequest
-	76,  // 52: contracts.auth.v1.AuthService.GetSignInSettings:input_type -> contracts.auth.v1.GetSignInSettingsRequest
-	78,  // 53: contracts.auth.v1.AuthService.SetSignInSettings:input_type -> contracts.auth.v1.SetSignInSettingsRequest
-	130, // 54: contracts.auth.v1.AuthService.SwitchContext:input_type -> contracts.auth.v1.SwitchContextRequest
-	10,  // 55: contracts.auth.v1.AuthService.Configure2FA:input_type -> contracts.auth.v1.Configure2FARequest
-	12,  // 56: contracts.auth.v1.AuthService.Delete2FA:input_type -> contracts.auth.v1.Delete2FARequest
-	32,  // 57: contracts.auth.v1.AuthService.Reset2FA:input_type -> contracts.auth.v1.Reset2FARequest
-	20,  // 58: contracts.auth.v1.AuthService.Get2FAStatus:input_type -> contracts.auth.v1.Get2FAStatusRequest
-	87,  // 59: contracts.auth.v1.AuthService.Verify2FA:input_type -> contracts.auth.v1.Verify2FARequest
-	6,   // 60: contracts.auth.v1.AuthService.CheckTrustedDevice:input_type -> contracts.auth.v1.CheckTrustedDeviceRequest
-	4,   // 61: contracts.auth.v1.AuthService.CheckPendingSession:input_type -> contracts.auth.v1.CheckPendingSessionRequest
-	30,  // 62: contracts.auth.v1.AuthService.LockoutUser:input_type -> contracts.auth.v1.LockoutUserRequest
-	8,   // 63: contracts.auth.v1.AuthService.ClearLockout:input_type -> contracts.auth.v1.ClearLockoutRequest
-	22,  // 64: contracts.auth.v1.AuthService.GetLockoutStatus:input_type -> contracts.auth.v1.GetLockoutStatusRequest
-	0,   // 65: contracts.auth.v1.AuthService.AuthFlow:input_type -> contracts.auth.v1.AuthFlowRequest
-	2,   // 66: contracts.auth.v1.AuthService.AuthStart:input_type -> contracts.auth.v1.AuthStartRequest
-	109, // 67: contracts.auth.v1.AuthService.MintSession:input_type -> contracts.auth.v1.MintSessionRequest
-	24,  // 68: contracts.auth.v1.AuthService.Handover:input_type -> contracts.auth.v1.HandoverRequest
-	91,  // 69: contracts.auth.v1.AuthService.VerifyHandoff:input_type -> contracts.auth.v1.VerifyHandoffRequest
-	26,  // 70: contracts.auth.v1.AuthService.InitiateRecovery:input_type -> contracts.auth.v1.InitiateRecoveryRequest
-	93,  // 71: contracts.auth.v1.AuthService.VerifyRecoveryCode:input_type -> contracts.auth.v1.VerifyRecoveryCodeRequest
-	18,  // 72: contracts.auth.v1.AuthService.GenerateBackupCodes:input_type -> contracts.auth.v1.GenerateBackupCodesRequest
-	95,  // 73: contracts.auth.v1.AuthService.CompleteOAuth:input_type -> contracts.auth.v1.CompleteOAuthRequest
-	97,  // 74: contracts.auth.v1.AuthService.ExchangeOAuthCode:input_type -> contracts.auth.v1.ExchangeOAuthCodeRequest
-	99,  // 75: contracts.auth.v1.AuthService.Check2FARequired:input_type -> contracts.auth.v1.Check2FARequiredRequest
-	101, // 76: contracts.auth.v1.AuthService.CreateEmailToken:input_type -> contracts.auth.v1.CreateEmailTokenRequest
-	103, // 77: contracts.auth.v1.AuthService.ValidateEmailToken:input_type -> contracts.auth.v1.ValidateEmailTokenRequest
-	105, // 78: contracts.auth.v1.AuthService.DeleteEmailToken:input_type -> contracts.auth.v1.DeleteEmailTokenRequest
-	107, // 79: contracts.auth.v1.AuthService.ValidateEmailCode:input_type -> contracts.auth.v1.ValidateEmailCodeRequest
-	111, // 80: contracts.auth.v1.AuthService.SaveUserProvider:input_type -> contracts.auth.v1.SaveUserProviderRequest
-	114, // 81: contracts.auth.v1.AuthService.ListUserProviders:input_type -> contracts.auth.v1.ListUserProvidersRequest
-	116, // 82: contracts.auth.v1.AuthService.UpdateProviderStatus:input_type -> contracts.auth.v1.UpdateProviderStatusRequest
-	118, // 83: contracts.auth.v1.AuthService.IssueToken:input_type -> contracts.auth.v1.IssueTokenRequest
-	120, // 84: contracts.auth.v1.AuthService.RefreshToken:input_type -> contracts.auth.v1.RefreshTokenRequest
-	122, // 85: contracts.auth.v1.AuthService.RevokeToken:input_type -> contracts.auth.v1.RevokeTokenRequest
-	124, // 86: contracts.auth.v1.AuthService.IntrospectToken:input_type -> contracts.auth.v1.IntrospectTokenRequest
-	126, // 87: contracts.auth.v1.AuthService.ValidateBearerToken:input_type -> contracts.auth.v1.ValidateBearerTokenRequest
-	128, // 88: contracts.auth.v1.AuthService.RevokeAllUserTokens:input_type -> contracts.auth.v1.RevokeAllUserTokensRequest
-	89,  // 89: contracts.auth.v1.AuthService.VerifyState:input_type -> contracts.auth.v1.VerifyStateRequest
-	89,  // 90: contracts.auth.v1.AuthService.VerifyStateNoNonce:input_type -> contracts.auth.v1.VerifyStateRequest
-	86,  // 91: contracts.auth.v1.AuthService.ValidateSession:output_type -> contracts.auth.v1.ValidateSessionResponse
-	17,  // 92: contracts.auth.v1.AuthService.DeleteSession:output_type -> contracts.auth.v1.DeleteSessionResponse
-	84,  // 93: contracts.auth.v1.AuthService.ValidateSessionHead:output_type -> contracts.auth.v1.ValidateSessionHeadResponse
-	29,  // 94: contracts.auth.v1.AuthService.ListSessions:output_type -> contracts.auth.v1.ListSessionsResponse
-	15,  // 95: contracts.auth.v1.AuthService.DeleteAllSessions:output_type -> contracts.auth.v1.DeleteAllSessionsResponse
-	35,  // 96: contracts.auth.v1.AuthService.ResolveSession:output_type -> contracts.auth.v1.ResolveSessionResponse
-	135, // 97: contracts.auth.v1.AuthService.SpendID:output_type -> contracts.auth.v1.SpendIDResponse
-	133, // 98: contracts.auth.v1.AuthService.DescribeCaller:output_type -> contracts.auth.v1.DescribeCallerResponse
-	37,  // 99: contracts.auth.v1.AuthService.LoginWithEmailCode:output_type -> contracts.auth.v1.LoginWithEmailCodeResponse
-	40,  // 100: contracts.auth.v1.AuthService.IssueEmailLoginCode:output_type -> contracts.auth.v1.IssueEmailLoginCodeResponse
-	42,  // 101: contracts.auth.v1.AuthService.StartProviderLogin:output_type -> contracts.auth.v1.StartProviderLoginResponse
-	44,  // 102: contracts.auth.v1.AuthService.CompleteProviderLogin:output_type -> contracts.auth.v1.CompleteProviderLoginResponse
-	46,  // 103: contracts.auth.v1.AuthService.SignUp:output_type -> contracts.auth.v1.SignUpResponse
-	48,  // 104: contracts.auth.v1.AuthService.RedeemHandoff:output_type -> contracts.auth.v1.RedeemHandoffResponse
-	60,  // 105: contracts.auth.v1.AuthService.ExchangeNativeCode:output_type -> contracts.auth.v1.ExchangeNativeCodeResponse
-	62,  // 106: contracts.auth.v1.AuthService.RefreshTokenPair:output_type -> contracts.auth.v1.RefreshTokenPairResponse
-	65,  // 107: contracts.auth.v1.AuthService.GetTokenKeys:output_type -> contracts.auth.v1.GetTokenKeysResponse
-	72,  // 108: contracts.auth.v1.AuthService.GetSecondFactorPolicy:output_type -> contracts.auth.v1.GetSecondFactorPolicyResponse
-	80,  // 109: contracts.auth.v1.AuthService.SetSecondFactorPolicy:output_type -> contracts.auth.v1.SetSecondFactorPolicyResponse
-	50,  // 110: contracts.auth.v1.AuthService.VerifySecondFactor:output_type -> contracts.auth.v1.VerifySecondFactorResponse
-	52,  // 111: contracts.auth.v1.AuthService.ChoosePartition:output_type -> contracts.auth.v1.ChoosePartitionResponse
-	54,  // 112: contracts.auth.v1.AuthService.BeginSecondFactorEnrolment:output_type -> contracts.auth.v1.BeginSecondFactorEnrolmentResponse
-	56,  // 113: contracts.auth.v1.AuthService.ConfirmSecondFactorEnrolment:output_type -> contracts.auth.v1.ConfirmSecondFactorEnrolmentResponse
-	58,  // 114: contracts.auth.v1.AuthService.SwitchPartition:output_type -> contracts.auth.v1.SwitchPartitionResponse
-	68,  // 115: contracts.auth.v1.AuthService.GetAccessPolicy:output_type -> contracts.auth.v1.GetAccessPolicyResponse
-	70,  // 116: contracts.auth.v1.AuthService.SetAccessPolicy:output_type -> contracts.auth.v1.SetAccessPolicyResponse
-	77,  // 117: contracts.auth.v1.AuthService.GetSignInSettings:output_type -> contracts.auth.v1.GetSignInSettingsResponse
-	79,  // 118: contracts.auth.v1.AuthService.SetSignInSettings:output_type -> contracts.auth.v1.SetSignInSettingsResponse
-	131, // 119: contracts.auth.v1.AuthService.SwitchContext:output_type -> contracts.auth.v1.SwitchContextResponse
-	11,  // 120: contracts.auth.v1.AuthService.Configure2FA:output_type -> contracts.auth.v1.Configure2FAResponse
-	13,  // 121: contracts.auth.v1.AuthService.Delete2FA:output_type -> contracts.auth.v1.Delete2FAResponse
-	33,  // 122: contracts.auth.v1.AuthService.Reset2FA:output_type -> contracts.auth.v1.Reset2FAResponse
-	21,  // 123: contracts.auth.v1.AuthService.Get2FAStatus:output_type -> contracts.auth.v1.Get2FAStatusResponse
-	88,  // 124: contracts.auth.v1.AuthService.Verify2FA:output_type -> contracts.auth.v1.Verify2FAResponse
-	7,   // 125: contracts.auth.v1.AuthService.CheckTrustedDevice:output_type -> contracts.auth.v1.CheckTrustedDeviceResponse
-	5,   // 126: contracts.auth.v1.AuthService.CheckPendingSession:output_type -> contracts.auth.v1.CheckPendingSessionResponse
-	31,  // 127: contracts.auth.v1.AuthService.LockoutUser:output_type -> contracts.auth.v1.LockoutUserResponse
-	9,   // 128: contracts.auth.v1.AuthService.ClearLockout:output_type -> contracts.auth.v1.ClearLockoutResponse
-	23,  // 129: contracts.auth.v1.AuthService.GetLockoutStatus:output_type -> contracts.auth.v1.GetLockoutStatusResponse
-	1,   // 130: contracts.auth.v1.AuthService.AuthFlow:output_type -> contracts.auth.v1.AuthFlowResponse
-	3,   // 131: contracts.auth.v1.AuthService.AuthStart:output_type -> contracts.auth.v1.AuthStartResponse
-	110, // 132: contracts.auth.v1.AuthService.MintSession:output_type -> contracts.auth.v1.MintSessionResponse
-	25,  // 133: contracts.auth.v1.AuthService.Handover:output_type -> contracts.auth.v1.HandoverResponse
-	92,  // 134: contracts.auth.v1.AuthService.VerifyHandoff:output_type -> contracts.auth.v1.VerifyHandoffResponse
-	27,  // 135: contracts.auth.v1.AuthService.InitiateRecovery:output_type -> contracts.auth.v1.InitiateRecoveryResponse
-	94,  // 136: contracts.auth.v1.AuthService.VerifyRecoveryCode:output_type -> contracts.auth.v1.VerifyRecoveryCodeResponse
-	19,  // 137: contracts.auth.v1.AuthService.GenerateBackupCodes:output_type -> contracts.auth.v1.GenerateBackupCodesResponse
-	96,  // 138: contracts.auth.v1.AuthService.CompleteOAuth:output_type -> contracts.auth.v1.CompleteOAuthResponse
-	98,  // 139: contracts.auth.v1.AuthService.ExchangeOAuthCode:output_type -> contracts.auth.v1.ExchangeOAuthCodeResponse
-	100, // 140: contracts.auth.v1.AuthService.Check2FARequired:output_type -> contracts.auth.v1.Check2FARequiredResponse
-	102, // 141: contracts.auth.v1.AuthService.CreateEmailToken:output_type -> contracts.auth.v1.CreateEmailTokenResponse
-	104, // 142: contracts.auth.v1.AuthService.ValidateEmailToken:output_type -> contracts.auth.v1.ValidateEmailTokenResponse
-	106, // 143: contracts.auth.v1.AuthService.DeleteEmailToken:output_type -> contracts.auth.v1.DeleteEmailTokenResponse
-	108, // 144: contracts.auth.v1.AuthService.ValidateEmailCode:output_type -> contracts.auth.v1.ValidateEmailCodeResponse
-	112, // 145: contracts.auth.v1.AuthService.SaveUserProvider:output_type -> contracts.auth.v1.SaveUserProviderResponse
-	115, // 146: contracts.auth.v1.AuthService.ListUserProviders:output_type -> contracts.auth.v1.ListUserProvidersResponse
-	117, // 147: contracts.auth.v1.AuthService.UpdateProviderStatus:output_type -> contracts.auth.v1.UpdateProviderStatusResponse
-	119, // 148: contracts.auth.v1.AuthService.IssueToken:output_type -> contracts.auth.v1.IssueTokenResponse
-	121, // 149: contracts.auth.v1.AuthService.RefreshToken:output_type -> contracts.auth.v1.RefreshTokenResponse
-	123, // 150: contracts.auth.v1.AuthService.RevokeToken:output_type -> contracts.auth.v1.RevokeTokenResponse
-	125, // 151: contracts.auth.v1.AuthService.IntrospectToken:output_type -> contracts.auth.v1.IntrospectTokenResponse
-	127, // 152: contracts.auth.v1.AuthService.ValidateBearerToken:output_type -> contracts.auth.v1.ValidateBearerTokenResponse
-	129, // 153: contracts.auth.v1.AuthService.RevokeAllUserTokens:output_type -> contracts.auth.v1.RevokeAllUserTokensResponse
-	90,  // 154: contracts.auth.v1.AuthService.VerifyState:output_type -> contracts.auth.v1.VerifyStateResponse
-	90,  // 155: contracts.auth.v1.AuthService.VerifyStateNoNonce:output_type -> contracts.auth.v1.VerifyStateResponse
-	91,  // [91:156] is the sub-list for method output_type
-	26,  // [26:91] is the sub-list for method input_type
-	26,  // [26:26] is the sub-list for extension type_name
-	26,  // [26:26] is the sub-list for extension extendee
-	0,   // [0:26] is the sub-list for field type_name
+	138, // 24: contracts.auth.v1.SwitchSessionResponse.expiresAt:type_name -> google.protobuf.Timestamp
+	138, // 25: contracts.auth.v1.DescribeCallerResponse.expiresAt:type_name -> google.protobuf.Timestamp
+	138, // 26: contracts.auth.v1.SpendIDRequest.expiresAt:type_name -> google.protobuf.Timestamp
+	85,  // 27: contracts.auth.v1.AuthService.ValidateSession:input_type -> contracts.auth.v1.ValidateSessionRequest
+	16,  // 28: contracts.auth.v1.AuthService.DeleteSession:input_type -> contracts.auth.v1.DeleteSessionRequest
+	83,  // 29: contracts.auth.v1.AuthService.ValidateSessionHead:input_type -> contracts.auth.v1.ValidateSessionHeadRequest
+	28,  // 30: contracts.auth.v1.AuthService.ListSessions:input_type -> contracts.auth.v1.ListSessionsRequest
+	14,  // 31: contracts.auth.v1.AuthService.DeleteAllSessions:input_type -> contracts.auth.v1.DeleteAllSessionsRequest
+	34,  // 32: contracts.auth.v1.AuthService.ResolveSession:input_type -> contracts.auth.v1.ResolveSessionRequest
+	136, // 33: contracts.auth.v1.AuthService.SpendID:input_type -> contracts.auth.v1.SpendIDRequest
+	132, // 34: contracts.auth.v1.AuthService.DescribeCaller:input_type -> contracts.auth.v1.DescribeCallerRequest
+	133, // 35: contracts.auth.v1.AuthService.SwitchSession:input_type -> contracts.auth.v1.SwitchSessionRequest
+	36,  // 36: contracts.auth.v1.AuthService.LoginWithEmailCode:input_type -> contracts.auth.v1.LoginWithEmailCodeRequest
+	39,  // 37: contracts.auth.v1.AuthService.IssueEmailLoginCode:input_type -> contracts.auth.v1.IssueEmailLoginCodeRequest
+	41,  // 38: contracts.auth.v1.AuthService.StartProviderLogin:input_type -> contracts.auth.v1.StartProviderLoginRequest
+	43,  // 39: contracts.auth.v1.AuthService.CompleteProviderLogin:input_type -> contracts.auth.v1.CompleteProviderLoginRequest
+	45,  // 40: contracts.auth.v1.AuthService.SignUp:input_type -> contracts.auth.v1.SignUpRequest
+	47,  // 41: contracts.auth.v1.AuthService.RedeemHandoff:input_type -> contracts.auth.v1.RedeemHandoffRequest
+	59,  // 42: contracts.auth.v1.AuthService.ExchangeNativeCode:input_type -> contracts.auth.v1.ExchangeNativeCodeRequest
+	61,  // 43: contracts.auth.v1.AuthService.RefreshTokenPair:input_type -> contracts.auth.v1.RefreshTokenPairRequest
+	63,  // 44: contracts.auth.v1.AuthService.GetTokenKeys:input_type -> contracts.auth.v1.GetTokenKeysRequest
+	71,  // 45: contracts.auth.v1.AuthService.GetSecondFactorPolicy:input_type -> contracts.auth.v1.GetSecondFactorPolicyRequest
+	73,  // 46: contracts.auth.v1.AuthService.SetSecondFactorPolicy:input_type -> contracts.auth.v1.SetSecondFactorPolicyRequest
+	49,  // 47: contracts.auth.v1.AuthService.VerifySecondFactor:input_type -> contracts.auth.v1.VerifySecondFactorRequest
+	51,  // 48: contracts.auth.v1.AuthService.ChoosePartition:input_type -> contracts.auth.v1.ChoosePartitionRequest
+	53,  // 49: contracts.auth.v1.AuthService.BeginSecondFactorEnrolment:input_type -> contracts.auth.v1.BeginSecondFactorEnrolmentRequest
+	55,  // 50: contracts.auth.v1.AuthService.ConfirmSecondFactorEnrolment:input_type -> contracts.auth.v1.ConfirmSecondFactorEnrolmentRequest
+	57,  // 51: contracts.auth.v1.AuthService.SwitchPartition:input_type -> contracts.auth.v1.SwitchPartitionRequest
+	67,  // 52: contracts.auth.v1.AuthService.GetAccessPolicy:input_type -> contracts.auth.v1.GetAccessPolicyRequest
+	69,  // 53: contracts.auth.v1.AuthService.SetAccessPolicy:input_type -> contracts.auth.v1.SetAccessPolicyRequest
+	76,  // 54: contracts.auth.v1.AuthService.GetSignInSettings:input_type -> contracts.auth.v1.GetSignInSettingsRequest
+	78,  // 55: contracts.auth.v1.AuthService.SetSignInSettings:input_type -> contracts.auth.v1.SetSignInSettingsRequest
+	130, // 56: contracts.auth.v1.AuthService.SwitchContext:input_type -> contracts.auth.v1.SwitchContextRequest
+	10,  // 57: contracts.auth.v1.AuthService.Configure2FA:input_type -> contracts.auth.v1.Configure2FARequest
+	12,  // 58: contracts.auth.v1.AuthService.Delete2FA:input_type -> contracts.auth.v1.Delete2FARequest
+	32,  // 59: contracts.auth.v1.AuthService.Reset2FA:input_type -> contracts.auth.v1.Reset2FARequest
+	20,  // 60: contracts.auth.v1.AuthService.Get2FAStatus:input_type -> contracts.auth.v1.Get2FAStatusRequest
+	87,  // 61: contracts.auth.v1.AuthService.Verify2FA:input_type -> contracts.auth.v1.Verify2FARequest
+	6,   // 62: contracts.auth.v1.AuthService.CheckTrustedDevice:input_type -> contracts.auth.v1.CheckTrustedDeviceRequest
+	4,   // 63: contracts.auth.v1.AuthService.CheckPendingSession:input_type -> contracts.auth.v1.CheckPendingSessionRequest
+	30,  // 64: contracts.auth.v1.AuthService.LockoutUser:input_type -> contracts.auth.v1.LockoutUserRequest
+	8,   // 65: contracts.auth.v1.AuthService.ClearLockout:input_type -> contracts.auth.v1.ClearLockoutRequest
+	22,  // 66: contracts.auth.v1.AuthService.GetLockoutStatus:input_type -> contracts.auth.v1.GetLockoutStatusRequest
+	0,   // 67: contracts.auth.v1.AuthService.AuthFlow:input_type -> contracts.auth.v1.AuthFlowRequest
+	2,   // 68: contracts.auth.v1.AuthService.AuthStart:input_type -> contracts.auth.v1.AuthStartRequest
+	109, // 69: contracts.auth.v1.AuthService.MintSession:input_type -> contracts.auth.v1.MintSessionRequest
+	24,  // 70: contracts.auth.v1.AuthService.Handover:input_type -> contracts.auth.v1.HandoverRequest
+	91,  // 71: contracts.auth.v1.AuthService.VerifyHandoff:input_type -> contracts.auth.v1.VerifyHandoffRequest
+	26,  // 72: contracts.auth.v1.AuthService.InitiateRecovery:input_type -> contracts.auth.v1.InitiateRecoveryRequest
+	93,  // 73: contracts.auth.v1.AuthService.VerifyRecoveryCode:input_type -> contracts.auth.v1.VerifyRecoveryCodeRequest
+	18,  // 74: contracts.auth.v1.AuthService.GenerateBackupCodes:input_type -> contracts.auth.v1.GenerateBackupCodesRequest
+	95,  // 75: contracts.auth.v1.AuthService.CompleteOAuth:input_type -> contracts.auth.v1.CompleteOAuthRequest
+	97,  // 76: contracts.auth.v1.AuthService.ExchangeOAuthCode:input_type -> contracts.auth.v1.ExchangeOAuthCodeRequest
+	99,  // 77: contracts.auth.v1.AuthService.Check2FARequired:input_type -> contracts.auth.v1.Check2FARequiredRequest
+	101, // 78: contracts.auth.v1.AuthService.CreateEmailToken:input_type -> contracts.auth.v1.CreateEmailTokenRequest
+	103, // 79: contracts.auth.v1.AuthService.ValidateEmailToken:input_type -> contracts.auth.v1.ValidateEmailTokenRequest
+	105, // 80: contracts.auth.v1.AuthService.DeleteEmailToken:input_type -> contracts.auth.v1.DeleteEmailTokenRequest
+	107, // 81: contracts.auth.v1.AuthService.ValidateEmailCode:input_type -> contracts.auth.v1.ValidateEmailCodeRequest
+	111, // 82: contracts.auth.v1.AuthService.SaveUserProvider:input_type -> contracts.auth.v1.SaveUserProviderRequest
+	114, // 83: contracts.auth.v1.AuthService.ListUserProviders:input_type -> contracts.auth.v1.ListUserProvidersRequest
+	116, // 84: contracts.auth.v1.AuthService.UpdateProviderStatus:input_type -> contracts.auth.v1.UpdateProviderStatusRequest
+	118, // 85: contracts.auth.v1.AuthService.IssueToken:input_type -> contracts.auth.v1.IssueTokenRequest
+	120, // 86: contracts.auth.v1.AuthService.RefreshToken:input_type -> contracts.auth.v1.RefreshTokenRequest
+	122, // 87: contracts.auth.v1.AuthService.RevokeToken:input_type -> contracts.auth.v1.RevokeTokenRequest
+	124, // 88: contracts.auth.v1.AuthService.IntrospectToken:input_type -> contracts.auth.v1.IntrospectTokenRequest
+	126, // 89: contracts.auth.v1.AuthService.ValidateBearerToken:input_type -> contracts.auth.v1.ValidateBearerTokenRequest
+	128, // 90: contracts.auth.v1.AuthService.RevokeAllUserTokens:input_type -> contracts.auth.v1.RevokeAllUserTokensRequest
+	89,  // 91: contracts.auth.v1.AuthService.VerifyState:input_type -> contracts.auth.v1.VerifyStateRequest
+	89,  // 92: contracts.auth.v1.AuthService.VerifyStateNoNonce:input_type -> contracts.auth.v1.VerifyStateRequest
+	86,  // 93: contracts.auth.v1.AuthService.ValidateSession:output_type -> contracts.auth.v1.ValidateSessionResponse
+	17,  // 94: contracts.auth.v1.AuthService.DeleteSession:output_type -> contracts.auth.v1.DeleteSessionResponse
+	84,  // 95: contracts.auth.v1.AuthService.ValidateSessionHead:output_type -> contracts.auth.v1.ValidateSessionHeadResponse
+	29,  // 96: contracts.auth.v1.AuthService.ListSessions:output_type -> contracts.auth.v1.ListSessionsResponse
+	15,  // 97: contracts.auth.v1.AuthService.DeleteAllSessions:output_type -> contracts.auth.v1.DeleteAllSessionsResponse
+	35,  // 98: contracts.auth.v1.AuthService.ResolveSession:output_type -> contracts.auth.v1.ResolveSessionResponse
+	137, // 99: contracts.auth.v1.AuthService.SpendID:output_type -> contracts.auth.v1.SpendIDResponse
+	135, // 100: contracts.auth.v1.AuthService.DescribeCaller:output_type -> contracts.auth.v1.DescribeCallerResponse
+	134, // 101: contracts.auth.v1.AuthService.SwitchSession:output_type -> contracts.auth.v1.SwitchSessionResponse
+	37,  // 102: contracts.auth.v1.AuthService.LoginWithEmailCode:output_type -> contracts.auth.v1.LoginWithEmailCodeResponse
+	40,  // 103: contracts.auth.v1.AuthService.IssueEmailLoginCode:output_type -> contracts.auth.v1.IssueEmailLoginCodeResponse
+	42,  // 104: contracts.auth.v1.AuthService.StartProviderLogin:output_type -> contracts.auth.v1.StartProviderLoginResponse
+	44,  // 105: contracts.auth.v1.AuthService.CompleteProviderLogin:output_type -> contracts.auth.v1.CompleteProviderLoginResponse
+	46,  // 106: contracts.auth.v1.AuthService.SignUp:output_type -> contracts.auth.v1.SignUpResponse
+	48,  // 107: contracts.auth.v1.AuthService.RedeemHandoff:output_type -> contracts.auth.v1.RedeemHandoffResponse
+	60,  // 108: contracts.auth.v1.AuthService.ExchangeNativeCode:output_type -> contracts.auth.v1.ExchangeNativeCodeResponse
+	62,  // 109: contracts.auth.v1.AuthService.RefreshTokenPair:output_type -> contracts.auth.v1.RefreshTokenPairResponse
+	65,  // 110: contracts.auth.v1.AuthService.GetTokenKeys:output_type -> contracts.auth.v1.GetTokenKeysResponse
+	72,  // 111: contracts.auth.v1.AuthService.GetSecondFactorPolicy:output_type -> contracts.auth.v1.GetSecondFactorPolicyResponse
+	80,  // 112: contracts.auth.v1.AuthService.SetSecondFactorPolicy:output_type -> contracts.auth.v1.SetSecondFactorPolicyResponse
+	50,  // 113: contracts.auth.v1.AuthService.VerifySecondFactor:output_type -> contracts.auth.v1.VerifySecondFactorResponse
+	52,  // 114: contracts.auth.v1.AuthService.ChoosePartition:output_type -> contracts.auth.v1.ChoosePartitionResponse
+	54,  // 115: contracts.auth.v1.AuthService.BeginSecondFactorEnrolment:output_type -> contracts.auth.v1.BeginSecondFactorEnrolmentResponse
+	56,  // 116: contracts.auth.v1.AuthService.ConfirmSecondFactorEnrolment:output_type -> contracts.auth.v1.ConfirmSecondFactorEnrolmentResponse
+	58,  // 117: contracts.auth.v1.AuthService.SwitchPartition:output_type -> contracts.auth.v1.SwitchPartitionResponse
+	68,  // 118: contracts.auth.v1.AuthService.GetAccessPolicy:output_type -> contracts.auth.v1.GetAccessPolicyResponse
+	70,  // 119: contracts.auth.v1.AuthService.SetAccessPolicy:output_type -> contracts.auth.v1.SetAccessPolicyResponse
+	77,  // 120: contracts.auth.v1.AuthService.GetSignInSettings:output_type -> contracts.auth.v1.GetSignInSettingsResponse
+	79,  // 121: contracts.auth.v1.AuthService.SetSignInSettings:output_type -> contracts.auth.v1.SetSignInSettingsResponse
+	131, // 122: contracts.auth.v1.AuthService.SwitchContext:output_type -> contracts.auth.v1.SwitchContextResponse
+	11,  // 123: contracts.auth.v1.AuthService.Configure2FA:output_type -> contracts.auth.v1.Configure2FAResponse
+	13,  // 124: contracts.auth.v1.AuthService.Delete2FA:output_type -> contracts.auth.v1.Delete2FAResponse
+	33,  // 125: contracts.auth.v1.AuthService.Reset2FA:output_type -> contracts.auth.v1.Reset2FAResponse
+	21,  // 126: contracts.auth.v1.AuthService.Get2FAStatus:output_type -> contracts.auth.v1.Get2FAStatusResponse
+	88,  // 127: contracts.auth.v1.AuthService.Verify2FA:output_type -> contracts.auth.v1.Verify2FAResponse
+	7,   // 128: contracts.auth.v1.AuthService.CheckTrustedDevice:output_type -> contracts.auth.v1.CheckTrustedDeviceResponse
+	5,   // 129: contracts.auth.v1.AuthService.CheckPendingSession:output_type -> contracts.auth.v1.CheckPendingSessionResponse
+	31,  // 130: contracts.auth.v1.AuthService.LockoutUser:output_type -> contracts.auth.v1.LockoutUserResponse
+	9,   // 131: contracts.auth.v1.AuthService.ClearLockout:output_type -> contracts.auth.v1.ClearLockoutResponse
+	23,  // 132: contracts.auth.v1.AuthService.GetLockoutStatus:output_type -> contracts.auth.v1.GetLockoutStatusResponse
+	1,   // 133: contracts.auth.v1.AuthService.AuthFlow:output_type -> contracts.auth.v1.AuthFlowResponse
+	3,   // 134: contracts.auth.v1.AuthService.AuthStart:output_type -> contracts.auth.v1.AuthStartResponse
+	110, // 135: contracts.auth.v1.AuthService.MintSession:output_type -> contracts.auth.v1.MintSessionResponse
+	25,  // 136: contracts.auth.v1.AuthService.Handover:output_type -> contracts.auth.v1.HandoverResponse
+	92,  // 137: contracts.auth.v1.AuthService.VerifyHandoff:output_type -> contracts.auth.v1.VerifyHandoffResponse
+	27,  // 138: contracts.auth.v1.AuthService.InitiateRecovery:output_type -> contracts.auth.v1.InitiateRecoveryResponse
+	94,  // 139: contracts.auth.v1.AuthService.VerifyRecoveryCode:output_type -> contracts.auth.v1.VerifyRecoveryCodeResponse
+	19,  // 140: contracts.auth.v1.AuthService.GenerateBackupCodes:output_type -> contracts.auth.v1.GenerateBackupCodesResponse
+	96,  // 141: contracts.auth.v1.AuthService.CompleteOAuth:output_type -> contracts.auth.v1.CompleteOAuthResponse
+	98,  // 142: contracts.auth.v1.AuthService.ExchangeOAuthCode:output_type -> contracts.auth.v1.ExchangeOAuthCodeResponse
+	100, // 143: contracts.auth.v1.AuthService.Check2FARequired:output_type -> contracts.auth.v1.Check2FARequiredResponse
+	102, // 144: contracts.auth.v1.AuthService.CreateEmailToken:output_type -> contracts.auth.v1.CreateEmailTokenResponse
+	104, // 145: contracts.auth.v1.AuthService.ValidateEmailToken:output_type -> contracts.auth.v1.ValidateEmailTokenResponse
+	106, // 146: contracts.auth.v1.AuthService.DeleteEmailToken:output_type -> contracts.auth.v1.DeleteEmailTokenResponse
+	108, // 147: contracts.auth.v1.AuthService.ValidateEmailCode:output_type -> contracts.auth.v1.ValidateEmailCodeResponse
+	112, // 148: contracts.auth.v1.AuthService.SaveUserProvider:output_type -> contracts.auth.v1.SaveUserProviderResponse
+	115, // 149: contracts.auth.v1.AuthService.ListUserProviders:output_type -> contracts.auth.v1.ListUserProvidersResponse
+	117, // 150: contracts.auth.v1.AuthService.UpdateProviderStatus:output_type -> contracts.auth.v1.UpdateProviderStatusResponse
+	119, // 151: contracts.auth.v1.AuthService.IssueToken:output_type -> contracts.auth.v1.IssueTokenResponse
+	121, // 152: contracts.auth.v1.AuthService.RefreshToken:output_type -> contracts.auth.v1.RefreshTokenResponse
+	123, // 153: contracts.auth.v1.AuthService.RevokeToken:output_type -> contracts.auth.v1.RevokeTokenResponse
+	125, // 154: contracts.auth.v1.AuthService.IntrospectToken:output_type -> contracts.auth.v1.IntrospectTokenResponse
+	127, // 155: contracts.auth.v1.AuthService.ValidateBearerToken:output_type -> contracts.auth.v1.ValidateBearerTokenResponse
+	129, // 156: contracts.auth.v1.AuthService.RevokeAllUserTokens:output_type -> contracts.auth.v1.RevokeAllUserTokensResponse
+	90,  // 157: contracts.auth.v1.AuthService.VerifyState:output_type -> contracts.auth.v1.VerifyStateResponse
+	90,  // 158: contracts.auth.v1.AuthService.VerifyStateNoNonce:output_type -> contracts.auth.v1.VerifyStateResponse
+	93,  // [93:159] is the sub-list for method output_type
+	27,  // [27:93] is the sub-list for method input_type
+	27,  // [27:27] is the sub-list for extension type_name
+	27,  // [27:27] is the sub-list for extension extendee
+	0,   // [0:27] is the sub-list for field type_name
 }
 
 func init() { file_contracts_auth_v1_auth_proto_init() }
@@ -10440,7 +10627,7 @@ func file_contracts_auth_v1_auth_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_contracts_auth_v1_auth_proto_rawDesc), len(file_contracts_auth_v1_auth_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   136,
+			NumMessages:   138,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
