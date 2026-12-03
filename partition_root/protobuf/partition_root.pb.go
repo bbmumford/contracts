@@ -149,7 +149,8 @@ func (x *SignResponse) GetKeyId() string {
 }
 
 // AnchorRequest asks what a signature under partitionId's root generation with
-// keyId verifies under.
+// keyId verifies under; an empty keyId asks for the active generation's, the
+// root that signs next.
 type AnchorRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PartitionId   string                 `protobuf:"bytes,1,opt,name=partitionId,proto3" json:"partitionId,omitempty"`
@@ -210,8 +211,11 @@ type AnchorResponse struct {
 	KeyId          string                 `protobuf:"bytes,1,opt,name=keyId,proto3" json:"keyId,omitempty"`
 	RootDescriptor []byte                 `protobuf:"bytes,2,opt,name=rootDescriptor,proto3" json:"rootDescriptor,omitempty"`
 	TufRoot        []byte                 `protobuf:"bytes,3,opt,name=tufRoot,proto3" json:"tufRoot,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// generation is the root generation keyId is the key of, the number a
+	// signed artefact naming its root records beside the key id.
+	Generation    int64 `protobuf:"varint,4,opt,name=generation,proto3" json:"generation,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AnchorResponse) Reset() {
@@ -265,6 +269,13 @@ func (x *AnchorResponse) GetTufRoot() []byte {
 	return nil
 }
 
+func (x *AnchorResponse) GetGeneration() int64 {
+	if x != nil {
+		return x.Generation
+	}
+	return 0
+}
+
 var File_contracts_partition_root_v1_partition_root_proto protoreflect.FileDescriptor
 
 const file_contracts_partition_root_v1_partition_root_proto_rawDesc = "" +
@@ -280,11 +291,14 @@ const file_contracts_partition_root_v1_partition_root_proto_rawDesc = "" +
 	"\x05keyId\x18\x02 \x01(\tR\x05keyId\"M\n" +
 	"\rAnchorRequest\x12&\n" +
 	"\vpartitionId\x18\x01 \x01(\tB\x04ػ\x18\x01R\vpartitionId\x12\x14\n" +
-	"\x05keyId\x18\x02 \x01(\tR\x05keyId\"h\n" +
+	"\x05keyId\x18\x02 \x01(\tR\x05keyId\"\x88\x01\n" +
 	"\x0eAnchorResponse\x12\x14\n" +
 	"\x05keyId\x18\x01 \x01(\tR\x05keyId\x12&\n" +
 	"\x0erootDescriptor\x18\x02 \x01(\fR\x0erootDescriptor\x12\x18\n" +
-	"\atufRoot\x18\x03 \x01(\fR\atufRootBAZ?github.com/bbmumford/contracts/partition_root/protobuf;protobufb\x06proto3"
+	"\atufRoot\x18\x03 \x01(\fR\atufRoot\x12\x1e\n" +
+	"\n" +
+	"generation\x18\x04 \x01(\x03R\n" +
+	"generationBAZ?github.com/bbmumford/contracts/partition_root/protobuf;protobufb\x06proto3"
 
 var (
 	file_contracts_partition_root_v1_partition_root_proto_rawDescOnce sync.Once

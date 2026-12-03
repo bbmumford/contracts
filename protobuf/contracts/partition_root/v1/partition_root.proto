@@ -32,7 +32,8 @@ message SignResponse {
 }
 
 // AnchorRequest asks what a signature under partitionId's root generation with
-// keyId verifies under.
+// keyId verifies under; an empty keyId asks for the active generation's, the
+// root that signs next.
 message AnchorRequest {
   string partitionId = 1 [(contracts.options.v1.caller) = CALLER_PARTITION];
   string keyId = 2;
@@ -45,4 +46,7 @@ message AnchorResponse {
   string keyId = 1;
   bytes rootDescriptor = 2;
   bytes tufRoot = 3;
+  // generation is the root generation keyId is the key of, the number a
+  // signed artefact naming its root records beside the key id.
+  int64 generation = 4;
 }
