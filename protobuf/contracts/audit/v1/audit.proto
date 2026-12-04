@@ -240,6 +240,21 @@ message ExportEventsRequest {
   AuditFilter filter = 1;
   // The encoding of data: "json" or "csv".
   string format = 2;
+  // part, on a later call of an export released in parts, is the part asked
+  // for as the signed manifest lists it; filter and format are then the
+  // manifest's.
+  ExportPart part = 3;
+}
+
+// ExportPart is one part of an export released in parts, as its signed
+// manifest lists it: its index, the first and last chain seq of its rows, how
+// many rows it holds and the SHA-256 of its data in lower-case hex.
+message ExportPart {
+  uint32 index = 1;
+  int64 firstSeq = 2;
+  int64 lastSeq = 3;
+  int64 rows = 4;
+  string sha256 = 5;
 }
 
 // ExportEventsResponse carries the exported rows and the evidence that binds
@@ -254,6 +269,11 @@ message ExportEventsResponse {
   bytes signature = 4;
   // The signing key's id.
   string keyId = 5;
+  // partCount is the number of parts the manifest lists: an export released
+  // whole has none and carries its data here; the first call of one released
+  // in parts carries the manifest and no data, and each later call the data of
+  // the one part it asked for.
+  uint32 partCount = 6;
 }
 
 // ========== Verify ==========
@@ -319,6 +339,8 @@ message ExportPartitionEventsRequest {
   AuditFilter filter = 2;
   // The encoding of data: "json" or "csv".
   string format = 3;
+  // part continues an export released in parts, as on ExportEventsRequest.
+  ExportPart part = 4;
 }
 
 message ExportPartitionEventsResponse {
@@ -329,6 +351,8 @@ message ExportPartitionEventsResponse {
   bytes signature = 4;
   // The signing key's id.
   string keyId = 5;
+  // partCount as on ExportEventsResponse.
+  uint32 partCount = 6;
 }
 
 message VerifyPartitionChainRequest {

@@ -759,7 +759,11 @@ type ExportEventsRequest struct {
 	state  protoimpl.MessageState `protogen:"open.v1"`
 	Filter *AuditFilter           `protobuf:"bytes,1,opt,name=filter,proto3" json:"filter,omitempty"`
 	// The encoding of data: "json" or "csv".
-	Format        string `protobuf:"bytes,2,opt,name=format,proto3" json:"format,omitempty"`
+	Format string `protobuf:"bytes,2,opt,name=format,proto3" json:"format,omitempty"`
+	// part, on a later call of an export released in parts, is the part asked
+	// for as the signed manifest lists it; filter and format are then the
+	// manifest's.
+	Part          *ExportPart `protobuf:"bytes,3,opt,name=part,proto3" json:"part,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -808,6 +812,92 @@ func (x *ExportEventsRequest) GetFormat() string {
 	return ""
 }
 
+func (x *ExportEventsRequest) GetPart() *ExportPart {
+	if x != nil {
+		return x.Part
+	}
+	return nil
+}
+
+// ExportPart is one part of an export released in parts, as its signed
+// manifest lists it: its index, the first and last chain seq of its rows, how
+// many rows it holds and the SHA-256 of its data in lower-case hex.
+type ExportPart struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Index         uint32                 `protobuf:"varint,1,opt,name=index,proto3" json:"index,omitempty"`
+	FirstSeq      int64                  `protobuf:"varint,2,opt,name=firstSeq,proto3" json:"firstSeq,omitempty"`
+	LastSeq       int64                  `protobuf:"varint,3,opt,name=lastSeq,proto3" json:"lastSeq,omitempty"`
+	Rows          int64                  `protobuf:"varint,4,opt,name=rows,proto3" json:"rows,omitempty"`
+	Sha256        string                 `protobuf:"bytes,5,opt,name=sha256,proto3" json:"sha256,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExportPart) Reset() {
+	*x = ExportPart{}
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExportPart) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExportPart) ProtoMessage() {}
+
+func (x *ExportPart) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExportPart.ProtoReflect.Descriptor instead.
+func (*ExportPart) Descriptor() ([]byte, []int) {
+	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *ExportPart) GetIndex() uint32 {
+	if x != nil {
+		return x.Index
+	}
+	return 0
+}
+
+func (x *ExportPart) GetFirstSeq() int64 {
+	if x != nil {
+		return x.FirstSeq
+	}
+	return 0
+}
+
+func (x *ExportPart) GetLastSeq() int64 {
+	if x != nil {
+		return x.LastSeq
+	}
+	return 0
+}
+
+func (x *ExportPart) GetRows() int64 {
+	if x != nil {
+		return x.Rows
+	}
+	return 0
+}
+
+func (x *ExportPart) GetSha256() string {
+	if x != nil {
+		return x.Sha256
+	}
+	return ""
+}
+
 // ExportEventsResponse carries the exported rows and the evidence that binds
 // them. The manifest is canonical JSON naming the partition, the signing
 // subject, the root generation and key, and a digest of data, so a verifier
@@ -820,14 +910,19 @@ type ExportEventsResponse struct {
 	// The signature over manifest.
 	Signature []byte `protobuf:"bytes,4,opt,name=signature,proto3" json:"signature,omitempty"`
 	// The signing key's id.
-	KeyId         string `protobuf:"bytes,5,opt,name=keyId,proto3" json:"keyId,omitempty"`
+	KeyId string `protobuf:"bytes,5,opt,name=keyId,proto3" json:"keyId,omitempty"`
+	// partCount is the number of parts the manifest lists: an export released
+	// whole has none and carries its data here; the first call of one released
+	// in parts carries the manifest and no data, and each later call the data of
+	// the one part it asked for.
+	PartCount     uint32 `protobuf:"varint,6,opt,name=partCount,proto3" json:"partCount,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ExportEventsResponse) Reset() {
 	*x = ExportEventsResponse{}
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[7]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -839,7 +934,7 @@ func (x *ExportEventsResponse) String() string {
 func (*ExportEventsResponse) ProtoMessage() {}
 
 func (x *ExportEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[7]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -852,7 +947,7 @@ func (x *ExportEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportEventsResponse.ProtoReflect.Descriptor instead.
 func (*ExportEventsResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{7}
+	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ExportEventsResponse) GetData() []byte {
@@ -890,6 +985,13 @@ func (x *ExportEventsResponse) GetKeyId() string {
 	return ""
 }
 
+func (x *ExportEventsResponse) GetPartCount() uint32 {
+	if x != nil {
+		return x.PartCount
+	}
+	return 0
+}
+
 type VerifyAuditChainRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -898,7 +1000,7 @@ type VerifyAuditChainRequest struct {
 
 func (x *VerifyAuditChainRequest) Reset() {
 	*x = VerifyAuditChainRequest{}
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[8]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -910,7 +1012,7 @@ func (x *VerifyAuditChainRequest) String() string {
 func (*VerifyAuditChainRequest) ProtoMessage() {}
 
 func (x *VerifyAuditChainRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[8]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -923,7 +1025,7 @@ func (x *VerifyAuditChainRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifyAuditChainRequest.ProtoReflect.Descriptor instead.
 func (*VerifyAuditChainRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{8}
+	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{9}
 }
 
 type VerifyAuditChainResponse struct {
@@ -947,7 +1049,7 @@ type VerifyAuditChainResponse struct {
 
 func (x *VerifyAuditChainResponse) Reset() {
 	*x = VerifyAuditChainResponse{}
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[9]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -959,7 +1061,7 @@ func (x *VerifyAuditChainResponse) String() string {
 func (*VerifyAuditChainResponse) ProtoMessage() {}
 
 func (x *VerifyAuditChainResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[9]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -972,7 +1074,7 @@ func (x *VerifyAuditChainResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifyAuditChainResponse.ProtoReflect.Descriptor instead.
 func (*VerifyAuditChainResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{9}
+	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *VerifyAuditChainResponse) GetState() AuditChainState {
@@ -1022,7 +1124,7 @@ type QueryPartitionEventsRequest struct {
 
 func (x *QueryPartitionEventsRequest) Reset() {
 	*x = QueryPartitionEventsRequest{}
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[10]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1034,7 +1136,7 @@ func (x *QueryPartitionEventsRequest) String() string {
 func (*QueryPartitionEventsRequest) ProtoMessage() {}
 
 func (x *QueryPartitionEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[10]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1047,7 +1149,7 @@ func (x *QueryPartitionEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryPartitionEventsRequest.ProtoReflect.Descriptor instead.
 func (*QueryPartitionEventsRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{10}
+	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *QueryPartitionEventsRequest) GetPartitionId() string {
@@ -1075,7 +1177,7 @@ type QueryPartitionEventsResponse struct {
 
 func (x *QueryPartitionEventsResponse) Reset() {
 	*x = QueryPartitionEventsResponse{}
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[11]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1087,7 +1189,7 @@ func (x *QueryPartitionEventsResponse) String() string {
 func (*QueryPartitionEventsResponse) ProtoMessage() {}
 
 func (x *QueryPartitionEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[11]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1100,7 +1202,7 @@ func (x *QueryPartitionEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryPartitionEventsResponse.ProtoReflect.Descriptor instead.
 func (*QueryPartitionEventsResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{11}
+	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *QueryPartitionEventsResponse) GetEvents() []*AuditEntry {
@@ -1124,14 +1226,16 @@ type ExportPartitionEventsRequest struct {
 	PartitionId string       `protobuf:"bytes,1,opt,name=partitionId,proto3" json:"partitionId,omitempty"`
 	Filter      *AuditFilter `protobuf:"bytes,2,opt,name=filter,proto3" json:"filter,omitempty"`
 	// The encoding of data: "json" or "csv".
-	Format        string `protobuf:"bytes,3,opt,name=format,proto3" json:"format,omitempty"`
+	Format string `protobuf:"bytes,3,opt,name=format,proto3" json:"format,omitempty"`
+	// part continues an export released in parts, as on ExportEventsRequest.
+	Part          *ExportPart `protobuf:"bytes,4,opt,name=part,proto3" json:"part,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ExportPartitionEventsRequest) Reset() {
 	*x = ExportPartitionEventsRequest{}
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[12]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1143,7 +1247,7 @@ func (x *ExportPartitionEventsRequest) String() string {
 func (*ExportPartitionEventsRequest) ProtoMessage() {}
 
 func (x *ExportPartitionEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[12]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1156,7 +1260,7 @@ func (x *ExportPartitionEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportPartitionEventsRequest.ProtoReflect.Descriptor instead.
 func (*ExportPartitionEventsRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{12}
+	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ExportPartitionEventsRequest) GetPartitionId() string {
@@ -1180,6 +1284,13 @@ func (x *ExportPartitionEventsRequest) GetFormat() string {
 	return ""
 }
 
+func (x *ExportPartitionEventsRequest) GetPart() *ExportPart {
+	if x != nil {
+		return x.Part
+	}
+	return nil
+}
+
 type ExportPartitionEventsResponse struct {
 	state       protoimpl.MessageState `protogen:"open.v1"`
 	Data        []byte                 `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
@@ -1188,14 +1299,16 @@ type ExportPartitionEventsResponse struct {
 	// The signature over manifest.
 	Signature []byte `protobuf:"bytes,4,opt,name=signature,proto3" json:"signature,omitempty"`
 	// The signing key's id.
-	KeyId         string `protobuf:"bytes,5,opt,name=keyId,proto3" json:"keyId,omitempty"`
+	KeyId string `protobuf:"bytes,5,opt,name=keyId,proto3" json:"keyId,omitempty"`
+	// partCount as on ExportEventsResponse.
+	PartCount     uint32 `protobuf:"varint,6,opt,name=partCount,proto3" json:"partCount,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ExportPartitionEventsResponse) Reset() {
 	*x = ExportPartitionEventsResponse{}
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[13]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1207,7 +1320,7 @@ func (x *ExportPartitionEventsResponse) String() string {
 func (*ExportPartitionEventsResponse) ProtoMessage() {}
 
 func (x *ExportPartitionEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[13]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1220,7 +1333,7 @@ func (x *ExportPartitionEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportPartitionEventsResponse.ProtoReflect.Descriptor instead.
 func (*ExportPartitionEventsResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{13}
+	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ExportPartitionEventsResponse) GetData() []byte {
@@ -1258,6 +1371,13 @@ func (x *ExportPartitionEventsResponse) GetKeyId() string {
 	return ""
 }
 
+func (x *ExportPartitionEventsResponse) GetPartCount() uint32 {
+	if x != nil {
+		return x.PartCount
+	}
+	return 0
+}
+
 type VerifyPartitionChainRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The partition whose trail is walked. A partition that does not exist is
@@ -1269,7 +1389,7 @@ type VerifyPartitionChainRequest struct {
 
 func (x *VerifyPartitionChainRequest) Reset() {
 	*x = VerifyPartitionChainRequest{}
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[14]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1281,7 +1401,7 @@ func (x *VerifyPartitionChainRequest) String() string {
 func (*VerifyPartitionChainRequest) ProtoMessage() {}
 
 func (x *VerifyPartitionChainRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[14]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1294,7 +1414,7 @@ func (x *VerifyPartitionChainRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifyPartitionChainRequest.ProtoReflect.Descriptor instead.
 func (*VerifyPartitionChainRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{14}
+	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *VerifyPartitionChainRequest) GetPartitionId() string {
@@ -1317,7 +1437,7 @@ type VerifyPartitionChainResponse struct {
 
 func (x *VerifyPartitionChainResponse) Reset() {
 	*x = VerifyPartitionChainResponse{}
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[15]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1329,7 +1449,7 @@ func (x *VerifyPartitionChainResponse) String() string {
 func (*VerifyPartitionChainResponse) ProtoMessage() {}
 
 func (x *VerifyPartitionChainResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[15]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1342,7 +1462,7 @@ func (x *VerifyPartitionChainResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifyPartitionChainResponse.ProtoReflect.Descriptor instead.
 func (*VerifyPartitionChainResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{15}
+	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *VerifyPartitionChainResponse) GetState() AuditChainState {
@@ -1396,7 +1516,7 @@ type AdmitOperatorCallRequest struct {
 
 func (x *AdmitOperatorCallRequest) Reset() {
 	*x = AdmitOperatorCallRequest{}
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[16]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1408,7 +1528,7 @@ func (x *AdmitOperatorCallRequest) String() string {
 func (*AdmitOperatorCallRequest) ProtoMessage() {}
 
 func (x *AdmitOperatorCallRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[16]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1421,7 +1541,7 @@ func (x *AdmitOperatorCallRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdmitOperatorCallRequest.ProtoReflect.Descriptor instead.
 func (*AdmitOperatorCallRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{16}
+	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *AdmitOperatorCallRequest) GetMemberPartition() string {
@@ -1462,7 +1582,7 @@ type AdmitOperatorCallResponse struct {
 
 func (x *AdmitOperatorCallResponse) Reset() {
 	*x = AdmitOperatorCallResponse{}
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[17]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1474,7 +1594,7 @@ func (x *AdmitOperatorCallResponse) String() string {
 func (*AdmitOperatorCallResponse) ProtoMessage() {}
 
 func (x *AdmitOperatorCallResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[17]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1487,7 +1607,7 @@ func (x *AdmitOperatorCallResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdmitOperatorCallResponse.ProtoReflect.Descriptor instead.
 func (*AdmitOperatorCallResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{17}
+	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *AdmitOperatorCallResponse) GetOperatorSubject() string {
@@ -1509,7 +1629,7 @@ type SignExportManifestRequest struct {
 
 func (x *SignExportManifestRequest) Reset() {
 	*x = SignExportManifestRequest{}
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[18]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1521,7 +1641,7 @@ func (x *SignExportManifestRequest) String() string {
 func (*SignExportManifestRequest) ProtoMessage() {}
 
 func (x *SignExportManifestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[18]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1534,7 +1654,7 @@ func (x *SignExportManifestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignExportManifestRequest.ProtoReflect.Descriptor instead.
 func (*SignExportManifestRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{18}
+	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *SignExportManifestRequest) GetPartitionId() string {
@@ -1564,7 +1684,7 @@ type SignExportManifestResponse struct {
 
 func (x *SignExportManifestResponse) Reset() {
 	*x = SignExportManifestResponse{}
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[19]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1576,7 +1696,7 @@ func (x *SignExportManifestResponse) String() string {
 func (*SignExportManifestResponse) ProtoMessage() {}
 
 func (x *SignExportManifestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_audit_v1_audit_proto_msgTypes[19]
+	mi := &file_contracts_audit_v1_audit_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1589,7 +1709,7 @@ func (x *SignExportManifestResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignExportManifestResponse.ProtoReflect.Descriptor instead.
 func (*SignExportManifestResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{19}
+	return file_contracts_audit_v1_audit_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *SignExportManifestResponse) GetSignature() []byte {
@@ -1686,16 +1806,25 @@ const file_contracts_audit_v1_audit_proto_rawDesc = "" +
 	"\x06filter\x18\x01 \x01(\v2\x1f.contracts.audit.v1.AuditFilterR\x06filter\"c\n" +
 	"\x13QueryEventsResponse\x126\n" +
 	"\x06events\x18\x01 \x03(\v2\x1e.contracts.audit.v1.AuditEntryR\x06events\x12\x14\n" +
-	"\x05total\x18\x02 \x01(\x03R\x05total\"f\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\"\x9a\x01\n" +
 	"\x13ExportEventsRequest\x127\n" +
 	"\x06filter\x18\x01 \x01(\v2\x1f.contracts.audit.v1.AuditFilterR\x06filter\x12\x16\n" +
-	"\x06format\x18\x02 \x01(\tR\x06format\"\x9c\x01\n" +
+	"\x06format\x18\x02 \x01(\tR\x06format\x122\n" +
+	"\x04part\x18\x03 \x01(\v2\x1e.contracts.audit.v1.ExportPartR\x04part\"\x84\x01\n" +
+	"\n" +
+	"ExportPart\x12\x14\n" +
+	"\x05index\x18\x01 \x01(\rR\x05index\x12\x1a\n" +
+	"\bfirstSeq\x18\x02 \x01(\x03R\bfirstSeq\x12\x18\n" +
+	"\alastSeq\x18\x03 \x01(\x03R\alastSeq\x12\x12\n" +
+	"\x04rows\x18\x04 \x01(\x03R\x04rows\x12\x16\n" +
+	"\x06sha256\x18\x05 \x01(\tR\x06sha256\"\xba\x01\n" +
 	"\x14ExportEventsResponse\x12\x12\n" +
 	"\x04data\x18\x01 \x01(\fR\x04data\x12 \n" +
 	"\vcontentType\x18\x02 \x01(\tR\vcontentType\x12\x1a\n" +
 	"\bmanifest\x18\x03 \x01(\fR\bmanifest\x12\x1c\n" +
 	"\tsignature\x18\x04 \x01(\fR\tsignature\x12\x14\n" +
-	"\x05keyId\x18\x05 \x01(\tR\x05keyId\"\x19\n" +
+	"\x05keyId\x18\x05 \x01(\tR\x05keyId\x12\x1c\n" +
+	"\tpartCount\x18\x06 \x01(\rR\tpartCount\"\x19\n" +
 	"\x17VerifyAuditChainRequest\"\x87\x02\n" +
 	"\x18VerifyAuditChainResponse\x129\n" +
 	"\x05state\x18\x01 \x01(\x0e2#.contracts.audit.v1.AuditChainStateR\x05state\x12(\n" +
@@ -1708,17 +1837,19 @@ const file_contracts_audit_v1_audit_proto_rawDesc = "" +
 	"\x06filter\x18\x02 \x01(\v2\x1f.contracts.audit.v1.AuditFilterR\x06filter\"l\n" +
 	"\x1cQueryPartitionEventsResponse\x126\n" +
 	"\x06events\x18\x01 \x03(\v2\x1e.contracts.audit.v1.AuditEntryR\x06events\x12\x14\n" +
-	"\x05total\x18\x02 \x01(\x03R\x05total\"\x97\x01\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\"\xcb\x01\n" +
 	"\x1cExportPartitionEventsRequest\x12&\n" +
 	"\vpartitionId\x18\x01 \x01(\tB\x04ػ\x18\x01R\vpartitionId\x127\n" +
 	"\x06filter\x18\x02 \x01(\v2\x1f.contracts.audit.v1.AuditFilterR\x06filter\x12\x16\n" +
-	"\x06format\x18\x03 \x01(\tR\x06format\"\xa5\x01\n" +
+	"\x06format\x18\x03 \x01(\tR\x06format\x122\n" +
+	"\x04part\x18\x04 \x01(\v2\x1e.contracts.audit.v1.ExportPartR\x04part\"\xc3\x01\n" +
 	"\x1dExportPartitionEventsResponse\x12\x12\n" +
 	"\x04data\x18\x01 \x01(\fR\x04data\x12 \n" +
 	"\vcontentType\x18\x02 \x01(\tR\vcontentType\x12\x1a\n" +
 	"\bmanifest\x18\x03 \x01(\fR\bmanifest\x12\x1c\n" +
 	"\tsignature\x18\x04 \x01(\fR\tsignature\x12\x14\n" +
-	"\x05keyId\x18\x05 \x01(\tR\x05keyId\"E\n" +
+	"\x05keyId\x18\x05 \x01(\tR\x05keyId\x12\x1c\n" +
+	"\tpartCount\x18\x06 \x01(\rR\tpartCount\"E\n" +
 	"\x1bVerifyPartitionChainRequest\x12&\n" +
 	"\vpartitionId\x18\x01 \x01(\tB\x04ػ\x18\x01R\vpartitionId\"\x8b\x02\n" +
 	"\x1cVerifyPartitionChainResponse\x129\n" +
@@ -1772,7 +1903,7 @@ func file_contracts_audit_v1_audit_proto_rawDescGZIP() []byte {
 }
 
 var file_contracts_audit_v1_audit_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_contracts_audit_v1_audit_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
+var file_contracts_audit_v1_audit_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
 var file_contracts_audit_v1_audit_proto_goTypes = []any{
 	(AuditChainState)(0),                  // 0: contracts.audit.v1.AuditChainState
 	(*LogEventRequest)(nil),               // 1: contracts.audit.v1.LogEventRequest
@@ -1782,56 +1913,59 @@ var file_contracts_audit_v1_audit_proto_goTypes = []any{
 	(*QueryEventsRequest)(nil),            // 5: contracts.audit.v1.QueryEventsRequest
 	(*QueryEventsResponse)(nil),           // 6: contracts.audit.v1.QueryEventsResponse
 	(*ExportEventsRequest)(nil),           // 7: contracts.audit.v1.ExportEventsRequest
-	(*ExportEventsResponse)(nil),          // 8: contracts.audit.v1.ExportEventsResponse
-	(*VerifyAuditChainRequest)(nil),       // 9: contracts.audit.v1.VerifyAuditChainRequest
-	(*VerifyAuditChainResponse)(nil),      // 10: contracts.audit.v1.VerifyAuditChainResponse
-	(*QueryPartitionEventsRequest)(nil),   // 11: contracts.audit.v1.QueryPartitionEventsRequest
-	(*QueryPartitionEventsResponse)(nil),  // 12: contracts.audit.v1.QueryPartitionEventsResponse
-	(*ExportPartitionEventsRequest)(nil),  // 13: contracts.audit.v1.ExportPartitionEventsRequest
-	(*ExportPartitionEventsResponse)(nil), // 14: contracts.audit.v1.ExportPartitionEventsResponse
-	(*VerifyPartitionChainRequest)(nil),   // 15: contracts.audit.v1.VerifyPartitionChainRequest
-	(*VerifyPartitionChainResponse)(nil),  // 16: contracts.audit.v1.VerifyPartitionChainResponse
-	(*AdmitOperatorCallRequest)(nil),      // 17: contracts.audit.v1.AdmitOperatorCallRequest
-	(*AdmitOperatorCallResponse)(nil),     // 18: contracts.audit.v1.AdmitOperatorCallResponse
-	(*SignExportManifestRequest)(nil),     // 19: contracts.audit.v1.SignExportManifestRequest
-	(*SignExportManifestResponse)(nil),    // 20: contracts.audit.v1.SignExportManifestResponse
-	nil,                                   // 21: contracts.audit.v1.LogEventRequest.MetadataEntry
-	nil,                                   // 22: contracts.audit.v1.AuditEntry.MetadataEntry
+	(*ExportPart)(nil),                    // 8: contracts.audit.v1.ExportPart
+	(*ExportEventsResponse)(nil),          // 9: contracts.audit.v1.ExportEventsResponse
+	(*VerifyAuditChainRequest)(nil),       // 10: contracts.audit.v1.VerifyAuditChainRequest
+	(*VerifyAuditChainResponse)(nil),      // 11: contracts.audit.v1.VerifyAuditChainResponse
+	(*QueryPartitionEventsRequest)(nil),   // 12: contracts.audit.v1.QueryPartitionEventsRequest
+	(*QueryPartitionEventsResponse)(nil),  // 13: contracts.audit.v1.QueryPartitionEventsResponse
+	(*ExportPartitionEventsRequest)(nil),  // 14: contracts.audit.v1.ExportPartitionEventsRequest
+	(*ExportPartitionEventsResponse)(nil), // 15: contracts.audit.v1.ExportPartitionEventsResponse
+	(*VerifyPartitionChainRequest)(nil),   // 16: contracts.audit.v1.VerifyPartitionChainRequest
+	(*VerifyPartitionChainResponse)(nil),  // 17: contracts.audit.v1.VerifyPartitionChainResponse
+	(*AdmitOperatorCallRequest)(nil),      // 18: contracts.audit.v1.AdmitOperatorCallRequest
+	(*AdmitOperatorCallResponse)(nil),     // 19: contracts.audit.v1.AdmitOperatorCallResponse
+	(*SignExportManifestRequest)(nil),     // 20: contracts.audit.v1.SignExportManifestRequest
+	(*SignExportManifestResponse)(nil),    // 21: contracts.audit.v1.SignExportManifestResponse
+	nil,                                   // 22: contracts.audit.v1.LogEventRequest.MetadataEntry
+	nil,                                   // 23: contracts.audit.v1.AuditEntry.MetadataEntry
 }
 var file_contracts_audit_v1_audit_proto_depIdxs = []int32{
-	21, // 0: contracts.audit.v1.LogEventRequest.metadata:type_name -> contracts.audit.v1.LogEventRequest.MetadataEntry
-	22, // 1: contracts.audit.v1.AuditEntry.metadata:type_name -> contracts.audit.v1.AuditEntry.MetadataEntry
+	22, // 0: contracts.audit.v1.LogEventRequest.metadata:type_name -> contracts.audit.v1.LogEventRequest.MetadataEntry
+	23, // 1: contracts.audit.v1.AuditEntry.metadata:type_name -> contracts.audit.v1.AuditEntry.MetadataEntry
 	3,  // 2: contracts.audit.v1.QueryEventsRequest.filter:type_name -> contracts.audit.v1.AuditFilter
 	4,  // 3: contracts.audit.v1.QueryEventsResponse.events:type_name -> contracts.audit.v1.AuditEntry
 	3,  // 4: contracts.audit.v1.ExportEventsRequest.filter:type_name -> contracts.audit.v1.AuditFilter
-	0,  // 5: contracts.audit.v1.VerifyAuditChainResponse.state:type_name -> contracts.audit.v1.AuditChainState
-	3,  // 6: contracts.audit.v1.QueryPartitionEventsRequest.filter:type_name -> contracts.audit.v1.AuditFilter
-	4,  // 7: contracts.audit.v1.QueryPartitionEventsResponse.events:type_name -> contracts.audit.v1.AuditEntry
-	3,  // 8: contracts.audit.v1.ExportPartitionEventsRequest.filter:type_name -> contracts.audit.v1.AuditFilter
-	0,  // 9: contracts.audit.v1.VerifyPartitionChainResponse.state:type_name -> contracts.audit.v1.AuditChainState
-	1,  // 10: contracts.audit.v1.AuditService.LogEvent:input_type -> contracts.audit.v1.LogEventRequest
-	5,  // 11: contracts.audit.v1.AuditService.QueryEvents:input_type -> contracts.audit.v1.QueryEventsRequest
-	7,  // 12: contracts.audit.v1.AuditService.ExportEvents:input_type -> contracts.audit.v1.ExportEventsRequest
-	9,  // 13: contracts.audit.v1.AuditService.VerifyAuditChain:input_type -> contracts.audit.v1.VerifyAuditChainRequest
-	11, // 14: contracts.audit.v1.AuditService.QueryPartitionEvents:input_type -> contracts.audit.v1.QueryPartitionEventsRequest
-	13, // 15: contracts.audit.v1.AuditService.ExportPartitionEvents:input_type -> contracts.audit.v1.ExportPartitionEventsRequest
-	15, // 16: contracts.audit.v1.AuditService.VerifyPartitionChain:input_type -> contracts.audit.v1.VerifyPartitionChainRequest
-	17, // 17: contracts.audit.v1.AuditService.AdmitOperatorCall:input_type -> contracts.audit.v1.AdmitOperatorCallRequest
-	19, // 18: contracts.audit.v1.AuditService.SignExportManifest:input_type -> contracts.audit.v1.SignExportManifestRequest
-	2,  // 19: contracts.audit.v1.AuditService.LogEvent:output_type -> contracts.audit.v1.LogEventResponse
-	6,  // 20: contracts.audit.v1.AuditService.QueryEvents:output_type -> contracts.audit.v1.QueryEventsResponse
-	8,  // 21: contracts.audit.v1.AuditService.ExportEvents:output_type -> contracts.audit.v1.ExportEventsResponse
-	10, // 22: contracts.audit.v1.AuditService.VerifyAuditChain:output_type -> contracts.audit.v1.VerifyAuditChainResponse
-	12, // 23: contracts.audit.v1.AuditService.QueryPartitionEvents:output_type -> contracts.audit.v1.QueryPartitionEventsResponse
-	14, // 24: contracts.audit.v1.AuditService.ExportPartitionEvents:output_type -> contracts.audit.v1.ExportPartitionEventsResponse
-	16, // 25: contracts.audit.v1.AuditService.VerifyPartitionChain:output_type -> contracts.audit.v1.VerifyPartitionChainResponse
-	18, // 26: contracts.audit.v1.AuditService.AdmitOperatorCall:output_type -> contracts.audit.v1.AdmitOperatorCallResponse
-	20, // 27: contracts.audit.v1.AuditService.SignExportManifest:output_type -> contracts.audit.v1.SignExportManifestResponse
-	19, // [19:28] is the sub-list for method output_type
-	10, // [10:19] is the sub-list for method input_type
-	10, // [10:10] is the sub-list for extension type_name
-	10, // [10:10] is the sub-list for extension extendee
-	0,  // [0:10] is the sub-list for field type_name
+	8,  // 5: contracts.audit.v1.ExportEventsRequest.part:type_name -> contracts.audit.v1.ExportPart
+	0,  // 6: contracts.audit.v1.VerifyAuditChainResponse.state:type_name -> contracts.audit.v1.AuditChainState
+	3,  // 7: contracts.audit.v1.QueryPartitionEventsRequest.filter:type_name -> contracts.audit.v1.AuditFilter
+	4,  // 8: contracts.audit.v1.QueryPartitionEventsResponse.events:type_name -> contracts.audit.v1.AuditEntry
+	3,  // 9: contracts.audit.v1.ExportPartitionEventsRequest.filter:type_name -> contracts.audit.v1.AuditFilter
+	8,  // 10: contracts.audit.v1.ExportPartitionEventsRequest.part:type_name -> contracts.audit.v1.ExportPart
+	0,  // 11: contracts.audit.v1.VerifyPartitionChainResponse.state:type_name -> contracts.audit.v1.AuditChainState
+	1,  // 12: contracts.audit.v1.AuditService.LogEvent:input_type -> contracts.audit.v1.LogEventRequest
+	5,  // 13: contracts.audit.v1.AuditService.QueryEvents:input_type -> contracts.audit.v1.QueryEventsRequest
+	7,  // 14: contracts.audit.v1.AuditService.ExportEvents:input_type -> contracts.audit.v1.ExportEventsRequest
+	10, // 15: contracts.audit.v1.AuditService.VerifyAuditChain:input_type -> contracts.audit.v1.VerifyAuditChainRequest
+	12, // 16: contracts.audit.v1.AuditService.QueryPartitionEvents:input_type -> contracts.audit.v1.QueryPartitionEventsRequest
+	14, // 17: contracts.audit.v1.AuditService.ExportPartitionEvents:input_type -> contracts.audit.v1.ExportPartitionEventsRequest
+	16, // 18: contracts.audit.v1.AuditService.VerifyPartitionChain:input_type -> contracts.audit.v1.VerifyPartitionChainRequest
+	18, // 19: contracts.audit.v1.AuditService.AdmitOperatorCall:input_type -> contracts.audit.v1.AdmitOperatorCallRequest
+	20, // 20: contracts.audit.v1.AuditService.SignExportManifest:input_type -> contracts.audit.v1.SignExportManifestRequest
+	2,  // 21: contracts.audit.v1.AuditService.LogEvent:output_type -> contracts.audit.v1.LogEventResponse
+	6,  // 22: contracts.audit.v1.AuditService.QueryEvents:output_type -> contracts.audit.v1.QueryEventsResponse
+	9,  // 23: contracts.audit.v1.AuditService.ExportEvents:output_type -> contracts.audit.v1.ExportEventsResponse
+	11, // 24: contracts.audit.v1.AuditService.VerifyAuditChain:output_type -> contracts.audit.v1.VerifyAuditChainResponse
+	13, // 25: contracts.audit.v1.AuditService.QueryPartitionEvents:output_type -> contracts.audit.v1.QueryPartitionEventsResponse
+	15, // 26: contracts.audit.v1.AuditService.ExportPartitionEvents:output_type -> contracts.audit.v1.ExportPartitionEventsResponse
+	17, // 27: contracts.audit.v1.AuditService.VerifyPartitionChain:output_type -> contracts.audit.v1.VerifyPartitionChainResponse
+	19, // 28: contracts.audit.v1.AuditService.AdmitOperatorCall:output_type -> contracts.audit.v1.AdmitOperatorCallResponse
+	21, // 29: contracts.audit.v1.AuditService.SignExportManifest:output_type -> contracts.audit.v1.SignExportManifestResponse
+	21, // [21:30] is the sub-list for method output_type
+	12, // [12:21] is the sub-list for method input_type
+	12, // [12:12] is the sub-list for extension type_name
+	12, // [12:12] is the sub-list for extension extendee
+	0,  // [0:12] is the sub-list for field type_name
 }
 
 func init() { file_contracts_audit_v1_audit_proto_init() }
@@ -1845,7 +1979,7 @@ func file_contracts_audit_v1_audit_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_contracts_audit_v1_audit_proto_rawDesc), len(file_contracts_audit_v1_audit_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   22,
+			NumMessages:   23,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
