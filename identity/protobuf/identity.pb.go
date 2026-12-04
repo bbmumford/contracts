@@ -92,10 +92,14 @@ func (PartitionState) EnumDescriptor() ([]byte, []int) {
 // display name; a role grant is one opaque role edge a subject holds. Partition and
 // subject are the proved caller's, never a request field.
 type Membership struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	PartitionId   string                 `protobuf:"bytes,1,opt,name=partitionId,proto3" json:"partitionId,omitempty"`
-	SubjectId     string                 `protobuf:"bytes,2,opt,name=subjectId,proto3" json:"subjectId,omitempty"`
-	Status        string                 `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"` // consumer-defined; opaque here
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	PartitionId string                 `protobuf:"bytes,1,opt,name=partitionId,proto3" json:"partitionId,omitempty"`
+	SubjectId   string                 `protobuf:"bytes,2,opt,name=subjectId,proto3" json:"subjectId,omitempty"`
+	Status      string                 `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"` // consumer-defined; opaque here
+	// The name the partition's registry entry holds, for a list the member
+	// reads (ListSubjectPartitions); empty for an unnamed partition or one
+	// whose name could not be read, which the reader shows by its id.
+	PartitionName string `protobuf:"bytes,4,opt,name=partitionName,proto3" json:"partitionName,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -147,6 +151,13 @@ func (x *Membership) GetSubjectId() string {
 func (x *Membership) GetStatus() string {
 	if x != nil {
 		return x.Status
+	}
+	return ""
+}
+
+func (x *Membership) GetPartitionName() string {
+	if x != nil {
+		return x.PartitionName
 	}
 	return ""
 }
@@ -10970,12 +10981,13 @@ var File_contracts_identity_v1_identity_proto protoreflect.FileDescriptor
 
 const file_contracts_identity_v1_identity_proto_rawDesc = "" +
 	"\n" +
-	"$contracts/identity/v1/identity.proto\x12\x15contracts.identity.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\"contracts/options/v1/options.proto\x1a.contracts/identity/v1/resolve_membership.proto\"j\n" +
+	"$contracts/identity/v1/identity.proto\x12\x15contracts.identity.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\"contracts/options/v1/options.proto\x1a.contracts/identity/v1/resolve_membership.proto\"\x90\x01\n" +
 	"\n" +
 	"Membership\x12&\n" +
 	"\vpartitionId\x18\x01 \x01(\tB\x04ػ\x18\x01R\vpartitionId\x12\x1c\n" +
 	"\tsubjectId\x18\x02 \x01(\tR\tsubjectId\x12\x16\n" +
-	"\x06status\x18\x03 \x01(\tR\x06status\"\xc2\x01\n" +
+	"\x06status\x18\x03 \x01(\tR\x06status\x12$\n" +
+	"\rpartitionName\x18\x04 \x01(\tR\rpartitionName\"\xc2\x01\n" +
 	"\n" +
 	"Invitation\x12\"\n" +
 	"\finvitationId\x18\x01 \x01(\tR\finvitationId\x12&\n" +

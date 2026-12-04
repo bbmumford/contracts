@@ -592,6 +592,10 @@ message Membership {
   string partitionId = 1 [(contracts.options.v1.caller) = CALLER_PARTITION];
   string subjectId   = 2;
   string status       = 3; // consumer-defined; opaque here
+  // The name the partition's registry entry holds, for a list the member
+  // reads (ListSubjectPartitions); empty for an unnamed partition or one
+  // whose name could not be read, which the reader shows by its id.
+  string partitionName = 4;
 }
 
 message Invitation {
