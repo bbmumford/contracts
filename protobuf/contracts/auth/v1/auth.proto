@@ -1268,6 +1268,9 @@ message SwitchPartitionResponse {
   bool secondFactorRequired = 9;
   bool secondFactorEnrolment = 10;
   string accessDenied = 11;
+  // The token that continues a switch stopped for a second factor, at
+  // VerifySecondFactor or the enrolment operations.
+  string secondFactorToken = 12;
 }
 
 
@@ -1874,8 +1877,14 @@ message DescribeCallerRequest {}
 
 // SwitchSessionRequest names the partition the caller's own session moves to;
 // the session is the proved caller's, so the request names no session.
+// nativeReturn, codeChallenge (S256) and deviceId are where a switch stopped for
+// a second factor continues, as a native sign-in start takes them: the step
+// returns there with a one-time code bound to the challenge.
 message SwitchSessionRequest {
   string targetPartitionId = 1;
+  string nativeReturn      = 2;
+  string codeChallenge     = 3;
+  string deviceId          = 4;
 }
 
 // SwitchSessionResponse is the native session minted in the partition: its public
@@ -1894,6 +1903,9 @@ message SwitchSessionResponse {
   bool   secondFactorRequired        = 8;
   bool   secondFactorEnrolment       = 9;
   string accessDenied                = 10;
+  // The token that continues a switch stopped for a second factor at the
+  // sign-in page's step, when the request named its native return and challenge.
+  string secondFactorToken           = 11;
 }
 
 // DescribeCallerResponse is the proved caller as the serving endpoint knows it

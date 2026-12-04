@@ -4302,8 +4302,11 @@ type SwitchPartitionResponse struct {
 	SecondFactorRequired  bool                   `protobuf:"varint,9,opt,name=secondFactorRequired,proto3" json:"secondFactorRequired,omitempty"`
 	SecondFactorEnrolment bool                   `protobuf:"varint,10,opt,name=secondFactorEnrolment,proto3" json:"secondFactorEnrolment,omitempty"`
 	AccessDenied          string                 `protobuf:"bytes,11,opt,name=accessDenied,proto3" json:"accessDenied,omitempty"`
-	unknownFields         protoimpl.UnknownFields
-	sizeCache             protoimpl.SizeCache
+	// The token that continues a switch stopped for a second factor, at
+	// VerifySecondFactor or the enrolment operations.
+	SecondFactorToken string `protobuf:"bytes,12,opt,name=secondFactorToken,proto3" json:"secondFactorToken,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *SwitchPartitionResponse) Reset() {
@@ -4409,6 +4412,13 @@ func (x *SwitchPartitionResponse) GetSecondFactorEnrolment() bool {
 func (x *SwitchPartitionResponse) GetAccessDenied() string {
 	if x != nil {
 		return x.AccessDenied
+	}
+	return ""
+}
+
+func (x *SwitchPartitionResponse) GetSecondFactorToken() string {
+	if x != nil {
+		return x.SecondFactorToken
 	}
 	return ""
 }
@@ -9084,9 +9094,15 @@ func (*DescribeCallerRequest) Descriptor() ([]byte, []int) {
 
 // SwitchSessionRequest names the partition the caller's own session moves to;
 // the session is the proved caller's, so the request names no session.
+// nativeReturn, codeChallenge (S256) and deviceId are where a switch stopped for
+// a second factor continues, as a native sign-in start takes them: the step
+// returns there with a one-time code bound to the challenge.
 type SwitchSessionRequest struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	TargetPartitionId string                 `protobuf:"bytes,1,opt,name=targetPartitionId,proto3" json:"targetPartitionId,omitempty"`
+	NativeReturn      string                 `protobuf:"bytes,2,opt,name=nativeReturn,proto3" json:"nativeReturn,omitempty"`
+	CodeChallenge     string                 `protobuf:"bytes,3,opt,name=codeChallenge,proto3" json:"codeChallenge,omitempty"`
+	DeviceId          string                 `protobuf:"bytes,4,opt,name=deviceId,proto3" json:"deviceId,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -9128,6 +9144,27 @@ func (x *SwitchSessionRequest) GetTargetPartitionId() string {
 	return ""
 }
 
+func (x *SwitchSessionRequest) GetNativeReturn() string {
+	if x != nil {
+		return x.NativeReturn
+	}
+	return ""
+}
+
+func (x *SwitchSessionRequest) GetCodeChallenge() string {
+	if x != nil {
+		return x.CodeChallenge
+	}
+	return ""
+}
+
+func (x *SwitchSessionRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
 // SwitchSessionResponse is the native session minted in the partition: its public
 // handle, its deadline and the token pair the app presents from now on, never the
 // session key. secondFactorRequired and secondFactorEnrolment are set, with no
@@ -9145,8 +9182,11 @@ type SwitchSessionResponse struct {
 	SecondFactorRequired  bool                   `protobuf:"varint,8,opt,name=secondFactorRequired,proto3" json:"secondFactorRequired,omitempty"`
 	SecondFactorEnrolment bool                   `protobuf:"varint,9,opt,name=secondFactorEnrolment,proto3" json:"secondFactorEnrolment,omitempty"`
 	AccessDenied          string                 `protobuf:"bytes,10,opt,name=accessDenied,proto3" json:"accessDenied,omitempty"`
-	unknownFields         protoimpl.UnknownFields
-	sizeCache             protoimpl.SizeCache
+	// The token that continues a switch stopped for a second factor at the
+	// sign-in page's step, when the request named its native return and challenge.
+	SecondFactorToken string `protobuf:"bytes,11,opt,name=secondFactorToken,proto3" json:"secondFactorToken,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *SwitchSessionResponse) Reset() {
@@ -9245,6 +9285,13 @@ func (x *SwitchSessionResponse) GetSecondFactorEnrolment() bool {
 func (x *SwitchSessionResponse) GetAccessDenied() string {
 	if x != nil {
 		return x.AccessDenied
+	}
+	return ""
+}
+
+func (x *SwitchSessionResponse) GetSecondFactorToken() string {
+	if x != nil {
+		return x.SecondFactorToken
 	}
 	return ""
 }
@@ -9835,7 +9882,7 @@ const file_contracts_auth_v1_auth_proto_rawDesc = "" +
 	"\tsessionId\x18\x01 \x01(\tB\x04ػ\x18\x03R\tsessionId\x12,\n" +
 	"\x11targetPartitionId\x18\x02 \x01(\tR\x11targetPartitionId\x12 \n" +
 	"\bclientIp\x18\x03 \x01(\tB\x04ػ\x18\x04R\bclientIp\x12\x10\n" +
-	"\x03app\x18\x04 \x01(\tR\x03app\"\xbd\x03\n" +
+	"\x03app\x18\x04 \x01(\tR\x03app\"\xeb\x03\n" +
 	"\x17SwitchPartitionResponse\x12\x1c\n" +
 	"\tsessionId\x18\x01 \x01(\tR\tsessionId\x12\x18\n" +
 	"\asubject\x18\x02 \x01(\tR\asubject\x12 \n" +
@@ -9848,7 +9895,8 @@ const file_contracts_auth_v1_auth_proto_rawDesc = "" +
 	"\x14secondFactorRequired\x18\t \x01(\bR\x14secondFactorRequired\x124\n" +
 	"\x15secondFactorEnrolment\x18\n" +
 	" \x01(\bR\x15secondFactorEnrolment\x12\"\n" +
-	"\faccessDenied\x18\v \x01(\tR\faccessDenied\"\xa3\x01\n" +
+	"\faccessDenied\x18\v \x01(\tR\faccessDenied\x12,\n" +
+	"\x11secondFactorToken\x18\f \x01(\tR\x11secondFactorToken\"\xa3\x01\n" +
 	"\x19ExchangeNativeCodeRequest\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12\x1a\n" +
 	"\bredirect\x18\x02 \x01(\tR\bredirect\x12\"\n" +
@@ -10187,9 +10235,12 @@ const file_contracts_auth_v1_auth_proto_rawDesc = "" +
 	"\x15SwitchContextResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x14\n" +
 	"\x05error\x18\x02 \x01(\tR\x05error\"\x17\n" +
-	"\x15DescribeCallerRequest\"D\n" +
+	"\x15DescribeCallerRequest\"\xaa\x01\n" +
 	"\x14SwitchSessionRequest\x12,\n" +
-	"\x11targetPartitionId\x18\x01 \x01(\tR\x11targetPartitionId\"\xa9\x03\n" +
+	"\x11targetPartitionId\x18\x01 \x01(\tR\x11targetPartitionId\x12\"\n" +
+	"\fnativeReturn\x18\x02 \x01(\tR\fnativeReturn\x12$\n" +
+	"\rcodeChallenge\x18\x03 \x01(\tR\rcodeChallenge\x12\x1a\n" +
+	"\bdeviceId\x18\x04 \x01(\tR\bdeviceId\"\xd7\x03\n" +
 	"\x15SwitchSessionResponse\x12 \n" +
 	"\vpartitionId\x18\x01 \x01(\tR\vpartitionId\x12$\n" +
 	"\rsessionHandle\x18\x02 \x01(\tR\rsessionHandle\x128\n" +
@@ -10201,7 +10252,8 @@ const file_contracts_auth_v1_auth_proto_rawDesc = "" +
 	"\x14secondFactorRequired\x18\b \x01(\bR\x14secondFactorRequired\x124\n" +
 	"\x15secondFactorEnrolment\x18\t \x01(\bR\x15secondFactorEnrolment\x12\"\n" +
 	"\faccessDenied\x18\n" +
-	" \x01(\tR\faccessDenied\"\xc2\x03\n" +
+	" \x01(\tR\faccessDenied\x12,\n" +
+	"\x11secondFactorToken\x18\v \x01(\tR\x11secondFactorToken\"\xc2\x03\n" +
 	"\x16DescribeCallerResponse\x12\x18\n" +
 	"\asubject\x18\x01 \x01(\tR\asubject\x12 \n" +
 	"\vpartitionId\x18\x02 \x01(\tR\vpartitionId\x12\x1c\n" +
