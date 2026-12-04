@@ -69,16 +69,6 @@ service AuditService {
   // principal, never by the person.
   rpc AdmitOperatorCall(AdmitOperatorCallRequest) returns (AdmitOperatorCallResponse) {
   }
-
-  // ========== Signing hop ==========
-
-  // Sign an export manifest with the named partition's root, for a control
-  // principal holding the signing capability; each signature is recorded in
-  // the control trail. Served only where that root's custody is, so an
-  // exporting host that holds no custody asks the one that does and never sees
-  // the key.
-  rpc SignExportManifest(SignExportManifestRequest) returns (SignExportManifestResponse) {
-  }
 }
 
 // ========== Write ==========
@@ -385,19 +375,3 @@ message AdmitOperatorCallResponse {
   string operatorSubject = 1;
 }
 
-// ========== Signing hop ==========
-
-message SignExportManifestRequest {
-  // The partition whose root signs.
-  string partitionId = 1 [(contracts.options.v1.caller) = CALLER_PARTITION];
-  // The canonical manifest the exporting host computed.
-  bytes manifest = 2;
-}
-
-message SignExportManifestResponse {
-  bytes signature = 1;
-  string keyId = 2;
-  // The generation of the partition root that signed, so a verifier can refuse
-  // a revoked, expired or rolled-back root.
-  int64 generation = 3;
-}
