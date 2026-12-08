@@ -20,8 +20,10 @@ func TestEachFQNNamesADeclaredOperationUnderTheDeviceDomain(t *testing.T) {
 		t.Fatal("DeviceService is not declared")
 	}
 	fqns := map[string]string{
-		"ApplyBillingHold":  FQNApplyBillingHold,
-		"CheckDeviceAccess": FQNCheckDeviceAccess,
+		"ApplyBillingHold":   FQNApplyBillingHold,
+		"CheckDeviceAccess":  FQNCheckDeviceAccess,
+		"SetDeviceAllowance": FQNSetDeviceAllowance,
+		"AssignDevice":       FQNAssignDevice,
 	}
 	if s.Methods().Len() != len(fqns) {
 		t.Fatalf("DeviceService declares %d methods, want the %d these constants name", s.Methods().Len(), len(fqns))

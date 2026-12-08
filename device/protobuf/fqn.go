@@ -21,3 +21,14 @@ const FQNApplyBillingHold = "orbtr.device.ApplyBillingHold"
 // it carries no capability: the serving declaration names the device write
 // capability it admits on.
 const FQNCheckDeviceAccess = "orbtr.device.CheckDeviceAccess"
+
+// FQNSetDeviceAllowance is the name under which the device domain registers
+// SetDeviceAllowance, read from here by the serving declaration and by every
+// dialling writer (a person's page, a flow step, a plugin) for the reason
+// FQNApplyBillingHold is.
+const FQNSetDeviceAllowance = "orbtr.device.SetDeviceAllowance"
+
+// FQNAssignDevice is the name under which the device domain registers
+// AssignDevice, read from here by both sides for the reason FQNApplyBillingHold
+// is.
+const FQNAssignDevice = "orbtr.device.AssignDevice"

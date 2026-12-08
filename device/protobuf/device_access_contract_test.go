@@ -87,13 +87,14 @@ func TestTheAccessRequestNamesDevicesTargetsTheOperationItsBodyItsSourceAndNoPar
 	}
 }
 
-// A source is a reference only: the serving endpoint reads the holder and the
-// requester from server rows, so a field beyond the kind and the id would be a
-// value the caller writes and the allowance leg would be asked to trust.
-func TestADispatchSourceIsAKindAndAnIdOnly(t *testing.T) {
+// A source is a reference only: the serving endpoint reads the holder, the
+// requester and the acting assistant from server rows, so a field beyond the
+// kind, the id and a turn's own id would be a value the caller writes and the
+// allowance leg would be asked to trust.
+func TestADispatchSourceIsAKindAnIdAndATurnOnly(t *testing.T) {
 	md := (&DispatchSource{}).ProtoReflect().Descriptor()
-	if md.FullName() != "orbtr.device.v1.DispatchSource" || md.Fields().Len() != 2 {
-		t.Fatalf("source is %s with %d fields, want orbtr.device.v1.DispatchSource with kind and id", md.FullName(), md.Fields().Len())
+	if md.FullName() != "orbtr.device.v1.DispatchSource" || md.Fields().Len() != 3 {
+		t.Fatalf("source is %s with %d fields, want orbtr.device.v1.DispatchSource with kind, id and turnId", md.FullName(), md.Fields().Len())
 	}
 	k := md.Fields().ByName("kind")
 	if k == nil || k.Number() != 1 || k.Kind() != protoreflect.EnumKind || k.Enum().FullName() != "orbtr.device.v1.DispatchSourceKind" {
@@ -102,6 +103,10 @@ func TestADispatchSourceIsAKindAndAnIdOnly(t *testing.T) {
 	id := md.Fields().ByName("id")
 	if id == nil || id.Number() != 2 || id.Kind() != protoreflect.StringKind || id.Cardinality() == protoreflect.Repeated {
 		t.Fatalf("id = %v, want string id = 2", id)
+	}
+	turn := md.Fields().ByName("turnId")
+	if turn == nil || turn.Number() != 3 || turn.Kind() != protoreflect.StringKind || turn.Cardinality() == protoreflect.Repeated || turn.JSONName() != "turnId" {
+		t.Fatalf("turnId = %v, want string turnId = 3 under its own name", turn)
 	}
 	ev := k.Enum().Values()
 	for n, want := range map[protoreflect.Name]protoreflect.EnumNumber{
@@ -204,6 +209,8 @@ func TestTheAccessCommentsStateWhoAsksAndWhatIsHeld(t *testing.T) {
 			"turn's conversation", "flow run", "subject leg judges", "reference only", "server rows",
 			"nothing the caller writes here decides who holds the allowance"}},
 		{"", `^message DispatchSource \{`, []string{"kind and id"}},
+		{"message DispatchSource {", `^string turnId = 3;`, []string{
+			"acting assistant", "turn's own record", "A turn naming none, and a run naming one, refuses the call"}},
 		{"", `^message CheckDeviceAccessResponse \{`, []string{
 			"admits every device the request named", "refusal is the call's error", "allowance leg", "subject leg"}},
 		{"", `^message DeviceAllowanceDecision \{`, []string{"records the job under authority", "asks the consent"}},

@@ -1,0 +1,103 @@
+syntax = "proto3";
+
+package orbtr.dispatchsource.v1;
+
+option go_package = "github.com/bbmumford/contracts/dispatchsource/protobuf;protobuf";
+
+// DispatchSourceService declares the two reads the device domain's endpoint
+// dials into the AI product: the source of a device dispatch (what the
+// partition's own rows say about a turn in a conversation or a flow run), and
+// whether a subject may administer an allowance holder. The
+// AI endpoint that composes both the conversation store and the flow run store
+// serves it; the device domain's allowance leg reads it at dispatch and judges
+// nothing the dispatch itself says about its holder, requester or assistant.
+service DispatchSourceService {
+  // Answer the facts of one dispatch source in the partition the request names.
+  //
+  // Dialled by the device domain's endpoint over the mesh as a control-plane
+  // service holding orbtr.control:dispatchsource.read; the partition rides on
+  // the request and only that partition's rows are read. A source the partition
+  // does not carry, a turn whose own record names no acting assistant, and a
+  // row that cannot be read each refuse: the caller then refuses the dispatch,
+  // since a holder that could not be read might be the one it falls under.
+  rpc GetDispatchSourceFacts(GetDispatchSourceFactsRequest) returns (GetDispatchSourceFactsResponse) {
+  }
+
+  // Answer whether a subject may administer one allowance holder in the
+  // partition the request names: update at a Space, assistants.configure on
+  // an assistant, update on a flow, judged as the AI product judges its own
+  // writes of that holder. Dialled by the device domain's endpoint, under the
+  // same control capability, before it writes the holder's allowance. A
+  // holder kind outside the three, or a judge that cannot answer, refuses.
+  rpc GetHolderAuthority(GetHolderAuthorityRequest) returns (GetHolderAuthorityResponse) {
+  }
+}
+
+// DispatchSourceKind is what a device dispatch comes from.
+enum DispatchSourceKind {
+  DISPATCH_SOURCE_KIND_UNSPECIFIED = 0;
+  DISPATCH_SOURCE_KIND_TURN = 1;
+  DISPATCH_SOURCE_KIND_RUN = 2;
+}
+
+// GetDispatchSourceFactsRequest names the source: a turn by its conversation
+// and the turn itself, or a run by its run.
+message GetDispatchSourceFactsRequest {
+  DispatchSourceKind kind = 1;
+  string id = 2;
+  string turnId = 3;
+  // The partition whose rows are read: the dispatch's own, as the device
+  // domain's call carries it.
+  string partitionId = 4;
+}
+
+// DispatchSourceHolder is one allowance holder a source falls under.
+message DispatchSourceHolder {
+  // "space", "assistant" or "flow", as the approval library names a holder.
+  string kind = 1;
+  string id = 2;
+}
+
+// GetDispatchSourceFactsResponse is the source's facts, read from the rows
+// now. The request's reference is echoed, so a caller refuses an answer for
+// another source.
+message GetDispatchSourceFactsResponse {
+  DispatchSourceKind kind = 1;
+  string id = 2;
+  string turnId = 3;
+  // Every holder the source falls under, most specific first: a run's flow,
+  // or a turn's acting assistant, then the Spaces of the source's chain from
+  // the innermost Space outward.
+  repeated DispatchSourceHolder holders = 4;
+  // A turn's conversation creator; for a run, the person whose own act
+  // started it, "" when no person did.
+  string requester = 5;
+  // A run's fire principal, the actor of the jobs the run creates.
+  string firePrincipal = 6;
+  // A run a delegation started.
+  bool delegated = 7;
+  // The acting assistant: a turn's, from the turn's own record.
+  string assistant = 8;
+  // A turn's conversation not closed or deleted; a run pending, running or
+  // paused.
+  bool open = 9;
+  // A Space on the source's chain frozen or pending deletion.
+  bool chainHeld = 10;
+  // The Space a turn's conversation is governed in or a run is homed in.
+  string homeSpace = 11;
+}
+
+// GetHolderAuthorityRequest names the partition, the subject writing an
+// allowance, and the holder whose allowance it is.
+message GetHolderAuthorityRequest {
+  string partitionId = 1;
+  string subject = 2;
+  DispatchSourceHolder holder = 3;
+}
+
+// GetHolderAuthorityResponse echoes the holder, so a caller refuses an answer
+// for another holder, and says whether the subject administers it.
+message GetHolderAuthorityResponse {
+  DispatchSourceHolder holder = 1;
+  bool administers = 2;
+}

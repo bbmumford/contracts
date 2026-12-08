@@ -94,6 +94,23 @@ service DeviceService {
   // admitted answers the empty response.
   rpc CheckDeviceAccess(CheckDeviceAccessRequest) returns (CheckDeviceAccessResponse) {
   }
+
+  // SetDeviceAllowance writes one holder's allowance in the caller's sealed
+  // partition at the revision after expectedRevision, the revision the writer
+  // read (0 for none yet), and answers the revision written. The operation
+  // admits a sealed member; whether the caller may write that holder's
+  // allowance is the serving domain's writer judge's (update at the Space,
+  // assistants.configure on the assistant, update on the flow), and a
+  // computer-use level above none also needs the grant-sign verb. A stale
+  // expectedRevision is refused.
+  rpc SetDeviceAllowance(SetDeviceAllowanceRequest) returns (SetDeviceAllowanceResponse) {
+  }
+
+  // AssignDevice puts a device on the first rung of a subject's ladder when
+  // assigned is true and removes that assignment when it is false. The caller
+  // needs the device family's write verb on that device.
+  rpc AssignDevice(AssignDeviceRequest) returns (AssignDeviceResponse) {
+  }
 }
 
 // ApplyBillingHoldRequest carries the partition it acts on and the direction
@@ -163,6 +180,11 @@ message DispatchSource {
   // run's. An unspecified kind or an empty id refuses the call.
   DispatchSourceKind kind = 1;
   string id = 2;
+  // The turn a DISPATCH_SOURCE_KIND_TURN source is, within its conversation:
+  // the serving endpoint reads the acting assistant from that turn's own
+  // record, since a conversation may change assistant between turns. A turn
+  // naming none, and a run naming one, refuses the call.
+  string turnId = 3;
 }
 
 // DispatchSourceKind is what a device call comes from.
@@ -227,4 +249,49 @@ message DeviceAllowanceConsent {
   int32 rung = 5;
   // The granted approval the prompt names, empty for an act that needs none.
   string approvalId = 6;
+}
+
+// SetDeviceAllowanceRequest is one holder's whole allowance: the listing
+// replaces the one stored.
+message SetDeviceAllowanceRequest {
+  // The holder's kind ("space", "assistant" or "flow") and id.
+  string holderKind = 1;
+  string holderId = 2;
+  // The device operations the holder's sources may run, each once.
+  repeated DeviceAllowanceSkill skills = 3;
+  // The computer-use level: "none", "screen_only", "screen_and_input" or
+  // "recording".
+  string computerUse = 4;
+  // The assistants the allowance admits; empty admits every assistant.
+  repeated string assistants = 5;
+  // The revision the writer read, 0 when the holder has none yet.
+  int64 expectedRevision = 6;
+}
+
+// DeviceAllowanceSkill is one operation an allowance lists.
+message DeviceAllowanceSkill {
+  // The operation's fully qualified name.
+  string operation = 1;
+  // Whether the operation may run on the second rung of the requester's
+  // ladder (a device signed in to by the requester), not only the first.
+  bool secondRung = 2;
+  // The content ids the operation may carry; empty for an operation that
+  // carries none.
+  repeated string content = 3;
+}
+
+// SetDeviceAllowanceResponse answers the revision written.
+message SetDeviceAllowanceResponse {
+  int64 revision = 1;
+}
+
+// AssignDeviceRequest names the device, the subject and the direction.
+message AssignDeviceRequest {
+  string deviceId = 1;
+  string subject = 2;
+  bool assigned = 3;
+}
+
+// AssignDeviceResponse is empty: an answered call is a written assignment.
+message AssignDeviceResponse {
 }

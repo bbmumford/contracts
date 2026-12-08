@@ -300,8 +300,13 @@ type DispatchSource struct {
 	// DISPATCH_SOURCE_KIND_TURN for a turn in a conversation, whose id is the
 	// conversation's; DISPATCH_SOURCE_KIND_RUN for a flow run, whose id is the
 	// run's. An unspecified kind or an empty id refuses the call.
-	Kind          DispatchSourceKind `protobuf:"varint,1,opt,name=kind,proto3,enum=orbtr.device.v1.DispatchSourceKind" json:"kind,omitempty"`
-	Id            string             `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	Kind DispatchSourceKind `protobuf:"varint,1,opt,name=kind,proto3,enum=orbtr.device.v1.DispatchSourceKind" json:"kind,omitempty"`
+	Id   string             `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	// The turn a DISPATCH_SOURCE_KIND_TURN source is, within its conversation:
+	// the serving endpoint reads the acting assistant from that turn's own
+	// record, since a conversation may change assistant between turns. A turn
+	// naming none, and a run naming one, refuses the call.
+	TurnId        string `protobuf:"bytes,3,opt,name=turnId,proto3" json:"turnId,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -346,6 +351,13 @@ func (x *DispatchSource) GetKind() DispatchSourceKind {
 func (x *DispatchSource) GetId() string {
 	if x != nil {
 		return x.Id
+	}
+	return ""
+}
+
+func (x *DispatchSource) GetTurnId() string {
+	if x != nil {
+		return x.TurnId
 	}
 	return ""
 }
@@ -665,6 +677,307 @@ func (x *DeviceAllowanceConsent) GetApprovalId() string {
 	return ""
 }
 
+// SetDeviceAllowanceRequest is one holder's whole allowance: the listing
+// replaces the one stored.
+type SetDeviceAllowanceRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The holder's kind ("space", "assistant" or "flow") and id.
+	HolderKind string `protobuf:"bytes,1,opt,name=holderKind,proto3" json:"holderKind,omitempty"`
+	HolderId   string `protobuf:"bytes,2,opt,name=holderId,proto3" json:"holderId,omitempty"`
+	// The device operations the holder's sources may run, each once.
+	Skills []*DeviceAllowanceSkill `protobuf:"bytes,3,rep,name=skills,proto3" json:"skills,omitempty"`
+	// The computer-use level: "none", "screen_only", "screen_and_input" or
+	// "recording".
+	ComputerUse string `protobuf:"bytes,4,opt,name=computerUse,proto3" json:"computerUse,omitempty"`
+	// The assistants the allowance admits; empty admits every assistant.
+	Assistants []string `protobuf:"bytes,5,rep,name=assistants,proto3" json:"assistants,omitempty"`
+	// The revision the writer read, 0 when the holder has none yet.
+	ExpectedRevision int64 `protobuf:"varint,6,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *SetDeviceAllowanceRequest) Reset() {
+	*x = SetDeviceAllowanceRequest{}
+	mi := &file_contracts_device_v1_device_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetDeviceAllowanceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetDeviceAllowanceRequest) ProtoMessage() {}
+
+func (x *SetDeviceAllowanceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_device_v1_device_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetDeviceAllowanceRequest.ProtoReflect.Descriptor instead.
+func (*SetDeviceAllowanceRequest) Descriptor() ([]byte, []int) {
+	return file_contracts_device_v1_device_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *SetDeviceAllowanceRequest) GetHolderKind() string {
+	if x != nil {
+		return x.HolderKind
+	}
+	return ""
+}
+
+func (x *SetDeviceAllowanceRequest) GetHolderId() string {
+	if x != nil {
+		return x.HolderId
+	}
+	return ""
+}
+
+func (x *SetDeviceAllowanceRequest) GetSkills() []*DeviceAllowanceSkill {
+	if x != nil {
+		return x.Skills
+	}
+	return nil
+}
+
+func (x *SetDeviceAllowanceRequest) GetComputerUse() string {
+	if x != nil {
+		return x.ComputerUse
+	}
+	return ""
+}
+
+func (x *SetDeviceAllowanceRequest) GetAssistants() []string {
+	if x != nil {
+		return x.Assistants
+	}
+	return nil
+}
+
+func (x *SetDeviceAllowanceRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+// DeviceAllowanceSkill is one operation an allowance lists.
+type DeviceAllowanceSkill struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The operation's fully qualified name.
+	Operation string `protobuf:"bytes,1,opt,name=operation,proto3" json:"operation,omitempty"`
+	// Whether the operation may run on the second rung of the requester's
+	// ladder (a device signed in to by the requester), not only the first.
+	SecondRung bool `protobuf:"varint,2,opt,name=secondRung,proto3" json:"secondRung,omitempty"`
+	// The content ids the operation may carry; empty for an operation that
+	// carries none.
+	Content       []string `protobuf:"bytes,3,rep,name=content,proto3" json:"content,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeviceAllowanceSkill) Reset() {
+	*x = DeviceAllowanceSkill{}
+	mi := &file_contracts_device_v1_device_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeviceAllowanceSkill) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeviceAllowanceSkill) ProtoMessage() {}
+
+func (x *DeviceAllowanceSkill) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_device_v1_device_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeviceAllowanceSkill.ProtoReflect.Descriptor instead.
+func (*DeviceAllowanceSkill) Descriptor() ([]byte, []int) {
+	return file_contracts_device_v1_device_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *DeviceAllowanceSkill) GetOperation() string {
+	if x != nil {
+		return x.Operation
+	}
+	return ""
+}
+
+func (x *DeviceAllowanceSkill) GetSecondRung() bool {
+	if x != nil {
+		return x.SecondRung
+	}
+	return false
+}
+
+func (x *DeviceAllowanceSkill) GetContent() []string {
+	if x != nil {
+		return x.Content
+	}
+	return nil
+}
+
+// SetDeviceAllowanceResponse answers the revision written.
+type SetDeviceAllowanceResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Revision      int64                  `protobuf:"varint,1,opt,name=revision,proto3" json:"revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetDeviceAllowanceResponse) Reset() {
+	*x = SetDeviceAllowanceResponse{}
+	mi := &file_contracts_device_v1_device_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetDeviceAllowanceResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetDeviceAllowanceResponse) ProtoMessage() {}
+
+func (x *SetDeviceAllowanceResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_device_v1_device_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetDeviceAllowanceResponse.ProtoReflect.Descriptor instead.
+func (*SetDeviceAllowanceResponse) Descriptor() ([]byte, []int) {
+	return file_contracts_device_v1_device_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *SetDeviceAllowanceResponse) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+// AssignDeviceRequest names the device, the subject and the direction.
+type AssignDeviceRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DeviceId      string                 `protobuf:"bytes,1,opt,name=deviceId,proto3" json:"deviceId,omitempty"`
+	Subject       string                 `protobuf:"bytes,2,opt,name=subject,proto3" json:"subject,omitempty"`
+	Assigned      bool                   `protobuf:"varint,3,opt,name=assigned,proto3" json:"assigned,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssignDeviceRequest) Reset() {
+	*x = AssignDeviceRequest{}
+	mi := &file_contracts_device_v1_device_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssignDeviceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssignDeviceRequest) ProtoMessage() {}
+
+func (x *AssignDeviceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_device_v1_device_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssignDeviceRequest.ProtoReflect.Descriptor instead.
+func (*AssignDeviceRequest) Descriptor() ([]byte, []int) {
+	return file_contracts_device_v1_device_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *AssignDeviceRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *AssignDeviceRequest) GetSubject() string {
+	if x != nil {
+		return x.Subject
+	}
+	return ""
+}
+
+func (x *AssignDeviceRequest) GetAssigned() bool {
+	if x != nil {
+		return x.Assigned
+	}
+	return false
+}
+
+// AssignDeviceResponse is empty: an answered call is a written assignment.
+type AssignDeviceResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AssignDeviceResponse) Reset() {
+	*x = AssignDeviceResponse{}
+	mi := &file_contracts_device_v1_device_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssignDeviceResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssignDeviceResponse) ProtoMessage() {}
+
+func (x *AssignDeviceResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_device_v1_device_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssignDeviceResponse.ProtoReflect.Descriptor instead.
+func (*AssignDeviceResponse) Descriptor() ([]byte, []int) {
+	return file_contracts_device_v1_device_proto_rawDescGZIP(), []int{12}
+}
+
 var File_contracts_device_v1_device_proto protoreflect.FileDescriptor
 
 const file_contracts_device_v1_device_proto_rawDesc = "" +
@@ -681,10 +994,11 @@ const file_contracts_device_v1_device_proto_rawDesc = "" +
 	"\toperation\x18\x02 \x01(\tR\toperation\x12,\n" +
 	"\x11targetExpressions\x18\x03 \x03(\tR\x11targetExpressions\x12\x12\n" +
 	"\x04body\x18\x04 \x01(\fR\x04body\x127\n" +
-	"\x06source\x18\x05 \x01(\v2\x1f.orbtr.device.v1.DispatchSourceR\x06source\"Y\n" +
+	"\x06source\x18\x05 \x01(\v2\x1f.orbtr.device.v1.DispatchSourceR\x06source\"q\n" +
 	"\x0eDispatchSource\x127\n" +
 	"\x04kind\x18\x01 \x01(\x0e2#.orbtr.device.v1.DispatchSourceKindR\x04kind\x12\x0e\n" +
-	"\x02id\x18\x02 \x01(\tR\x02id\"c\n" +
+	"\x02id\x18\x02 \x01(\tR\x02id\x12\x16\n" +
+	"\x06turnId\x18\x03 \x01(\tR\x06turnId\"c\n" +
 	"\x19CheckDeviceAccessResponse\x12F\n" +
 	"\tallowance\x18\x01 \x01(\v2(.orbtr.device.v1.DeviceAllowanceDecisionR\tallowance\"\xd5\x01\n" +
 	"\x17DeviceAllowanceDecision\x12\x1a\n" +
@@ -712,14 +1026,40 @@ const file_contracts_device_v1_device_proto_rawDesc = "" +
 	"\x04rung\x18\x05 \x01(\x05R\x04rung\x12\x1e\n" +
 	"\n" +
 	"approvalId\x18\x06 \x01(\tR\n" +
-	"approvalId*w\n" +
+	"approvalId\"\x84\x02\n" +
+	"\x19SetDeviceAllowanceRequest\x12\x1e\n" +
+	"\n" +
+	"holderKind\x18\x01 \x01(\tR\n" +
+	"holderKind\x12\x1a\n" +
+	"\bholderId\x18\x02 \x01(\tR\bholderId\x12=\n" +
+	"\x06skills\x18\x03 \x03(\v2%.orbtr.device.v1.DeviceAllowanceSkillR\x06skills\x12 \n" +
+	"\vcomputerUse\x18\x04 \x01(\tR\vcomputerUse\x12\x1e\n" +
+	"\n" +
+	"assistants\x18\x05 \x03(\tR\n" +
+	"assistants\x12*\n" +
+	"\x10expectedRevision\x18\x06 \x01(\x03R\x10expectedRevision\"n\n" +
+	"\x14DeviceAllowanceSkill\x12\x1c\n" +
+	"\toperation\x18\x01 \x01(\tR\toperation\x12\x1e\n" +
+	"\n" +
+	"secondRung\x18\x02 \x01(\bR\n" +
+	"secondRung\x12\x18\n" +
+	"\acontent\x18\x03 \x03(\tR\acontent\"8\n" +
+	"\x1aSetDeviceAllowanceResponse\x12\x1a\n" +
+	"\brevision\x18\x01 \x01(\x03R\brevision\"g\n" +
+	"\x13AssignDeviceRequest\x12\x1a\n" +
+	"\bdeviceId\x18\x01 \x01(\tR\bdeviceId\x12\x18\n" +
+	"\asubject\x18\x02 \x01(\tR\asubject\x12\x1a\n" +
+	"\bassigned\x18\x03 \x01(\bR\bassigned\"\x16\n" +
+	"\x14AssignDeviceResponse*w\n" +
 	"\x12DispatchSourceKind\x12$\n" +
 	" DISPATCH_SOURCE_KIND_UNSPECIFIED\x10\x00\x12\x1d\n" +
 	"\x19DISPATCH_SOURCE_KIND_TURN\x10\x01\x12\x1c\n" +
-	"\x18DISPATCH_SOURCE_KIND_RUN\x10\x022\xe8\x01\n" +
+	"\x18DISPATCH_SOURCE_KIND_RUN\x10\x022\xb8\x03\n" +
 	"\rDeviceService\x12i\n" +
 	"\x10ApplyBillingHold\x12(.orbtr.device.v1.ApplyBillingHoldRequest\x1a).orbtr.device.v1.ApplyBillingHoldResponse\"\x00\x12l\n" +
-	"\x11CheckDeviceAccess\x12).orbtr.device.v1.CheckDeviceAccessRequest\x1a*.orbtr.device.v1.CheckDeviceAccessResponse\"\x00B9Z7github.com/bbmumford/contracts/device/protobuf;protobufb\x06proto3"
+	"\x11CheckDeviceAccess\x12).orbtr.device.v1.CheckDeviceAccessRequest\x1a*.orbtr.device.v1.CheckDeviceAccessResponse\"\x00\x12o\n" +
+	"\x12SetDeviceAllowance\x12*.orbtr.device.v1.SetDeviceAllowanceRequest\x1a+.orbtr.device.v1.SetDeviceAllowanceResponse\"\x00\x12]\n" +
+	"\fAssignDevice\x12$.orbtr.device.v1.AssignDeviceRequest\x1a%.orbtr.device.v1.AssignDeviceResponse\"\x00B9Z7github.com/bbmumford/contracts/device/protobuf;protobufb\x06proto3"
 
 var (
 	file_contracts_device_v1_device_proto_rawDescOnce sync.Once
@@ -734,33 +1074,43 @@ func file_contracts_device_v1_device_proto_rawDescGZIP() []byte {
 }
 
 var file_contracts_device_v1_device_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_contracts_device_v1_device_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_contracts_device_v1_device_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_contracts_device_v1_device_proto_goTypes = []any{
-	(DispatchSourceKind)(0),           // 0: orbtr.device.v1.DispatchSourceKind
-	(*ApplyBillingHoldRequest)(nil),   // 1: orbtr.device.v1.ApplyBillingHoldRequest
-	(*ApplyBillingHoldResponse)(nil),  // 2: orbtr.device.v1.ApplyBillingHoldResponse
-	(*CheckDeviceAccessRequest)(nil),  // 3: orbtr.device.v1.CheckDeviceAccessRequest
-	(*DispatchSource)(nil),            // 4: orbtr.device.v1.DispatchSource
-	(*CheckDeviceAccessResponse)(nil), // 5: orbtr.device.v1.CheckDeviceAccessResponse
-	(*DeviceAllowanceDecision)(nil),   // 6: orbtr.device.v1.DeviceAllowanceDecision
-	(*DeviceAllowanceAuthority)(nil),  // 7: orbtr.device.v1.DeviceAllowanceAuthority
-	(*DeviceAllowanceConsent)(nil),    // 8: orbtr.device.v1.DeviceAllowanceConsent
+	(DispatchSourceKind)(0),            // 0: orbtr.device.v1.DispatchSourceKind
+	(*ApplyBillingHoldRequest)(nil),    // 1: orbtr.device.v1.ApplyBillingHoldRequest
+	(*ApplyBillingHoldResponse)(nil),   // 2: orbtr.device.v1.ApplyBillingHoldResponse
+	(*CheckDeviceAccessRequest)(nil),   // 3: orbtr.device.v1.CheckDeviceAccessRequest
+	(*DispatchSource)(nil),             // 4: orbtr.device.v1.DispatchSource
+	(*CheckDeviceAccessResponse)(nil),  // 5: orbtr.device.v1.CheckDeviceAccessResponse
+	(*DeviceAllowanceDecision)(nil),    // 6: orbtr.device.v1.DeviceAllowanceDecision
+	(*DeviceAllowanceAuthority)(nil),   // 7: orbtr.device.v1.DeviceAllowanceAuthority
+	(*DeviceAllowanceConsent)(nil),     // 8: orbtr.device.v1.DeviceAllowanceConsent
+	(*SetDeviceAllowanceRequest)(nil),  // 9: orbtr.device.v1.SetDeviceAllowanceRequest
+	(*DeviceAllowanceSkill)(nil),       // 10: orbtr.device.v1.DeviceAllowanceSkill
+	(*SetDeviceAllowanceResponse)(nil), // 11: orbtr.device.v1.SetDeviceAllowanceResponse
+	(*AssignDeviceRequest)(nil),        // 12: orbtr.device.v1.AssignDeviceRequest
+	(*AssignDeviceResponse)(nil),       // 13: orbtr.device.v1.AssignDeviceResponse
 }
 var file_contracts_device_v1_device_proto_depIdxs = []int32{
-	4, // 0: orbtr.device.v1.CheckDeviceAccessRequest.source:type_name -> orbtr.device.v1.DispatchSource
-	0, // 1: orbtr.device.v1.DispatchSource.kind:type_name -> orbtr.device.v1.DispatchSourceKind
-	6, // 2: orbtr.device.v1.CheckDeviceAccessResponse.allowance:type_name -> orbtr.device.v1.DeviceAllowanceDecision
-	7, // 3: orbtr.device.v1.DeviceAllowanceDecision.authority:type_name -> orbtr.device.v1.DeviceAllowanceAuthority
-	8, // 4: orbtr.device.v1.DeviceAllowanceDecision.consent:type_name -> orbtr.device.v1.DeviceAllowanceConsent
-	1, // 5: orbtr.device.v1.DeviceService.ApplyBillingHold:input_type -> orbtr.device.v1.ApplyBillingHoldRequest
-	3, // 6: orbtr.device.v1.DeviceService.CheckDeviceAccess:input_type -> orbtr.device.v1.CheckDeviceAccessRequest
-	2, // 7: orbtr.device.v1.DeviceService.ApplyBillingHold:output_type -> orbtr.device.v1.ApplyBillingHoldResponse
-	5, // 8: orbtr.device.v1.DeviceService.CheckDeviceAccess:output_type -> orbtr.device.v1.CheckDeviceAccessResponse
-	7, // [7:9] is the sub-list for method output_type
-	5, // [5:7] is the sub-list for method input_type
-	5, // [5:5] is the sub-list for extension type_name
-	5, // [5:5] is the sub-list for extension extendee
-	0, // [0:5] is the sub-list for field type_name
+	4,  // 0: orbtr.device.v1.CheckDeviceAccessRequest.source:type_name -> orbtr.device.v1.DispatchSource
+	0,  // 1: orbtr.device.v1.DispatchSource.kind:type_name -> orbtr.device.v1.DispatchSourceKind
+	6,  // 2: orbtr.device.v1.CheckDeviceAccessResponse.allowance:type_name -> orbtr.device.v1.DeviceAllowanceDecision
+	7,  // 3: orbtr.device.v1.DeviceAllowanceDecision.authority:type_name -> orbtr.device.v1.DeviceAllowanceAuthority
+	8,  // 4: orbtr.device.v1.DeviceAllowanceDecision.consent:type_name -> orbtr.device.v1.DeviceAllowanceConsent
+	10, // 5: orbtr.device.v1.SetDeviceAllowanceRequest.skills:type_name -> orbtr.device.v1.DeviceAllowanceSkill
+	1,  // 6: orbtr.device.v1.DeviceService.ApplyBillingHold:input_type -> orbtr.device.v1.ApplyBillingHoldRequest
+	3,  // 7: orbtr.device.v1.DeviceService.CheckDeviceAccess:input_type -> orbtr.device.v1.CheckDeviceAccessRequest
+	9,  // 8: orbtr.device.v1.DeviceService.SetDeviceAllowance:input_type -> orbtr.device.v1.SetDeviceAllowanceRequest
+	12, // 9: orbtr.device.v1.DeviceService.AssignDevice:input_type -> orbtr.device.v1.AssignDeviceRequest
+	2,  // 10: orbtr.device.v1.DeviceService.ApplyBillingHold:output_type -> orbtr.device.v1.ApplyBillingHoldResponse
+	5,  // 11: orbtr.device.v1.DeviceService.CheckDeviceAccess:output_type -> orbtr.device.v1.CheckDeviceAccessResponse
+	11, // 12: orbtr.device.v1.DeviceService.SetDeviceAllowance:output_type -> orbtr.device.v1.SetDeviceAllowanceResponse
+	13, // 13: orbtr.device.v1.DeviceService.AssignDevice:output_type -> orbtr.device.v1.AssignDeviceResponse
+	10, // [10:14] is the sub-list for method output_type
+	6,  // [6:10] is the sub-list for method input_type
+	6,  // [6:6] is the sub-list for extension type_name
+	6,  // [6:6] is the sub-list for extension extendee
+	0,  // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_contracts_device_v1_device_proto_init() }
@@ -774,7 +1124,7 @@ func file_contracts_device_v1_device_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_contracts_device_v1_device_proto_rawDesc), len(file_contracts_device_v1_device_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   8,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

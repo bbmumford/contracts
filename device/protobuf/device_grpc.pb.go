@@ -19,8 +19,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	DeviceService_ApplyBillingHold_FullMethodName  = "/orbtr.device.v1.DeviceService/ApplyBillingHold"
-	DeviceService_CheckDeviceAccess_FullMethodName = "/orbtr.device.v1.DeviceService/CheckDeviceAccess"
+	DeviceService_ApplyBillingHold_FullMethodName   = "/orbtr.device.v1.DeviceService/ApplyBillingHold"
+	DeviceService_CheckDeviceAccess_FullMethodName  = "/orbtr.device.v1.DeviceService/CheckDeviceAccess"
+	DeviceService_SetDeviceAllowance_FullMethodName = "/orbtr.device.v1.DeviceService/SetDeviceAllowance"
+	DeviceService_AssignDevice_FullMethodName       = "/orbtr.device.v1.DeviceService/AssignDevice"
 )
 
 // DeviceServiceClient is the client API for DeviceService service.
@@ -112,6 +114,19 @@ type DeviceServiceClient interface {
 	// the serving endpoint cannot read refuses the call. A call the subject leg
 	// admitted answers the empty response.
 	CheckDeviceAccess(ctx context.Context, in *CheckDeviceAccessRequest, opts ...grpc.CallOption) (*CheckDeviceAccessResponse, error)
+	// SetDeviceAllowance writes one holder's allowance in the caller's sealed
+	// partition at the revision after expectedRevision, the revision the writer
+	// read (0 for none yet), and answers the revision written. The operation
+	// admits a sealed member; whether the caller may write that holder's
+	// allowance is the serving domain's writer judge's (update at the Space,
+	// assistants.configure on the assistant, update on the flow), and a
+	// computer-use level above none also needs the grant-sign verb. A stale
+	// expectedRevision is refused.
+	SetDeviceAllowance(ctx context.Context, in *SetDeviceAllowanceRequest, opts ...grpc.CallOption) (*SetDeviceAllowanceResponse, error)
+	// AssignDevice puts a device on the first rung of a subject's ladder when
+	// assigned is true and removes that assignment when it is false. The caller
+	// needs the device family's write verb on that device.
+	AssignDevice(ctx context.Context, in *AssignDeviceRequest, opts ...grpc.CallOption) (*AssignDeviceResponse, error)
 }
 
 type deviceServiceClient struct {
@@ -136,6 +151,26 @@ func (c *deviceServiceClient) CheckDeviceAccess(ctx context.Context, in *CheckDe
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CheckDeviceAccessResponse)
 	err := c.cc.Invoke(ctx, DeviceService_CheckDeviceAccess_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *deviceServiceClient) SetDeviceAllowance(ctx context.Context, in *SetDeviceAllowanceRequest, opts ...grpc.CallOption) (*SetDeviceAllowanceResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetDeviceAllowanceResponse)
+	err := c.cc.Invoke(ctx, DeviceService_SetDeviceAllowance_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *deviceServiceClient) AssignDevice(ctx context.Context, in *AssignDeviceRequest, opts ...grpc.CallOption) (*AssignDeviceResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AssignDeviceResponse)
+	err := c.cc.Invoke(ctx, DeviceService_AssignDevice_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -231,6 +266,19 @@ type DeviceServiceServer interface {
 	// the serving endpoint cannot read refuses the call. A call the subject leg
 	// admitted answers the empty response.
 	CheckDeviceAccess(context.Context, *CheckDeviceAccessRequest) (*CheckDeviceAccessResponse, error)
+	// SetDeviceAllowance writes one holder's allowance in the caller's sealed
+	// partition at the revision after expectedRevision, the revision the writer
+	// read (0 for none yet), and answers the revision written. The operation
+	// admits a sealed member; whether the caller may write that holder's
+	// allowance is the serving domain's writer judge's (update at the Space,
+	// assistants.configure on the assistant, update on the flow), and a
+	// computer-use level above none also needs the grant-sign verb. A stale
+	// expectedRevision is refused.
+	SetDeviceAllowance(context.Context, *SetDeviceAllowanceRequest) (*SetDeviceAllowanceResponse, error)
+	// AssignDevice puts a device on the first rung of a subject's ladder when
+	// assigned is true and removes that assignment when it is false. The caller
+	// needs the device family's write verb on that device.
+	AssignDevice(context.Context, *AssignDeviceRequest) (*AssignDeviceResponse, error)
 	mustEmbedUnimplementedDeviceServiceServer()
 }
 
@@ -246,6 +294,12 @@ func (UnimplementedDeviceServiceServer) ApplyBillingHold(context.Context, *Apply
 }
 func (UnimplementedDeviceServiceServer) CheckDeviceAccess(context.Context, *CheckDeviceAccessRequest) (*CheckDeviceAccessResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CheckDeviceAccess not implemented")
+}
+func (UnimplementedDeviceServiceServer) SetDeviceAllowance(context.Context, *SetDeviceAllowanceRequest) (*SetDeviceAllowanceResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetDeviceAllowance not implemented")
+}
+func (UnimplementedDeviceServiceServer) AssignDevice(context.Context, *AssignDeviceRequest) (*AssignDeviceResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AssignDevice not implemented")
 }
 func (UnimplementedDeviceServiceServer) mustEmbedUnimplementedDeviceServiceServer() {}
 func (UnimplementedDeviceServiceServer) testEmbeddedByValue()                       {}
@@ -304,6 +358,42 @@ func _DeviceService_CheckDeviceAccess_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _DeviceService_SetDeviceAllowance_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetDeviceAllowanceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DeviceServiceServer).SetDeviceAllowance(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DeviceService_SetDeviceAllowance_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DeviceServiceServer).SetDeviceAllowance(ctx, req.(*SetDeviceAllowanceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DeviceService_AssignDevice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssignDeviceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DeviceServiceServer).AssignDevice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DeviceService_AssignDevice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DeviceServiceServer).AssignDevice(ctx, req.(*AssignDeviceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // DeviceService_ServiceDesc is the grpc.ServiceDesc for DeviceService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -318,6 +408,14 @@ var DeviceService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CheckDeviceAccess",
 			Handler:    _DeviceService_CheckDeviceAccess_Handler,
+		},
+		{
+			MethodName: "SetDeviceAllowance",
+			Handler:    _DeviceService_SetDeviceAllowance_Handler,
+		},
+		{
+			MethodName: "AssignDevice",
+			Handler:    _DeviceService_AssignDevice_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
