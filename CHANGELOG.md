@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.7.0](https://github.com/bbmumford/contracts/compare/v0.6.0...v0.7.0) (2026-12-08)
+
+
+### ⚠ BREAKING CHANGES
+
+* audit's SignExportManifest operation and its messages are removed
+
+### Features
+
+* a device access check names its dispatch's source and answers the allowance leg's decision ([59a9eba](https://github.com/bbmumford/contracts/commit/59a9eba07214ed2f76285638a1119056e6cedb65))
+* a partition switch stopped for a second factor carries the token that continues it ([65c8233](https://github.com/bbmumford/contracts/commit/65c8233e1d2975c436599f8044c29bb9ac6319e6))
+* a sqlite export part names its file's row digests ([33893c3](https://github.com/bbmumford/contracts/commit/33893c32395256fcd305e4e68d2d0fb50d810f9c))
+* an export released in parts names its signed manifest by reference, served in pieces ([d371209](https://github.com/bbmumford/contracts/commit/d371209906fa909f1f2169d2d314ff1e1a41c01c))
+* audit exports carry the part of an export released in signed parts ([6108fe3](https://github.com/bbmumford/contracts/commit/6108fe34a022b8d2bba17316f73c61d8ab15307b))
+* identity.v1 Membership.partitionName, the name of each partition a member lists ([438c57a](https://github.com/bbmumford/contracts/commit/438c57ae778e579e95cf39df7bc5eca680c69e5f))
+* orbtr.identity's SetRelationship and ClearRelationship requests, by which an identity administrator sets or clears a person's manager, a team's lead or a device-group binding ([b14cd73](https://github.com/bbmumford/contracts/commit/b14cd73174bd45f67f9db92dc4d26f47d52f55e9))
+
+
+### Code Refactoring
+
+* audit's SignExportManifest operation and its messages are removed ([34f0660](https://github.com/bbmumford/contracts/commit/34f06604ab2a32a098756c0821c076fbdef4c5e0))
+
 ## [0.6.0](https://github.com/bbmumford/contracts/compare/v0.5.0...v0.6.0) (2026-12-03)
 
 
