@@ -22,6 +22,56 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// DispatchSourceKind is what a device call comes from.
+type DispatchSourceKind int32
+
+const (
+	DispatchSourceKind_DISPATCH_SOURCE_KIND_UNSPECIFIED DispatchSourceKind = 0
+	DispatchSourceKind_DISPATCH_SOURCE_KIND_TURN        DispatchSourceKind = 1
+	DispatchSourceKind_DISPATCH_SOURCE_KIND_RUN         DispatchSourceKind = 2
+)
+
+// Enum value maps for DispatchSourceKind.
+var (
+	DispatchSourceKind_name = map[int32]string{
+		0: "DISPATCH_SOURCE_KIND_UNSPECIFIED",
+		1: "DISPATCH_SOURCE_KIND_TURN",
+		2: "DISPATCH_SOURCE_KIND_RUN",
+	}
+	DispatchSourceKind_value = map[string]int32{
+		"DISPATCH_SOURCE_KIND_UNSPECIFIED": 0,
+		"DISPATCH_SOURCE_KIND_TURN":        1,
+		"DISPATCH_SOURCE_KIND_RUN":         2,
+	}
+)
+
+func (x DispatchSourceKind) Enum() *DispatchSourceKind {
+	p := new(DispatchSourceKind)
+	*p = x
+	return p
+}
+
+func (x DispatchSourceKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (DispatchSourceKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_contracts_device_v1_device_proto_enumTypes[0].Descriptor()
+}
+
+func (DispatchSourceKind) Type() protoreflect.EnumType {
+	return &file_contracts_device_v1_device_proto_enumTypes[0]
+}
+
+func (x DispatchSourceKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use DispatchSourceKind.Descriptor instead.
+func (DispatchSourceKind) EnumDescriptor() ([]byte, []int) {
+	return file_contracts_device_v1_device_proto_rawDescGZIP(), []int{0}
+}
+
 // ApplyBillingHoldRequest carries the partition it acts on and the direction
 // of the change.
 type ApplyBillingHoldRequest struct {
@@ -168,7 +218,13 @@ type CheckDeviceAccessRequest struct {
 	// sends, which the tool router cannot read, empty when the call sends none.
 	// Only the serving endpoint holds the operation's request message, so it
 	// decodes the body by that message and holds the devices it names.
-	Body          []byte `protobuf:"bytes,4,opt,name=body,proto3" json:"body,omitempty"`
+	Body []byte `protobuf:"bytes,4,opt,name=body,proto3" json:"body,omitempty"`
+	// What the tool call comes from: the turn's conversation or the flow run it
+	// runs in; absent when the caller names none, which the subject leg judges.
+	// It carries a reference only: the serving endpoint reads the holder, the
+	// requester and the rest from server rows, so nothing the caller writes here
+	// decides who holds the allowance or who is asking.
+	Source        *DispatchSource `protobuf:"bytes,5,opt,name=source,proto3" json:"source,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -231,17 +287,82 @@ func (x *CheckDeviceAccessRequest) GetBody() []byte {
 	return nil
 }
 
-// CheckDeviceAccessResponse is empty: an answer admits every device the
-// request named, and a refusal is the call's error.
+func (x *CheckDeviceAccessRequest) GetSource() *DispatchSource {
+	if x != nil {
+		return x.Source
+	}
+	return nil
+}
+
+// DispatchSource names a device call's source by kind and id.
+type DispatchSource struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// DISPATCH_SOURCE_KIND_TURN for a turn in a conversation, whose id is the
+	// conversation's; DISPATCH_SOURCE_KIND_RUN for a flow run, whose id is the
+	// run's. An unspecified kind or an empty id refuses the call.
+	Kind          DispatchSourceKind `protobuf:"varint,1,opt,name=kind,proto3,enum=orbtr.device.v1.DispatchSourceKind" json:"kind,omitempty"`
+	Id            string             `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DispatchSource) Reset() {
+	*x = DispatchSource{}
+	mi := &file_contracts_device_v1_device_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DispatchSource) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DispatchSource) ProtoMessage() {}
+
+func (x *DispatchSource) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_device_v1_device_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DispatchSource.ProtoReflect.Descriptor instead.
+func (*DispatchSource) Descriptor() ([]byte, []int) {
+	return file_contracts_device_v1_device_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *DispatchSource) GetKind() DispatchSourceKind {
+	if x != nil {
+		return x.Kind
+	}
+	return DispatchSourceKind_DISPATCH_SOURCE_KIND_UNSPECIFIED
+}
+
+func (x *DispatchSource) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+// CheckDeviceAccessResponse admits every device the request named; a refusal
+// is the call's error. allowance is set when the allowance leg admitted the
+// call and empty when the subject leg did.
 type CheckDeviceAccessResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	Allowance     *DeviceAllowanceDecision `protobuf:"bytes,1,opt,name=allowance,proto3" json:"allowance,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CheckDeviceAccessResponse) Reset() {
 	*x = CheckDeviceAccessResponse{}
-	mi := &file_contracts_device_v1_device_proto_msgTypes[3]
+	mi := &file_contracts_device_v1_device_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -253,7 +374,7 @@ func (x *CheckDeviceAccessResponse) String() string {
 func (*CheckDeviceAccessResponse) ProtoMessage() {}
 
 func (x *CheckDeviceAccessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_device_v1_device_proto_msgTypes[3]
+	mi := &file_contracts_device_v1_device_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -266,7 +387,282 @@ func (x *CheckDeviceAccessResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckDeviceAccessResponse.ProtoReflect.Descriptor instead.
 func (*CheckDeviceAccessResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_device_v1_device_proto_rawDescGZIP(), []int{3}
+	return file_contracts_device_v1_device_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *CheckDeviceAccessResponse) GetAllowance() *DeviceAllowanceDecision {
+	if x != nil {
+		return x.Allowance
+	}
+	return nil
+}
+
+// DeviceAllowanceDecision is what the allowance leg admitted a call under: the
+// one device and the rung of the requester's ladder it is on, the authority
+// the job is recorded under and the consent the device asks for. The caller
+// records the job under authority and asks the consent it names before the job
+// runs.
+type DeviceAllowanceDecision struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The one device the call acts on, on the requester's ladder.
+	DeviceId string `protobuf:"bytes,1,opt,name=deviceId,proto3" json:"deviceId,omitempty"`
+	// 1 for a device of the requester's own (an attached installation of theirs
+	// or an administrator's assignment), 2 for one they are signed in on.
+	Rung          int32                     `protobuf:"varint,2,opt,name=rung,proto3" json:"rung,omitempty"`
+	Authority     *DeviceAllowanceAuthority `protobuf:"bytes,3,opt,name=authority,proto3" json:"authority,omitempty"`
+	Consent       *DeviceAllowanceConsent   `protobuf:"bytes,4,opt,name=consent,proto3" json:"consent,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeviceAllowanceDecision) Reset() {
+	*x = DeviceAllowanceDecision{}
+	mi := &file_contracts_device_v1_device_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeviceAllowanceDecision) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeviceAllowanceDecision) ProtoMessage() {}
+
+func (x *DeviceAllowanceDecision) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_device_v1_device_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeviceAllowanceDecision.ProtoReflect.Descriptor instead.
+func (*DeviceAllowanceDecision) Descriptor() ([]byte, []int) {
+	return file_contracts_device_v1_device_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *DeviceAllowanceDecision) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *DeviceAllowanceDecision) GetRung() int32 {
+	if x != nil {
+		return x.Rung
+	}
+	return 0
+}
+
+func (x *DeviceAllowanceDecision) GetAuthority() *DeviceAllowanceAuthority {
+	if x != nil {
+		return x.Authority
+	}
+	return nil
+}
+
+func (x *DeviceAllowanceDecision) GetConsent() *DeviceAllowanceConsent {
+	if x != nil {
+		return x.Consent
+	}
+	return nil
+}
+
+// DeviceAllowanceAuthority names the allowance a job runs under and who acts.
+type DeviceAllowanceAuthority struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The holder's kind ("space", "assistant" or "flow") and id.
+	HolderKind string `protobuf:"bytes,1,opt,name=holderKind,proto3" json:"holderKind,omitempty"`
+	HolderId   string `protobuf:"bytes,2,opt,name=holderId,proto3" json:"holderId,omitempty"`
+	// The allowance's revision the leg read.
+	Revision int64 `protobuf:"varint,3,opt,name=revision,proto3" json:"revision,omitempty"`
+	// The job's actor: the requester for a turn, the run's fire principal for a
+	// run.
+	ActorSubject string `protobuf:"bytes,4,opt,name=actorSubject,proto3" json:"actorSubject,omitempty"`
+	// The person whose consent the device asks: the requester.
+	ConsentingSubject string `protobuf:"bytes,5,opt,name=consentingSubject,proto3" json:"consentingSubject,omitempty"`
+	// The acting assistant, empty when none acts.
+	AssistantId string `protobuf:"bytes,6,opt,name=assistantId,proto3" json:"assistantId,omitempty"`
+	// The granted approval a destructive act runs under, empty for any other.
+	ApprovalId    string `protobuf:"bytes,7,opt,name=approvalId,proto3" json:"approvalId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeviceAllowanceAuthority) Reset() {
+	*x = DeviceAllowanceAuthority{}
+	mi := &file_contracts_device_v1_device_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeviceAllowanceAuthority) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeviceAllowanceAuthority) ProtoMessage() {}
+
+func (x *DeviceAllowanceAuthority) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_device_v1_device_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeviceAllowanceAuthority.ProtoReflect.Descriptor instead.
+func (*DeviceAllowanceAuthority) Descriptor() ([]byte, []int) {
+	return file_contracts_device_v1_device_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *DeviceAllowanceAuthority) GetHolderKind() string {
+	if x != nil {
+		return x.HolderKind
+	}
+	return ""
+}
+
+func (x *DeviceAllowanceAuthority) GetHolderId() string {
+	if x != nil {
+		return x.HolderId
+	}
+	return ""
+}
+
+func (x *DeviceAllowanceAuthority) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *DeviceAllowanceAuthority) GetActorSubject() string {
+	if x != nil {
+		return x.ActorSubject
+	}
+	return ""
+}
+
+func (x *DeviceAllowanceAuthority) GetConsentingSubject() string {
+	if x != nil {
+		return x.ConsentingSubject
+	}
+	return ""
+}
+
+func (x *DeviceAllowanceAuthority) GetAssistantId() string {
+	if x != nil {
+		return x.AssistantId
+	}
+	return ""
+}
+
+func (x *DeviceAllowanceAuthority) GetApprovalId() string {
+	if x != nil {
+		return x.ApprovalId
+	}
+	return ""
+}
+
+// DeviceAllowanceConsent is the consent the device asks before the job runs.
+type DeviceAllowanceConsent struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The person asked: the requester.
+	Subject string `protobuf:"bytes,1,opt,name=subject,proto3" json:"subject,omitempty"`
+	// true for computer use, asked once for the whole task on the device; false
+	// for a device skill, asked for each job.
+	PerTask bool `protobuf:"varint,2,opt,name=perTask,proto3" json:"perTask,omitempty"`
+	// The skill's operation, empty for computer use.
+	Skill string `protobuf:"bytes,3,opt,name=skill,proto3" json:"skill,omitempty"`
+	// The computer-use level, empty for a device skill.
+	ComputerUseLevel string `protobuf:"bytes,4,opt,name=computerUseLevel,proto3" json:"computerUseLevel,omitempty"`
+	// The rung of the requester's ladder the device is on.
+	Rung int32 `protobuf:"varint,5,opt,name=rung,proto3" json:"rung,omitempty"`
+	// The granted approval the prompt names, empty for an act that needs none.
+	ApprovalId    string `protobuf:"bytes,6,opt,name=approvalId,proto3" json:"approvalId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeviceAllowanceConsent) Reset() {
+	*x = DeviceAllowanceConsent{}
+	mi := &file_contracts_device_v1_device_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeviceAllowanceConsent) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeviceAllowanceConsent) ProtoMessage() {}
+
+func (x *DeviceAllowanceConsent) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_device_v1_device_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeviceAllowanceConsent.ProtoReflect.Descriptor instead.
+func (*DeviceAllowanceConsent) Descriptor() ([]byte, []int) {
+	return file_contracts_device_v1_device_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *DeviceAllowanceConsent) GetSubject() string {
+	if x != nil {
+		return x.Subject
+	}
+	return ""
+}
+
+func (x *DeviceAllowanceConsent) GetPerTask() bool {
+	if x != nil {
+		return x.PerTask
+	}
+	return false
+}
+
+func (x *DeviceAllowanceConsent) GetSkill() string {
+	if x != nil {
+		return x.Skill
+	}
+	return ""
+}
+
+func (x *DeviceAllowanceConsent) GetComputerUseLevel() string {
+	if x != nil {
+		return x.ComputerUseLevel
+	}
+	return ""
+}
+
+func (x *DeviceAllowanceConsent) GetRung() int32 {
+	if x != nil {
+		return x.Rung
+	}
+	return 0
+}
+
+func (x *DeviceAllowanceConsent) GetApprovalId() string {
+	if x != nil {
+		return x.ApprovalId
+	}
+	return ""
 }
 
 var File_contracts_device_v1_device_proto protoreflect.FileDescriptor
@@ -279,13 +675,48 @@ const file_contracts_device_v1_device_proto_rawDesc = "" +
 	"\vpartitionId\x18\x02 \x01(\tB\x04ػ\x18\x01R\vpartitionId\"J\n" +
 	"\x18ApplyBillingHoldResponse\x12\x12\n" +
 	"\x04held\x18\x01 \x01(\x05R\x04held\x12\x1a\n" +
-	"\breleased\x18\x02 \x01(\x05R\breleased\"\x98\x01\n" +
+	"\breleased\x18\x02 \x01(\x05R\breleased\"\xd1\x01\n" +
 	"\x18CheckDeviceAccessRequest\x12\x1c\n" +
 	"\tdeviceIds\x18\x01 \x03(\tR\tdeviceIds\x12\x1c\n" +
 	"\toperation\x18\x02 \x01(\tR\toperation\x12,\n" +
 	"\x11targetExpressions\x18\x03 \x03(\tR\x11targetExpressions\x12\x12\n" +
-	"\x04body\x18\x04 \x01(\fR\x04body\"\x1b\n" +
-	"\x19CheckDeviceAccessResponse2\xe8\x01\n" +
+	"\x04body\x18\x04 \x01(\fR\x04body\x127\n" +
+	"\x06source\x18\x05 \x01(\v2\x1f.orbtr.device.v1.DispatchSourceR\x06source\"Y\n" +
+	"\x0eDispatchSource\x127\n" +
+	"\x04kind\x18\x01 \x01(\x0e2#.orbtr.device.v1.DispatchSourceKindR\x04kind\x12\x0e\n" +
+	"\x02id\x18\x02 \x01(\tR\x02id\"c\n" +
+	"\x19CheckDeviceAccessResponse\x12F\n" +
+	"\tallowance\x18\x01 \x01(\v2(.orbtr.device.v1.DeviceAllowanceDecisionR\tallowance\"\xd5\x01\n" +
+	"\x17DeviceAllowanceDecision\x12\x1a\n" +
+	"\bdeviceId\x18\x01 \x01(\tR\bdeviceId\x12\x12\n" +
+	"\x04rung\x18\x02 \x01(\x05R\x04rung\x12G\n" +
+	"\tauthority\x18\x03 \x01(\v2).orbtr.device.v1.DeviceAllowanceAuthorityR\tauthority\x12A\n" +
+	"\aconsent\x18\x04 \x01(\v2'.orbtr.device.v1.DeviceAllowanceConsentR\aconsent\"\x86\x02\n" +
+	"\x18DeviceAllowanceAuthority\x12\x1e\n" +
+	"\n" +
+	"holderKind\x18\x01 \x01(\tR\n" +
+	"holderKind\x12\x1a\n" +
+	"\bholderId\x18\x02 \x01(\tR\bholderId\x12\x1a\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\x12\"\n" +
+	"\factorSubject\x18\x04 \x01(\tR\factorSubject\x12,\n" +
+	"\x11consentingSubject\x18\x05 \x01(\tR\x11consentingSubject\x12 \n" +
+	"\vassistantId\x18\x06 \x01(\tR\vassistantId\x12\x1e\n" +
+	"\n" +
+	"approvalId\x18\a \x01(\tR\n" +
+	"approvalId\"\xc2\x01\n" +
+	"\x16DeviceAllowanceConsent\x12\x18\n" +
+	"\asubject\x18\x01 \x01(\tR\asubject\x12\x18\n" +
+	"\aperTask\x18\x02 \x01(\bR\aperTask\x12\x14\n" +
+	"\x05skill\x18\x03 \x01(\tR\x05skill\x12*\n" +
+	"\x10computerUseLevel\x18\x04 \x01(\tR\x10computerUseLevel\x12\x12\n" +
+	"\x04rung\x18\x05 \x01(\x05R\x04rung\x12\x1e\n" +
+	"\n" +
+	"approvalId\x18\x06 \x01(\tR\n" +
+	"approvalId*w\n" +
+	"\x12DispatchSourceKind\x12$\n" +
+	" DISPATCH_SOURCE_KIND_UNSPECIFIED\x10\x00\x12\x1d\n" +
+	"\x19DISPATCH_SOURCE_KIND_TURN\x10\x01\x12\x1c\n" +
+	"\x18DISPATCH_SOURCE_KIND_RUN\x10\x022\xe8\x01\n" +
 	"\rDeviceService\x12i\n" +
 	"\x10ApplyBillingHold\x12(.orbtr.device.v1.ApplyBillingHoldRequest\x1a).orbtr.device.v1.ApplyBillingHoldResponse\"\x00\x12l\n" +
 	"\x11CheckDeviceAccess\x12).orbtr.device.v1.CheckDeviceAccessRequest\x1a*.orbtr.device.v1.CheckDeviceAccessResponse\"\x00B9Z7github.com/bbmumford/contracts/device/protobuf;protobufb\x06proto3"
@@ -302,23 +733,34 @@ func file_contracts_device_v1_device_proto_rawDescGZIP() []byte {
 	return file_contracts_device_v1_device_proto_rawDescData
 }
 
-var file_contracts_device_v1_device_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_contracts_device_v1_device_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_contracts_device_v1_device_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_contracts_device_v1_device_proto_goTypes = []any{
-	(*ApplyBillingHoldRequest)(nil),   // 0: orbtr.device.v1.ApplyBillingHoldRequest
-	(*ApplyBillingHoldResponse)(nil),  // 1: orbtr.device.v1.ApplyBillingHoldResponse
-	(*CheckDeviceAccessRequest)(nil),  // 2: orbtr.device.v1.CheckDeviceAccessRequest
-	(*CheckDeviceAccessResponse)(nil), // 3: orbtr.device.v1.CheckDeviceAccessResponse
+	(DispatchSourceKind)(0),           // 0: orbtr.device.v1.DispatchSourceKind
+	(*ApplyBillingHoldRequest)(nil),   // 1: orbtr.device.v1.ApplyBillingHoldRequest
+	(*ApplyBillingHoldResponse)(nil),  // 2: orbtr.device.v1.ApplyBillingHoldResponse
+	(*CheckDeviceAccessRequest)(nil),  // 3: orbtr.device.v1.CheckDeviceAccessRequest
+	(*DispatchSource)(nil),            // 4: orbtr.device.v1.DispatchSource
+	(*CheckDeviceAccessResponse)(nil), // 5: orbtr.device.v1.CheckDeviceAccessResponse
+	(*DeviceAllowanceDecision)(nil),   // 6: orbtr.device.v1.DeviceAllowanceDecision
+	(*DeviceAllowanceAuthority)(nil),  // 7: orbtr.device.v1.DeviceAllowanceAuthority
+	(*DeviceAllowanceConsent)(nil),    // 8: orbtr.device.v1.DeviceAllowanceConsent
 }
 var file_contracts_device_v1_device_proto_depIdxs = []int32{
-	0, // 0: orbtr.device.v1.DeviceService.ApplyBillingHold:input_type -> orbtr.device.v1.ApplyBillingHoldRequest
-	2, // 1: orbtr.device.v1.DeviceService.CheckDeviceAccess:input_type -> orbtr.device.v1.CheckDeviceAccessRequest
-	1, // 2: orbtr.device.v1.DeviceService.ApplyBillingHold:output_type -> orbtr.device.v1.ApplyBillingHoldResponse
-	3, // 3: orbtr.device.v1.DeviceService.CheckDeviceAccess:output_type -> orbtr.device.v1.CheckDeviceAccessResponse
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	4, // 0: orbtr.device.v1.CheckDeviceAccessRequest.source:type_name -> orbtr.device.v1.DispatchSource
+	0, // 1: orbtr.device.v1.DispatchSource.kind:type_name -> orbtr.device.v1.DispatchSourceKind
+	6, // 2: orbtr.device.v1.CheckDeviceAccessResponse.allowance:type_name -> orbtr.device.v1.DeviceAllowanceDecision
+	7, // 3: orbtr.device.v1.DeviceAllowanceDecision.authority:type_name -> orbtr.device.v1.DeviceAllowanceAuthority
+	8, // 4: orbtr.device.v1.DeviceAllowanceDecision.consent:type_name -> orbtr.device.v1.DeviceAllowanceConsent
+	1, // 5: orbtr.device.v1.DeviceService.ApplyBillingHold:input_type -> orbtr.device.v1.ApplyBillingHoldRequest
+	3, // 6: orbtr.device.v1.DeviceService.CheckDeviceAccess:input_type -> orbtr.device.v1.CheckDeviceAccessRequest
+	2, // 7: orbtr.device.v1.DeviceService.ApplyBillingHold:output_type -> orbtr.device.v1.ApplyBillingHoldResponse
+	5, // 8: orbtr.device.v1.DeviceService.CheckDeviceAccess:output_type -> orbtr.device.v1.CheckDeviceAccessResponse
+	7, // [7:9] is the sub-list for method output_type
+	5, // [5:7] is the sub-list for method input_type
+	5, // [5:5] is the sub-list for extension type_name
+	5, // [5:5] is the sub-list for extension extendee
+	0, // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_contracts_device_v1_device_proto_init() }
@@ -331,13 +773,14 @@ func file_contracts_device_v1_device_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_contracts_device_v1_device_proto_rawDesc), len(file_contracts_device_v1_device_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   4,
+			NumEnums:      1,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_contracts_device_v1_device_proto_goTypes,
 		DependencyIndexes: file_contracts_device_v1_device_proto_depIdxs,
+		EnumInfos:         file_contracts_device_v1_device_proto_enumTypes,
 		MessageInfos:      file_contracts_device_v1_device_proto_msgTypes,
 	}.Build()
 	File_contracts_device_v1_device_proto = out.File

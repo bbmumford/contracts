@@ -48,7 +48,12 @@ const (
 // operation the call carries out on them and that operation's binary request
 // body, never a partition. The serving endpoint declares it on its per-partition
 // registry, so it answers for the sealed partition and subject alone, and no
-// member-facing proxy or catalogue serves it either.
+// member-facing proxy or catalogue serves it either. A request naming the
+// dispatch's source (a turn's conversation or a flow run) is judged by the
+// allowance leg when the rows of that source name an allowance holder, and by
+// the subject leg otherwise; the source is only a reference, and the serving
+// endpoint reads the holder, the requester and every other fact about it from
+// the rows of the domains that own them.
 type DeviceServiceClient interface {
 	// Apply or release the billing hold over the devices of the partition the
 	// request names.
@@ -98,8 +103,14 @@ type DeviceServiceClient interface {
 	// call, and a body that decodes and names neither, beside a request naming
 	// nothing else, is admitted. The first device outside the caller's authority
 	// refuses the whole call with that device's reason, rather than admitting
-	// the rest, and an empty list refuses. An admitted call answers the empty
-	// response.
+	// the rest, and an empty list refuses. When the request names a source whose
+	// rows name an allowance holder, the call is judged by the allowance leg
+	// alone (one device on the requester's ladder, the holder's listing and
+	// grant, the live parties), never by what the caller holds itself, and an
+	// admitted call answers that leg's decision; a source whose rows name no
+	// holder is judged by the subject leg as a request naming none, and a source
+	// the serving endpoint cannot read refuses the call. A call the subject leg
+	// admitted answers the empty response.
 	CheckDeviceAccess(ctx context.Context, in *CheckDeviceAccessRequest, opts ...grpc.CallOption) (*CheckDeviceAccessResponse, error)
 }
 
@@ -156,7 +167,12 @@ func (c *deviceServiceClient) CheckDeviceAccess(ctx context.Context, in *CheckDe
 // operation the call carries out on them and that operation's binary request
 // body, never a partition. The serving endpoint declares it on its per-partition
 // registry, so it answers for the sealed partition and subject alone, and no
-// member-facing proxy or catalogue serves it either.
+// member-facing proxy or catalogue serves it either. A request naming the
+// dispatch's source (a turn's conversation or a flow run) is judged by the
+// allowance leg when the rows of that source name an allowance holder, and by
+// the subject leg otherwise; the source is only a reference, and the serving
+// endpoint reads the holder, the requester and every other fact about it from
+// the rows of the domains that own them.
 type DeviceServiceServer interface {
 	// Apply or release the billing hold over the devices of the partition the
 	// request names.
@@ -206,8 +222,14 @@ type DeviceServiceServer interface {
 	// call, and a body that decodes and names neither, beside a request naming
 	// nothing else, is admitted. The first device outside the caller's authority
 	// refuses the whole call with that device's reason, rather than admitting
-	// the rest, and an empty list refuses. An admitted call answers the empty
-	// response.
+	// the rest, and an empty list refuses. When the request names a source whose
+	// rows name an allowance holder, the call is judged by the allowance leg
+	// alone (one device on the requester's ladder, the holder's listing and
+	// grant, the live parties), never by what the caller holds itself, and an
+	// admitted call answers that leg's decision; a source whose rows name no
+	// holder is judged by the subject leg as a request naming none, and a source
+	// the serving endpoint cannot read refuses the call. A call the subject leg
+	// admitted answers the empty response.
 	CheckDeviceAccess(context.Context, *CheckDeviceAccessRequest) (*CheckDeviceAccessResponse, error)
 	mustEmbedUnimplementedDeviceServiceServer()
 }
