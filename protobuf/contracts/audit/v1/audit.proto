@@ -255,13 +255,17 @@ message ExportManifestRef {
 
 // ExportPart is one part of an export released in parts, as its signed
 // manifest lists it: its index, the first and last chain seq of its rows, how
-// many rows it holds and the SHA-256 of its data in lower-case hex.
+// many rows it holds, and the SHA-256 in lower-case hex of its data (json and
+// csv) or of its file's rows (sqlite: the audit_log and exportFields row
+// digests, sha256 then empty).
 message ExportPart {
   uint32 index = 1;
   int64 firstSeq = 2;
   int64 lastSeq = 3;
   int64 rows = 4;
   string sha256 = 5;
+  string auditLogSha256 = 6;
+  string exportFieldsSha256 = 7;
 }
 
 // ExportEventsResponse carries the exported rows and the evidence that binds

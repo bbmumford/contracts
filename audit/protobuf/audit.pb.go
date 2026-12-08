@@ -927,16 +927,20 @@ func (x *ExportManifestRef) GetPieceCount() uint32 {
 
 // ExportPart is one part of an export released in parts, as its signed
 // manifest lists it: its index, the first and last chain seq of its rows, how
-// many rows it holds and the SHA-256 of its data in lower-case hex.
+// many rows it holds, and the SHA-256 in lower-case hex of its data (json and
+// csv) or of its file's rows (sqlite: the audit_log and exportFields row
+// digests, sha256 then empty).
 type ExportPart struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Index         uint32                 `protobuf:"varint,1,opt,name=index,proto3" json:"index,omitempty"`
-	FirstSeq      int64                  `protobuf:"varint,2,opt,name=firstSeq,proto3" json:"firstSeq,omitempty"`
-	LastSeq       int64                  `protobuf:"varint,3,opt,name=lastSeq,proto3" json:"lastSeq,omitempty"`
-	Rows          int64                  `protobuf:"varint,4,opt,name=rows,proto3" json:"rows,omitempty"`
-	Sha256        string                 `protobuf:"bytes,5,opt,name=sha256,proto3" json:"sha256,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Index              uint32                 `protobuf:"varint,1,opt,name=index,proto3" json:"index,omitempty"`
+	FirstSeq           int64                  `protobuf:"varint,2,opt,name=firstSeq,proto3" json:"firstSeq,omitempty"`
+	LastSeq            int64                  `protobuf:"varint,3,opt,name=lastSeq,proto3" json:"lastSeq,omitempty"`
+	Rows               int64                  `protobuf:"varint,4,opt,name=rows,proto3" json:"rows,omitempty"`
+	Sha256             string                 `protobuf:"bytes,5,opt,name=sha256,proto3" json:"sha256,omitempty"`
+	AuditLogSha256     string                 `protobuf:"bytes,6,opt,name=auditLogSha256,proto3" json:"auditLogSha256,omitempty"`
+	ExportFieldsSha256 string                 `protobuf:"bytes,7,opt,name=exportFieldsSha256,proto3" json:"exportFieldsSha256,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *ExportPart) Reset() {
@@ -1000,6 +1004,20 @@ func (x *ExportPart) GetRows() int64 {
 func (x *ExportPart) GetSha256() string {
 	if x != nil {
 		return x.Sha256
+	}
+	return ""
+}
+
+func (x *ExportPart) GetAuditLogSha256() string {
+	if x != nil {
+		return x.AuditLogSha256
+	}
+	return ""
+}
+
+func (x *ExportPart) GetExportFieldsSha256() string {
+	if x != nil {
+		return x.ExportFieldsSha256
 	}
 	return ""
 }
@@ -1847,14 +1865,16 @@ const file_contracts_audit_v1_audit_proto_rawDesc = "" +
 	"\x06sha256\x18\x05 \x01(\tR\x06sha256\x12\x1e\n" +
 	"\n" +
 	"pieceCount\x18\x06 \x01(\rR\n" +
-	"pieceCount\"\x84\x01\n" +
+	"pieceCount\"\xdc\x01\n" +
 	"\n" +
 	"ExportPart\x12\x14\n" +
 	"\x05index\x18\x01 \x01(\rR\x05index\x12\x1a\n" +
 	"\bfirstSeq\x18\x02 \x01(\x03R\bfirstSeq\x12\x18\n" +
 	"\alastSeq\x18\x03 \x01(\x03R\alastSeq\x12\x12\n" +
 	"\x04rows\x18\x04 \x01(\x03R\x04rows\x12\x16\n" +
-	"\x06sha256\x18\x05 \x01(\tR\x06sha256\"\x83\x02\n" +
+	"\x06sha256\x18\x05 \x01(\tR\x06sha256\x12&\n" +
+	"\x0eauditLogSha256\x18\x06 \x01(\tR\x0eauditLogSha256\x12.\n" +
+	"\x12exportFieldsSha256\x18\a \x01(\tR\x12exportFieldsSha256\"\x83\x02\n" +
 	"\x14ExportEventsResponse\x12\x12\n" +
 	"\x04data\x18\x01 \x01(\fR\x04data\x12 \n" +
 	"\vcontentType\x18\x02 \x01(\tR\vcontentType\x12\x1a\n" +
