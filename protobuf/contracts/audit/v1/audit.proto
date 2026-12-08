@@ -234,6 +234,23 @@ message ExportEventsRequest {
   // for as the signed manifest lists it; filter and format are then the
   // manifest's.
   ExportPart part = 3;
+  // manifestRef and manifestPiece, on a later call, ask for one piece of that
+  // export's signed manifest, as the first call's manifestRef names it.
+  ExportManifestRef manifestRef = 4;
+  uint32 manifestPiece = 5;
+}
+
+// ExportManifestRef names the signed manifest of an export released in parts:
+// the export's time, the chain head's seq it was read through, the root
+// generation and key id that signed it, the SHA-256 of its canonical bytes and
+// how many pieces those bytes travel in.
+message ExportManifestRef {
+  int64 exportedAtMs = 1;
+  int64 headSeq = 2;
+  int64 rootGeneration = 3;
+  string keyId = 4;
+  string sha256 = 5;
+  uint32 pieceCount = 6;
 }
 
 // ExportPart is one part of an export released in parts, as its signed
@@ -261,9 +278,12 @@ message ExportEventsResponse {
   string keyId = 5;
   // partCount is the number of parts the manifest lists: an export released
   // whole has none and carries its data here; the first call of one released
-  // in parts carries the manifest and no data, and each later call the data of
-  // the one part it asked for.
+  // in parts carries the manifest's first piece and no data, and each later
+  // call the data of the one part, or the one manifest piece, it asked for.
   uint32 partCount = 6;
+  // manifestRef names the signed manifest of an export released in parts, for
+  // asking its further pieces; an export released whole carries none.
+  ExportManifestRef manifestRef = 7;
 }
 
 // ========== Verify ==========
@@ -331,6 +351,10 @@ message ExportPartitionEventsRequest {
   string format = 3;
   // part continues an export released in parts, as on ExportEventsRequest.
   ExportPart part = 4;
+  // manifestRef and manifestPiece ask for one manifest piece, as on
+  // ExportEventsRequest.
+  ExportManifestRef manifestRef = 5;
+  uint32 manifestPiece = 6;
 }
 
 message ExportPartitionEventsResponse {
@@ -341,8 +365,9 @@ message ExportPartitionEventsResponse {
   bytes signature = 4;
   // The signing key's id.
   string keyId = 5;
-  // partCount as on ExportEventsResponse.
+  // partCount and manifestRef as on ExportEventsResponse.
   uint32 partCount = 6;
+  ExportManifestRef manifestRef = 7;
 }
 
 message VerifyPartitionChainRequest {
