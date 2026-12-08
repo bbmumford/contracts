@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package contracts.identity.v1;
+
+option go_package = "github.com/bbmumford/contracts/identity/protobuf;protobuf";
+
+// Requests and responses of the orbtr.identity relationship operations: an
+// identity administrator sets or clears, by hand, a relationship a subject holds
+// in the partition the caller's seal names (SetRelationship, ClearRelationship).
+//
+// relationship is the relationship's edge kind as Library's partitiongraph
+// declares it, so the wire and the graph name a relationship one way.
+// device_group_scope binds the subject's device authority to the device group
+// targetId names; the operation refuses a relationship it does not write.
+//
+// No request carries a partition or an editor: the editor is the proved caller,
+// and a refusal is a transport error, never an in-band result field.
+
+message SetRelationshipRequest {
+  string subjectId    = 1;
+  string relationship = 2;
+  string targetId     = 3;
+}
+
+message SetRelationshipResponse {}
+
+message ClearRelationshipRequest {
+  string subjectId    = 1;
+  string relationship = 2;
+  string targetId     = 3;
+}
+
+// ClearRelationshipResponse reports notSet when the subject held no such
+// relationship, which is not a refusal.
+message ClearRelationshipResponse {
+  bool notSet = 1;
+}
