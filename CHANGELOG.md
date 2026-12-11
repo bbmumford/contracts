@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/bbmumford/contracts/compare/v0.7.0...v0.8.0) (2026-12-11)
+
+
+### Features
+
+* the dispatch source service answers a source's facts and a holder's authority, and the device service writes allowances ([b3b8bb4](https://github.com/bbmumford/contracts/commit/b3b8bb489301d1456667278056299d171abccc30))
+
 ## [0.7.0](https://github.com/bbmumford/contracts/compare/v0.6.0...v0.7.0) (2026-12-08)
 
 
