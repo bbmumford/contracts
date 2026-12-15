@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package contracts.provisioning.v1;
+
+option go_package = "github.com/bbmumford/contracts/provisioning/protobuf;protobuf";
+
+// UpdatePlanTierRequest is the request of orbtr.provisioning.UpdatePlanTier, the
+// write of a partition's plan tier that the provisioning host holding the
+// partition directory serves. That host reads the request in its own message
+// with these two fields at these numbers and types, and the mesh carries a
+// request as its binary encoding, so a caller marshalling this message is read
+// field for field; a field renumbered here is read as another field there.
+message UpdatePlanTierRequest {
+  // The partition whose plan tier is written; the serving host reads the
+  // partition to write from this field alone.
+  string partitionId = 1;
+  // The tier written: "starter", "pro" or "enterprise".
+  string tier = 2;
+}
+
+// UpdatePlanTierResponse is the write's empty answer.
+message UpdatePlanTierResponse {}
