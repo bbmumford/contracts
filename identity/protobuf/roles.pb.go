@@ -28,6 +28,9 @@ const (
 // built-in role carries the family-at-tier entries its tier amounts to over the
 // families the partition holds. effective is what the role confers there now:
 // its entries expanded over those families, as member-realm dotted scopes.
+// fieldViews is the role's view of sensitive field values, each <level>=<view>
+// (personal, financial or secret; seeMasked or seeFull, never seeFull for
+// secret); a built-in carries its definition's.
 type RoleDefinition struct {
 	state       protoimpl.MessageState `protogen:"open.v1"`
 	RoleId      string                 `protobuf:"bytes,1,opt,name=roleId,proto3" json:"roleId,omitempty"`
@@ -41,7 +44,8 @@ type RoleDefinition struct {
 	// revision is the value UpdateRoleRequest.expected_revision must carry.
 	Revision string `protobuf:"bytes,8,opt,name=revision,proto3" json:"revision,omitempty"`
 	// holderCount is the number of live assignments of the role at the partition.
-	HolderCount   int64 `protobuf:"varint,9,opt,name=holderCount,proto3" json:"holderCount,omitempty"`
+	HolderCount   int64    `protobuf:"varint,9,opt,name=holderCount,proto3" json:"holderCount,omitempty"`
+	FieldViews    []string `protobuf:"bytes,10,rep,name=fieldViews,proto3" json:"fieldViews,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -137,6 +141,13 @@ func (x *RoleDefinition) GetHolderCount() int64 {
 		return x.HolderCount
 	}
 	return 0
+}
+
+func (x *RoleDefinition) GetFieldViews() []string {
+	if x != nil {
+		return x.FieldViews
+	}
+	return nil
 }
 
 // FamilyVocabulary is one capability family a partition holds, with the verbs
@@ -300,11 +311,14 @@ func (x *ListRoleDefinitionsResponse) GetVocabulary() []*FamilyVocabulary {
 }
 
 type CreateRoleDefinitionRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	Description   string                 `protobuf:"bytes,2,opt,name=description,proto3" json:"description,omitempty"`
-	AssignableAt  string                 `protobuf:"bytes,3,opt,name=assignableAt,proto3" json:"assignableAt,omitempty"`
-	Entries       []string               `protobuf:"bytes,4,rep,name=entries,proto3" json:"entries,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Name         string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Description  string                 `protobuf:"bytes,2,opt,name=description,proto3" json:"description,omitempty"`
+	AssignableAt string                 `protobuf:"bytes,3,opt,name=assignableAt,proto3" json:"assignableAt,omitempty"`
+	Entries      []string               `protobuf:"bytes,4,rep,name=entries,proto3" json:"entries,omitempty"`
+	// fieldViews are the role's views of sensitive field values, as
+	// RoleDefinition.fieldViews; secret=seeFull is refused.
+	FieldViews    []string `protobuf:"bytes,5,rep,name=fieldViews,proto3" json:"fieldViews,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -363,6 +377,13 @@ func (x *CreateRoleDefinitionRequest) GetAssignableAt() string {
 func (x *CreateRoleDefinitionRequest) GetEntries() []string {
 	if x != nil {
 		return x.Entries
+	}
+	return nil
+}
+
+func (x *CreateRoleDefinitionRequest) GetFieldViews() []string {
+	if x != nil {
+		return x.FieldViews
 	}
 	return nil
 }
@@ -457,6 +478,52 @@ func (x *RoleEntryList) GetEntries() []string {
 	return nil
 }
 
+// RoleFieldViewList carries a role's replacement field views, so an update can
+// tell no view from no change.
+type RoleFieldViewList struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	FieldViews    []string               `protobuf:"bytes,1,rep,name=fieldViews,proto3" json:"fieldViews,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RoleFieldViewList) Reset() {
+	*x = RoleFieldViewList{}
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RoleFieldViewList) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RoleFieldViewList) ProtoMessage() {}
+
+func (x *RoleFieldViewList) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RoleFieldViewList.ProtoReflect.Descriptor instead.
+func (*RoleFieldViewList) Descriptor() ([]byte, []int) {
+	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *RoleFieldViewList) GetFieldViews() []string {
+	if x != nil {
+		return x.FieldViews
+	}
+	return nil
+}
+
 // UpdateRoleDefinitionRequest revises a custom role. A field left unset is left
 // as it is.
 type UpdateRoleDefinitionRequest struct {
@@ -466,13 +533,14 @@ type UpdateRoleDefinitionRequest struct {
 	Name             *string                `protobuf:"bytes,3,opt,name=name,proto3,oneof" json:"name,omitempty"`
 	Description      *string                `protobuf:"bytes,4,opt,name=description,proto3,oneof" json:"description,omitempty"`
 	Entries          *RoleEntryList         `protobuf:"bytes,5,opt,name=entries,proto3" json:"entries,omitempty"`
+	FieldViews       *RoleFieldViewList     `protobuf:"bytes,6,opt,name=fieldViews,proto3" json:"fieldViews,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
 
 func (x *UpdateRoleDefinitionRequest) Reset() {
 	*x = UpdateRoleDefinitionRequest{}
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[7]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -484,7 +552,7 @@ func (x *UpdateRoleDefinitionRequest) String() string {
 func (*UpdateRoleDefinitionRequest) ProtoMessage() {}
 
 func (x *UpdateRoleDefinitionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[7]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -497,7 +565,7 @@ func (x *UpdateRoleDefinitionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRoleDefinitionRequest.ProtoReflect.Descriptor instead.
 func (*UpdateRoleDefinitionRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{7}
+	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *UpdateRoleDefinitionRequest) GetRoleId() string {
@@ -535,6 +603,13 @@ func (x *UpdateRoleDefinitionRequest) GetEntries() *RoleEntryList {
 	return nil
 }
 
+func (x *UpdateRoleDefinitionRequest) GetFieldViews() *RoleFieldViewList {
+	if x != nil {
+		return x.FieldViews
+	}
+	return nil
+}
+
 type UpdateRoleDefinitionResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Role          *RoleDefinition        `protobuf:"bytes,1,opt,name=role,proto3" json:"role,omitempty"`
@@ -544,7 +619,7 @@ type UpdateRoleDefinitionResponse struct {
 
 func (x *UpdateRoleDefinitionResponse) Reset() {
 	*x = UpdateRoleDefinitionResponse{}
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[8]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -556,7 +631,7 @@ func (x *UpdateRoleDefinitionResponse) String() string {
 func (*UpdateRoleDefinitionResponse) ProtoMessage() {}
 
 func (x *UpdateRoleDefinitionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[8]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -569,7 +644,7 @@ func (x *UpdateRoleDefinitionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRoleDefinitionResponse.ProtoReflect.Descriptor instead.
 func (*UpdateRoleDefinitionResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{8}
+	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *UpdateRoleDefinitionResponse) GetRole() *RoleDefinition {
@@ -588,7 +663,7 @@ type DeleteRoleDefinitionRequest struct {
 
 func (x *DeleteRoleDefinitionRequest) Reset() {
 	*x = DeleteRoleDefinitionRequest{}
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[9]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -600,7 +675,7 @@ func (x *DeleteRoleDefinitionRequest) String() string {
 func (*DeleteRoleDefinitionRequest) ProtoMessage() {}
 
 func (x *DeleteRoleDefinitionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[9]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -613,7 +688,7 @@ func (x *DeleteRoleDefinitionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRoleDefinitionRequest.ProtoReflect.Descriptor instead.
 func (*DeleteRoleDefinitionRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{9}
+	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *DeleteRoleDefinitionRequest) GetRoleId() string {
@@ -633,7 +708,7 @@ type DeleteRoleDefinitionResponse struct {
 
 func (x *DeleteRoleDefinitionResponse) Reset() {
 	*x = DeleteRoleDefinitionResponse{}
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[10]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -645,7 +720,7 @@ func (x *DeleteRoleDefinitionResponse) String() string {
 func (*DeleteRoleDefinitionResponse) ProtoMessage() {}
 
 func (x *DeleteRoleDefinitionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[10]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -658,7 +733,7 @@ func (x *DeleteRoleDefinitionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRoleDefinitionResponse.ProtoReflect.Descriptor instead.
 func (*DeleteRoleDefinitionResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{10}
+	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *DeleteRoleDefinitionResponse) GetRemovedAssignments() int64 {
@@ -678,7 +753,7 @@ type RevokeRoleRequest struct {
 
 func (x *RevokeRoleRequest) Reset() {
 	*x = RevokeRoleRequest{}
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[11]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -690,7 +765,7 @@ func (x *RevokeRoleRequest) String() string {
 func (*RevokeRoleRequest) ProtoMessage() {}
 
 func (x *RevokeRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[11]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -703,7 +778,7 @@ func (x *RevokeRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeRoleRequest.ProtoReflect.Descriptor instead.
 func (*RevokeRoleRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{11}
+	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *RevokeRoleRequest) GetSubjectId() string {
@@ -731,7 +806,7 @@ type RevokeRoleResponse struct {
 
 func (x *RevokeRoleResponse) Reset() {
 	*x = RevokeRoleResponse{}
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[12]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -743,7 +818,7 @@ func (x *RevokeRoleResponse) String() string {
 func (*RevokeRoleResponse) ProtoMessage() {}
 
 func (x *RevokeRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[12]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -756,7 +831,7 @@ func (x *RevokeRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeRoleResponse.ProtoReflect.Descriptor instead.
 func (*RevokeRoleResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{12}
+	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *RevokeRoleResponse) GetNotAssigned() bool {
@@ -779,7 +854,7 @@ type SetSubjectOverrideRequest struct {
 
 func (x *SetSubjectOverrideRequest) Reset() {
 	*x = SetSubjectOverrideRequest{}
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[13]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -791,7 +866,7 @@ func (x *SetSubjectOverrideRequest) String() string {
 func (*SetSubjectOverrideRequest) ProtoMessage() {}
 
 func (x *SetSubjectOverrideRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[13]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -804,7 +879,7 @@ func (x *SetSubjectOverrideRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetSubjectOverrideRequest.ProtoReflect.Descriptor instead.
 func (*SetSubjectOverrideRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{13}
+	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *SetSubjectOverrideRequest) GetSubjectId() string {
@@ -836,7 +911,7 @@ type SetSubjectOverrideResponse struct {
 
 func (x *SetSubjectOverrideResponse) Reset() {
 	*x = SetSubjectOverrideResponse{}
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[14]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -848,7 +923,7 @@ func (x *SetSubjectOverrideResponse) String() string {
 func (*SetSubjectOverrideResponse) ProtoMessage() {}
 
 func (x *SetSubjectOverrideResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[14]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -861,7 +936,7 @@ func (x *SetSubjectOverrideResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetSubjectOverrideResponse.ProtoReflect.Descriptor instead.
 func (*SetSubjectOverrideResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{14}
+	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{15}
 }
 
 type ClearSubjectOverrideRequest struct {
@@ -874,7 +949,7 @@ type ClearSubjectOverrideRequest struct {
 
 func (x *ClearSubjectOverrideRequest) Reset() {
 	*x = ClearSubjectOverrideRequest{}
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[15]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -886,7 +961,7 @@ func (x *ClearSubjectOverrideRequest) String() string {
 func (*ClearSubjectOverrideRequest) ProtoMessage() {}
 
 func (x *ClearSubjectOverrideRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[15]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -899,7 +974,7 @@ func (x *ClearSubjectOverrideRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClearSubjectOverrideRequest.ProtoReflect.Descriptor instead.
 func (*ClearSubjectOverrideRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{15}
+	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ClearSubjectOverrideRequest) GetSubjectId() string {
@@ -927,7 +1002,7 @@ type ClearSubjectOverrideResponse struct {
 
 func (x *ClearSubjectOverrideResponse) Reset() {
 	*x = ClearSubjectOverrideResponse{}
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[16]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -939,7 +1014,7 @@ func (x *ClearSubjectOverrideResponse) String() string {
 func (*ClearSubjectOverrideResponse) ProtoMessage() {}
 
 func (x *ClearSubjectOverrideResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[16]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -952,7 +1027,7 @@ func (x *ClearSubjectOverrideResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClearSubjectOverrideResponse.ProtoReflect.Descriptor instead.
 func (*ClearSubjectOverrideResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{16}
+	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ClearSubjectOverrideResponse) GetNotSet() bool {
@@ -977,7 +1052,7 @@ type SubjectOverride struct {
 
 func (x *SubjectOverride) Reset() {
 	*x = SubjectOverride{}
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[17]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -989,7 +1064,7 @@ func (x *SubjectOverride) String() string {
 func (*SubjectOverride) ProtoMessage() {}
 
 func (x *SubjectOverride) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[17]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1002,7 +1077,7 @@ func (x *SubjectOverride) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubjectOverride.ProtoReflect.Descriptor instead.
 func (*SubjectOverride) Descriptor() ([]byte, []int) {
-	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{17}
+	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *SubjectOverride) GetCapability() string {
@@ -1049,7 +1124,7 @@ type ListSubjectOverridesRequest struct {
 
 func (x *ListSubjectOverridesRequest) Reset() {
 	*x = ListSubjectOverridesRequest{}
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[18]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1061,7 +1136,7 @@ func (x *ListSubjectOverridesRequest) String() string {
 func (*ListSubjectOverridesRequest) ProtoMessage() {}
 
 func (x *ListSubjectOverridesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[18]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1074,7 +1149,7 @@ func (x *ListSubjectOverridesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSubjectOverridesRequest.ProtoReflect.Descriptor instead.
 func (*ListSubjectOverridesRequest) Descriptor() ([]byte, []int) {
-	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{18}
+	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ListSubjectOverridesRequest) GetSubjectId() string {
@@ -1093,7 +1168,7 @@ type ListSubjectOverridesResponse struct {
 
 func (x *ListSubjectOverridesResponse) Reset() {
 	*x = ListSubjectOverridesResponse{}
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[19]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1105,7 +1180,7 @@ func (x *ListSubjectOverridesResponse) String() string {
 func (*ListSubjectOverridesResponse) ProtoMessage() {}
 
 func (x *ListSubjectOverridesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_identity_v1_roles_proto_msgTypes[19]
+	mi := &file_contracts_identity_v1_roles_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1118,7 +1193,7 @@ func (x *ListSubjectOverridesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSubjectOverridesResponse.ProtoReflect.Descriptor instead.
 func (*ListSubjectOverridesResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{19}
+	return file_contracts_identity_v1_roles_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ListSubjectOverridesResponse) GetOverrides() []*SubjectOverride {
@@ -1132,7 +1207,7 @@ var File_contracts_identity_v1_roles_proto protoreflect.FileDescriptor
 
 const file_contracts_identity_v1_roles_proto_rawDesc = "" +
 	"\n" +
-	"!contracts/identity/v1/roles.proto\x12\x15contracts.identity.v1\"\x92\x02\n" +
+	"!contracts/identity/v1/roles.proto\x12\x15contracts.identity.v1\"\xb2\x02\n" +
 	"\x0eRoleDefinition\x12\x16\n" +
 	"\x06roleId\x18\x01 \x01(\tR\x06roleId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
@@ -1142,7 +1217,11 @@ const file_contracts_identity_v1_roles_proto_rawDesc = "" +
 	"\aentries\x18\x06 \x03(\tR\aentries\x12\x1c\n" +
 	"\teffective\x18\a \x03(\tR\teffective\x12\x1a\n" +
 	"\brevision\x18\b \x01(\tR\brevision\x12 \n" +
-	"\vholderCount\x18\t \x01(\x03R\vholderCount\"p\n" +
+	"\vholderCount\x18\t \x01(\x03R\vholderCount\x12\x1e\n" +
+	"\n" +
+	"fieldViews\x18\n" +
+	" \x03(\tR\n" +
+	"fieldViews\"p\n" +
 	"\x10FamilyVocabulary\x12\x16\n" +
 	"\x06family\x18\x01 \x01(\tR\x06family\x12\x12\n" +
 	"\x04read\x18\x02 \x03(\tR\x04read\x12\x18\n" +
@@ -1153,22 +1232,32 @@ const file_contracts_identity_v1_roles_proto_rawDesc = "" +
 	"\x05roles\x18\x01 \x03(\v2%.contracts.identity.v1.RoleDefinitionR\x05roles\x12G\n" +
 	"\n" +
 	"vocabulary\x18\x02 \x03(\v2'.contracts.identity.v1.FamilyVocabularyR\n" +
-	"vocabulary\"\x91\x01\n" +
+	"vocabulary\"\xb1\x01\n" +
 	"\x1bCreateRoleDefinitionRequest\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12 \n" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\"\n" +
 	"\fassignableAt\x18\x03 \x01(\tR\fassignableAt\x12\x18\n" +
-	"\aentries\x18\x04 \x03(\tR\aentries\"Y\n" +
+	"\aentries\x18\x04 \x03(\tR\aentries\x12\x1e\n" +
+	"\n" +
+	"fieldViews\x18\x05 \x03(\tR\n" +
+	"fieldViews\"Y\n" +
 	"\x1cCreateRoleDefinitionResponse\x129\n" +
 	"\x04role\x18\x01 \x01(\v2%.contracts.identity.v1.RoleDefinitionR\x04role\")\n" +
 	"\rRoleEntryList\x12\x18\n" +
-	"\aentries\x18\x01 \x03(\tR\aentries\"\xfa\x01\n" +
+	"\aentries\x18\x01 \x03(\tR\aentries\"3\n" +
+	"\x11RoleFieldViewList\x12\x1e\n" +
+	"\n" +
+	"fieldViews\x18\x01 \x03(\tR\n" +
+	"fieldViews\"\xc4\x02\n" +
 	"\x1bUpdateRoleDefinitionRequest\x12\x16\n" +
 	"\x06roleId\x18\x01 \x01(\tR\x06roleId\x12*\n" +
 	"\x10expectedRevision\x18\x02 \x01(\tR\x10expectedRevision\x12\x17\n" +
 	"\x04name\x18\x03 \x01(\tH\x00R\x04name\x88\x01\x01\x12%\n" +
 	"\vdescription\x18\x04 \x01(\tH\x01R\vdescription\x88\x01\x01\x12>\n" +
-	"\aentries\x18\x05 \x01(\v2$.contracts.identity.v1.RoleEntryListR\aentriesB\a\n" +
+	"\aentries\x18\x05 \x01(\v2$.contracts.identity.v1.RoleEntryListR\aentries\x12H\n" +
+	"\n" +
+	"fieldViews\x18\x06 \x01(\v2(.contracts.identity.v1.RoleFieldViewListR\n" +
+	"fieldViewsB\a\n" +
 	"\x05_nameB\x0e\n" +
 	"\f_description\"Y\n" +
 	"\x1cUpdateRoleDefinitionResponse\x129\n" +
@@ -1221,7 +1310,7 @@ func file_contracts_identity_v1_roles_proto_rawDescGZIP() []byte {
 	return file_contracts_identity_v1_roles_proto_rawDescData
 }
 
-var file_contracts_identity_v1_roles_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
+var file_contracts_identity_v1_roles_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
 var file_contracts_identity_v1_roles_proto_goTypes = []any{
 	(*RoleDefinition)(nil),               // 0: contracts.identity.v1.RoleDefinition
 	(*FamilyVocabulary)(nil),             // 1: contracts.identity.v1.FamilyVocabulary
@@ -1230,32 +1319,34 @@ var file_contracts_identity_v1_roles_proto_goTypes = []any{
 	(*CreateRoleDefinitionRequest)(nil),  // 4: contracts.identity.v1.CreateRoleDefinitionRequest
 	(*CreateRoleDefinitionResponse)(nil), // 5: contracts.identity.v1.CreateRoleDefinitionResponse
 	(*RoleEntryList)(nil),                // 6: contracts.identity.v1.RoleEntryList
-	(*UpdateRoleDefinitionRequest)(nil),  // 7: contracts.identity.v1.UpdateRoleDefinitionRequest
-	(*UpdateRoleDefinitionResponse)(nil), // 8: contracts.identity.v1.UpdateRoleDefinitionResponse
-	(*DeleteRoleDefinitionRequest)(nil),  // 9: contracts.identity.v1.DeleteRoleDefinitionRequest
-	(*DeleteRoleDefinitionResponse)(nil), // 10: contracts.identity.v1.DeleteRoleDefinitionResponse
-	(*RevokeRoleRequest)(nil),            // 11: contracts.identity.v1.RevokeRoleRequest
-	(*RevokeRoleResponse)(nil),           // 12: contracts.identity.v1.RevokeRoleResponse
-	(*SetSubjectOverrideRequest)(nil),    // 13: contracts.identity.v1.SetSubjectOverrideRequest
-	(*SetSubjectOverrideResponse)(nil),   // 14: contracts.identity.v1.SetSubjectOverrideResponse
-	(*ClearSubjectOverrideRequest)(nil),  // 15: contracts.identity.v1.ClearSubjectOverrideRequest
-	(*ClearSubjectOverrideResponse)(nil), // 16: contracts.identity.v1.ClearSubjectOverrideResponse
-	(*SubjectOverride)(nil),              // 17: contracts.identity.v1.SubjectOverride
-	(*ListSubjectOverridesRequest)(nil),  // 18: contracts.identity.v1.ListSubjectOverridesRequest
-	(*ListSubjectOverridesResponse)(nil), // 19: contracts.identity.v1.ListSubjectOverridesResponse
+	(*RoleFieldViewList)(nil),            // 7: contracts.identity.v1.RoleFieldViewList
+	(*UpdateRoleDefinitionRequest)(nil),  // 8: contracts.identity.v1.UpdateRoleDefinitionRequest
+	(*UpdateRoleDefinitionResponse)(nil), // 9: contracts.identity.v1.UpdateRoleDefinitionResponse
+	(*DeleteRoleDefinitionRequest)(nil),  // 10: contracts.identity.v1.DeleteRoleDefinitionRequest
+	(*DeleteRoleDefinitionResponse)(nil), // 11: contracts.identity.v1.DeleteRoleDefinitionResponse
+	(*RevokeRoleRequest)(nil),            // 12: contracts.identity.v1.RevokeRoleRequest
+	(*RevokeRoleResponse)(nil),           // 13: contracts.identity.v1.RevokeRoleResponse
+	(*SetSubjectOverrideRequest)(nil),    // 14: contracts.identity.v1.SetSubjectOverrideRequest
+	(*SetSubjectOverrideResponse)(nil),   // 15: contracts.identity.v1.SetSubjectOverrideResponse
+	(*ClearSubjectOverrideRequest)(nil),  // 16: contracts.identity.v1.ClearSubjectOverrideRequest
+	(*ClearSubjectOverrideResponse)(nil), // 17: contracts.identity.v1.ClearSubjectOverrideResponse
+	(*SubjectOverride)(nil),              // 18: contracts.identity.v1.SubjectOverride
+	(*ListSubjectOverridesRequest)(nil),  // 19: contracts.identity.v1.ListSubjectOverridesRequest
+	(*ListSubjectOverridesResponse)(nil), // 20: contracts.identity.v1.ListSubjectOverridesResponse
 }
 var file_contracts_identity_v1_roles_proto_depIdxs = []int32{
 	0,  // 0: contracts.identity.v1.ListRoleDefinitionsResponse.roles:type_name -> contracts.identity.v1.RoleDefinition
 	1,  // 1: contracts.identity.v1.ListRoleDefinitionsResponse.vocabulary:type_name -> contracts.identity.v1.FamilyVocabulary
 	0,  // 2: contracts.identity.v1.CreateRoleDefinitionResponse.role:type_name -> contracts.identity.v1.RoleDefinition
 	6,  // 3: contracts.identity.v1.UpdateRoleDefinitionRequest.entries:type_name -> contracts.identity.v1.RoleEntryList
-	0,  // 4: contracts.identity.v1.UpdateRoleDefinitionResponse.role:type_name -> contracts.identity.v1.RoleDefinition
-	17, // 5: contracts.identity.v1.ListSubjectOverridesResponse.overrides:type_name -> contracts.identity.v1.SubjectOverride
-	6,  // [6:6] is the sub-list for method output_type
-	6,  // [6:6] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	7,  // 4: contracts.identity.v1.UpdateRoleDefinitionRequest.fieldViews:type_name -> contracts.identity.v1.RoleFieldViewList
+	0,  // 5: contracts.identity.v1.UpdateRoleDefinitionResponse.role:type_name -> contracts.identity.v1.RoleDefinition
+	18, // 6: contracts.identity.v1.ListSubjectOverridesResponse.overrides:type_name -> contracts.identity.v1.SubjectOverride
+	7,  // [7:7] is the sub-list for method output_type
+	7,  // [7:7] is the sub-list for method input_type
+	7,  // [7:7] is the sub-list for extension type_name
+	7,  // [7:7] is the sub-list for extension extendee
+	0,  // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_contracts_identity_v1_roles_proto_init() }
@@ -1263,14 +1354,14 @@ func file_contracts_identity_v1_roles_proto_init() {
 	if File_contracts_identity_v1_roles_proto != nil {
 		return
 	}
-	file_contracts_identity_v1_roles_proto_msgTypes[7].OneofWrappers = []any{}
+	file_contracts_identity_v1_roles_proto_msgTypes[8].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_contracts_identity_v1_roles_proto_rawDesc), len(file_contracts_identity_v1_roles_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   20,
+			NumMessages:   21,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -21,6 +21,9 @@ option go_package = "github.com/bbmumford/contracts/identity/protobuf;protobuf";
 // built-in role carries the family-at-tier entries its tier amounts to over the
 // families the partition holds. effective is what the role confers there now:
 // its entries expanded over those families, as member-realm dotted scopes.
+// fieldViews is the role's view of sensitive field values, each <level>=<view>
+// (personal, financial or secret; seeMasked or seeFull, never seeFull for
+// secret); a built-in carries its definition's.
 message RoleDefinition {
   string roleId       = 1;
   string name          = 2;
@@ -34,6 +37,7 @@ message RoleDefinition {
   string revision      = 8;
   // holderCount is the number of live assignments of the role at the partition.
   int64  holderCount  = 9;
+  repeated string fieldViews = 10;
 }
 
 // FamilyVocabulary is one capability family a partition holds, with the verbs
@@ -59,6 +63,9 @@ message CreateRoleDefinitionRequest {
   string description   = 2;
   string assignableAt = 3;
   repeated string entries = 4;
+  // fieldViews are the role's views of sensitive field values, as
+  // RoleDefinition.fieldViews; secret=seeFull is refused.
+  repeated string fieldViews = 5;
 }
 
 message CreateRoleDefinitionResponse {
@@ -71,6 +78,12 @@ message RoleEntryList {
   repeated string entries = 1;
 }
 
+// RoleFieldViewList carries a role's replacement field views, so an update can
+// tell no view from no change.
+message RoleFieldViewList {
+  repeated string fieldViews = 1;
+}
+
 // UpdateRoleDefinitionRequest revises a custom role. A field left unset is left
 // as it is.
 message UpdateRoleDefinitionRequest {
@@ -79,6 +92,7 @@ message UpdateRoleDefinitionRequest {
   optional string name        = 3;
   optional string description = 4;
   RoleEntryList   entries     = 5;
+  RoleFieldViewList fieldViews = 6;
 }
 
 message UpdateRoleDefinitionResponse {
