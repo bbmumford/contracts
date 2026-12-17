@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.8.0](https://github.com/bbmumford/contracts/compare/v0.7.0...v0.8.0) (2026-12-17)
+
+
+### Features
+
+* contracts carries UpdatePlanTier's request and response for provisioning's plan-tier write ([b03fa3b](https://github.com/bbmumford/contracts/commit/b03fa3b5ae143ccb59f11e2060a2c20e68201d66))
+* identity role definitions carry their field views ([c79a71a](https://github.com/bbmumford/contracts/commit/c79a71a473978713ca672760160ff461a4e11d0b))
+* the dispatch source service answers a source's facts and a holder's authority, and the device service writes allowances ([b3b8bb4](https://github.com/bbmumford/contracts/commit/b3b8bb489301d1456667278056299d171abccc30))
+
+
+### Bug Fixes
+
+* contracts requires golang.org/x/net v0.64.0, whose idna package checks each DNS label's length before converting a hostname, so a long invalid hostname no longer costs unbounded CPU ([db81ca4](https://github.com/bbmumford/contracts/commit/db81ca42127a06a15aba59a05e5bcc832fb0eb76))
+* contracts requires google.golang.org/grpc v1.83.2, whose server refuses a request that lacks both the :authority and Host headers instead of panicking ([a3212f0](https://github.com/bbmumford/contracts/commit/a3212f05ded95a570d5ce8ccd633052b34140530))
+
 ## [0.7.0](https://github.com/bbmumford/contracts/compare/v0.6.0...v0.7.0) (2026-12-08)
 
 
